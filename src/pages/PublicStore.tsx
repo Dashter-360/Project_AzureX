@@ -1,8 +1,25 @@
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
-type StorePrice = { id: string; currency: string; amount: number }
+type StorePrice = {
+  id: string
+  currency: string
+  amount: number
+}
+
+type ProductDiscount = {
+  id: string
+  product_id: string
+  currency: string
+  discount_type: 'percentage' | 'fixed'
+  discount_value: number
+  starts_at: string | null
+  ends_at: string | null
+  is_active: boolean
+}
+
 type StoreProduct = {
   id: string
   name: string
@@ -14,6 +31,7 @@ type StoreProduct = {
   is_unlimited_stock: boolean
   prices: StorePrice[]
 }
+
 type StoreCategory = {
   id: string
   name: string
@@ -21,26 +39,87 @@ type StoreCategory = {
   sort_order: number
 }
 
+type CartItem = {
+  product: StoreProduct
+  quantity: number
+}
+
+type BankAccount = {
+  id: string
+  bank_name: string
+  account_name: string
+  account_number: string
+  branch: string | null
+  currency: string
+  logo_url: string | null
+  is_active: boolean
+  sort_order: number
+}
+
+type CreatedOrder = {
+  order_id: string
+  order_number: number
+  currency: string
+  subtotal: number
+  automatic_discount: number
+  coupon_code: string | null
+  coupon_discount: number
+  discount_total: number
+  total: number
+  payment_status: string
+}
+
+const CURRENCIES = ['LKR', 'USD', 'EUR', 'GBP', 'INR', 'AUD', 'CAD']
+
 export default function PublicStore() {
   const [products, setProducts] = useState<StoreProduct[]>([])
   const [categories, setCategories] = useState<StoreCategory[]>([])
+  const [discounts, setDiscounts] = useState<ProductDiscount[]>([])
+
   const [selectedParentId, setSelectedParentId] = useState('ALL')
   const [selectedChildId, setSelectedChildId] = useState('ALL')
+
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  const [cart, setCart] = useState<CartItem[]>([])
+  const [currency, setCurrency] = useState('LKR')
+  const [couponCode, setCouponCode] = useState('')
+
+  const [checkoutLoading, setCheckoutLoading] = useState(false)
+  const [checkoutError, setCheckoutError] = useState('')
+
+  const [order, setOrder] = useState<CreatedOrder | null>(null)
+  const [bankAccounts, setBankAccounts] = useState<BankAccount[]>([])
+  const [receipt, setReceipt] = useState<File | null>(null)
+  const [receiptLoading, setReceiptLoading] = useState(false)
+  const [receiptMessage, setReceiptMessage] = useState('')
 
   const loadProducts = useCallback(async () => {
     setLoading(true)
     setError('')
-    const [productsResult, categoriesResult] = await Promise.all([
-      supabase.from('store_products')
+
+    const [
+      productsResult,
+      categoriesResult,
+      discountsResult,
+    ] = await Promise.all([
+      supabase
+        .from('store_products')
         .select('id, name, slug, description, category, image_url, stock_quantity, is_unlimited_stock')
         .eq('is_published', true)
         .order('created_at', { ascending: false }),
-      supabase.from('store_categories')
+
+      supabase
+        .from('store_categories')
         .select('id, name, parent_id, sort_order')
         .order('sort_order', { ascending: true })
         .order('name', { ascending: true }),
+
+      supabase
+        .from('store_product_discounts')
+        .select('id, product_id, currency, discount_type, discount_value, starts_at, ends_at, is_active')
+        .eq('is_active', true),
     ])
 
     if (productsResult.error) {
@@ -49,6 +128,7 @@ export default function PublicStore() {
       setLoading(false)
       return
     }
+
     if (categoriesResult.error) {
       setError('Unable to load store categories. Please try again later.')
       setProducts([])
@@ -59,14 +139,33 @@ export default function PublicStore() {
 
     const loadedProducts = productsResult.data ?? []
     const loadedCategories = (categoriesResult.data ?? []) as StoreCategory[]
+
+    if (discountsResult.error) {
+      setError('Unable to load product discounts right now.')
+      setProducts([])
+      setCategories(loadedCategories)
+      setDiscounts([])
+      setLoading(false)
+      return
+    }
+
+    setDiscounts(
+      (discountsResult.data ?? []).map((discount) => ({
+        ...discount,
+        discount_value: Number(discount.discount_value),
+      })) as ProductDiscount[],
+    )
+
     const productIds = loadedProducts.map((product) => product.id)
-    let prices: StorePrice[] = []
+
+    let prices: (StorePrice & { product_id: string })[] = []
 
     if (productIds.length > 0) {
       const { data, error: priceError } = await supabase
         .from('store_prices')
         .select('id, product_id, currency, amount')
         .in('product_id', productIds)
+
       if (priceError) {
         setError('Unable to load product prices right now.')
         setProducts([])
@@ -74,131 +173,1234 @@ export default function PublicStore() {
         setLoading(false)
         return
       }
+
       prices = (data ?? []).map((price) => ({
         id: price.id,
+        product_id: price.product_id,
         currency: price.currency,
         amount: Number(price.amount),
       }))
     }
 
-    setProducts(loadedProducts.map((product) => ({
-      ...product,
-      prices: prices.filter((price: any) => price.product_id === product.id),
-    })))
+    setProducts(
+      loadedProducts.map((product) => ({
+        ...product,
+        prices: prices
+          .filter((price) => price.product_id === product.id)
+          .map(({ id, currency, amount }) => ({
+            id,
+            currency,
+            amount,
+          })),
+      })),
+    )
+
     setCategories(loadedCategories)
     setLoading(false)
   }, [])
 
   useEffect(() => {
     void loadProducts()
+
     const channel = supabase
       .channel('public-store-hierarchical-catalogue')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'store_products' }, () => void loadProducts())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'store_prices' }, () => void loadProducts())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'store_categories' }, () => void loadProducts())
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'store_products' },
+        () => void loadProducts(),
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'store_prices' },
+        () => void loadProducts(),
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'store_categories' },
+        () => void loadProducts(),
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'store_product_discounts' },
+        () => void loadProducts(),
+      )
       .subscribe()
-    return () => { void supabase.removeChannel(channel) }
+
+    return () => {
+      void supabase.removeChannel(channel)
+    }
   }, [loadProducts])
 
   const mainCategories = useMemo(
     () => categories.filter((category) => !category.parent_id),
     [categories],
   )
-  const selectedParent = mainCategories.find((category) => category.id === selectedParentId)
+
+  const selectedParent = mainCategories.find(
+    (category) => category.id === selectedParentId,
+  )
+
   const subcategories = useMemo(
     () => categories.filter((category) => category.parent_id === selectedParentId),
     [categories, selectedParentId],
   )
+
   const visibleProducts = useMemo(() => {
     if (selectedParentId === 'ALL') return products
     if (!selectedParent) return products
-    if (selectedChildId !== 'ALL') {
-      const child = categories.find((category) => category.id === selectedChildId)
-      if (!child) return []
-      return products.filter((product) => product.category === `${selectedParent.name} > ${child.name}`)
-    }
-    return products.filter((product) =>
-      product.category === selectedParent.name || product.category?.startsWith(`${selectedParent.name} > `),
-    )
-  }, [products, categories, selectedParentId, selectedChildId, selectedParent])
 
-  const formatPrice = (price: StorePrice) => `${price.currency.toUpperCase()} ${price.amount.toLocaleString()}`
+    if (selectedChildId !== 'ALL') {
+      const child = categories.find(
+        (category) => category.id === selectedChildId,
+      )
+
+      if (!child) return []
+
+      return products.filter(
+        (product) =>
+          product.category === `${selectedParent.name} > ${child.name}`,
+      )
+    }
+
+    return products.filter(
+      (product) =>
+        product.category === selectedParent.name ||
+        product.category?.startsWith(`${selectedParent.name} > `),
+    )
+  }, [
+    products,
+    categories,
+    selectedParentId,
+    selectedChildId,
+    selectedParent,
+  ])
+
+  const cartCount = cart.reduce(
+    (total, item) => total + item.quantity,
+    0,
+  )
+
+  const cartTotal = cart.reduce((total, item) => {
+    const price = item.product.prices.find(
+      (itemPrice) => itemPrice.currency === currency,
+    )
+
+    return total + (price ? price.amount * item.quantity : 0)
+  }, 0)
+
+  const formatMoney = (
+    amount: number,
+    selectedCurrency = currency,
+  ) =>
+    `${selectedCurrency} ${amount.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`
+
+  const formatPrice = (price: StorePrice) =>
+    `${price.currency.toUpperCase()} ${price.amount.toLocaleString()}`
+
+  function getActiveDiscount(
+    productId: string,
+    selectedCurrency = currency,
+  ) {
+    const now = Date.now()
+
+    return discounts.find((discount) => {
+      if (
+        discount.product_id !== productId ||
+        discount.currency !== selectedCurrency ||
+        !discount.is_active
+      ) {
+        return false
+      }
+
+      if (
+        discount.starts_at &&
+        new Date(discount.starts_at).getTime() > now
+      ) {
+        return false
+      }
+
+      if (
+        discount.ends_at &&
+        new Date(discount.ends_at).getTime() < now
+      ) {
+        return false
+      }
+
+      return true
+    })
+  }
+
+  function getDiscountedPrice(
+    product: StoreProduct,
+    basePrice: number,
+  ) {
+    const discount = getActiveDiscount(product.id)
+
+    if (!discount) return basePrice
+
+    const saving =
+      discount.discount_type === 'percentage'
+        ? basePrice * (discount.discount_value / 100)
+        : discount.discount_value
+
+    return Math.max(
+      0,
+      Math.round((basePrice - saving) * 100) / 100,
+    )
+  }
+
+  const cartAutomaticDiscount = cart.reduce((total, item) => {
+    const price = item.product.prices.find(
+      (itemPrice) => itemPrice.currency === currency,
+    )
+
+    if (!price) return total
+
+    const discountedPrice = getDiscountedPrice(
+      item.product,
+      price.amount,
+    )
+
+    return (
+      total +
+      (price.amount - discountedPrice) * item.quantity
+    )
+  }, 0)
+
+  const cartEstimatedTotal = Math.max(
+    0,
+    cartTotal - cartAutomaticDiscount,
+  )
+
+  function addToCart(product: StoreProduct) {
+    setCheckoutError('')
+
+    setCart((currentCart) => {
+      const existing = currentCart.find(
+        (item) => item.product.id === product.id,
+      )
+
+      if (existing) {
+        return currentCart.map((item) =>
+          item.product.id === product.id
+            ? {
+                ...item,
+                quantity: item.quantity + 1,
+              }
+            : item,
+        )
+      }
+
+      return [
+        ...currentCart,
+        {
+          product,
+          quantity: 1,
+        },
+      ]
+    })
+  }
+
+  function changeQuantity(productId: string, change: number) {
+    setCart((currentCart) =>
+      currentCart
+        .map((item) =>
+          item.product.id === productId
+            ? {
+                ...item,
+                quantity: item.quantity + change,
+              }
+            : item,
+        )
+        .filter((item) => item.quantity > 0),
+    )
+  }
+
+  function removeFromCart(productId: string) {
+    setCart((currentCart) =>
+      currentCart.filter(
+        (item) => item.product.id !== productId,
+      ),
+    )
+  }
+
+  async function startCheckout() {
+    setCheckoutError('')
+    setReceiptMessage('')
+
+    if (cart.length === 0) {
+      setCheckoutError('Your cart is empty.')
+      return
+    }
+
+    const missingPrices = cart.filter(
+      (item) =>
+        !item.product.prices.some(
+          (price) => price.currency === currency,
+        ),
+    )
+
+    if (missingPrices.length > 0) {
+      setCheckoutError(
+        `Some products do not have a ${currency} price. Remove those products or choose another currency.`,
+      )
+      return
+    }
+
+    const {
+      data: sessionData,
+      error: sessionError,
+    } = await supabase.auth.getSession()
+
+    if (sessionError || !sessionData.session) {
+      setCheckoutError(
+        'Please log in before placing an order.',
+      )
+      return
+    }
+
+    setCheckoutLoading(true)
+
+    try {
+      const {
+        data: accounts,
+        error: accountsError,
+      } = await supabase
+        .from('store_bank_accounts')
+        .select('id, bank_name, account_name, account_number, branch, currency, logo_url, is_active, sort_order')
+        .eq('is_active', true)
+        .eq('currency', currency)
+        .order('sort_order', { ascending: true })
+
+      if (accountsError) {
+        throw new Error(
+          'Unable to load bank account details. Please try again.',
+        )
+      }
+
+      if (!accounts || accounts.length === 0) {
+        throw new Error(
+          `No active bank accounts are available for ${currency}. Please contact the server team.`,
+        )
+      }
+
+      const items = cart.map((item) => ({
+        product_id: item.product.id,
+        quantity: item.quantity,
+      }))
+
+      const {
+        data,
+        error: orderError,
+      } = await supabase.rpc(
+        'create_manual_store_order',
+        {
+          p_currency: currency,
+          p_items: items,
+          p_coupon_code: couponCode.trim()
+            ? couponCode.trim().toUpperCase()
+            : null,
+        },
+      )
+
+      if (orderError) {
+        throw new Error(orderError.message)
+      }
+
+      if (!data?.order_id) {
+        throw new Error(
+          'The order could not be created. Please try again.',
+        )
+      }
+
+      setOrder({
+        order_id: data.order_id,
+        order_number: data.order_number,
+        currency: data.currency,
+        subtotal: Number(data.subtotal),
+        automatic_discount: Number(
+          data.automatic_discount ?? 0,
+        ),
+        coupon_code: data.coupon_code ?? null,
+        coupon_discount: Number(
+          data.coupon_discount ?? 0,
+        ),
+        discount_total: Number(
+          data.discount_total ?? 0,
+        ),
+        total: Number(data.total),
+        payment_status: data.payment_status,
+      })
+
+      setCouponCode('')
+      setBankAccounts(accounts as BankAccount[])
+      setCart([])
+      await loadProducts()
+    } catch (err) {
+      setCheckoutError(
+        err instanceof Error
+          ? err.message
+          : 'Checkout failed. Please try again.',
+      )
+    } finally {
+      setCheckoutLoading(false)
+    }
+  }
+
+  async function submitReceipt() {
+    if (!order || !receipt) {
+      setReceiptMessage(
+        'Please select your payment receipt first.',
+      )
+      return
+    }
+
+    if (receipt.size > 5 * 1024 * 1024) {
+      setReceiptMessage(
+        'The receipt must be smaller than 5 MB.',
+      )
+      return
+    }
+
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'application/pdf',
+    ]
+
+    if (!allowedTypes.includes(receipt.type)) {
+      setReceiptMessage(
+        'Please upload a JPG, PNG, WEBP, or PDF receipt.',
+      )
+      return
+    }
+
+    setReceiptLoading(true)
+    setReceiptMessage('')
+
+    try {
+      const {
+        data: { session },
+        error: sessionError,
+      } = await supabase.auth.getSession()
+
+      if (sessionError || !session) {
+        throw new Error(
+          'Your session has expired. Please log in again.',
+        )
+      }
+
+      const safeFileName = receipt.name.replace(
+        /[^a-zA-Z0-9._-]/g,
+        '_',
+      )
+
+      const receiptPath =
+        `${session.user.id}/${order.order_id}/${Date.now()}-${safeFileName}`
+
+      const {
+        error: uploadError,
+      } = await supabase.storage
+        .from('store-payment-receipts')
+        .upload(receiptPath, receipt, {
+          contentType: receipt.type,
+          upsert: false,
+        })
+
+      if (uploadError) {
+        throw new Error(uploadError.message)
+      }
+
+      const {
+        error: submitError,
+      } = await supabase.rpc(
+        'submit_store_payment_receipt',
+        {
+          p_order_id: order.order_id,
+          p_receipt_path: receiptPath,
+        },
+      )
+
+      if (submitError) {
+        throw new Error(submitError.message)
+      }
+
+      setReceiptMessage(
+        'Your receipt has been submitted. Your payment is awaiting owner verification.',
+      )
+
+      setReceipt(null)
+    } catch (err) {
+      setReceiptMessage(
+        err instanceof Error
+          ? err.message
+          : 'Receipt upload failed. Please try again.',
+      )
+    } finally {
+      setReceiptLoading(false)
+    }
+  }
+
+  function startNewOrder() {
+    setOrder(null)
+    setBankAccounts([])
+    setReceipt(null)
+    setReceiptMessage('')
+    setCheckoutError('')
+    setCouponCode('')
+  }
 
   return (
     <main className="public-store-page">
       <header className="navbar">
-        <Link to="/" className="brand"><img src="/images/azurex-logo.png" alt="AzureX Paradise" className="brand-logo" /></Link>
+        <Link to="/" className="brand">
+          <img
+            src="/images/azurex-logo.png"
+            alt="AzureX Paradise"
+            className="brand-logo"
+          />
+        </Link>
+
         <nav className="nav-links">
-          <Link to="/">HOME</Link><Link to="/#announcements">NEWS</Link><Link to="/#connect">CONNECT</Link><Link to="/store" className="store-nav-active">STORE</Link>
+          <Link to="/">HOME</Link>
+          <Link to="/#announcements">NEWS</Link>
+          <Link to="/#connect">CONNECT</Link>
+          <Link
+            to="/store"
+            className="store-nav-active"
+          >
+            STORE
+          </Link>
         </nav>
-        <Link to="/#connect" className="nav-button">JOIN AZUREX <span>↗</span></Link>
+
+        <Link to="/#connect" className="nav-button">
+          JOIN AZUREX <span>↗</span>
+        </Link>
       </header>
 
       <section className="public-store-hero">
-        <span className="eyebrow">THE OFFICIAL AZUREX MARKETPLACE</span>
-        <h1>AZUREX <span>STORE.</span></h1>
-        <p>Discover available products and items from the AzureX network. Your next adventure starts here.</p>
+        <span className="eyebrow">
+          THE OFFICIAL AZUREX MARKETPLACE
+        </span>
+
+        <h1>
+          AZUREX <span>STORE.</span>
+        </h1>
+
+        <p>
+          Discover available products and items from the AzureX network.
+          Your next adventure starts here.
+        </p>
       </section>
 
       <section className="public-store-content">
         <div className="public-store-heading">
-          <div><span className="eyebrow">EXPLORE THE MARKETPLACE</span><h2>AVAILABLE <span>PRODUCTS.</span></h2></div>
-          <span className="public-store-count">{visibleProducts.length} PRODUCTS</span>
+          <div>
+            <span className="eyebrow">
+              EXPLORE THE MARKETPLACE
+            </span>
+
+            <h2>
+              AVAILABLE <span>PRODUCTS.</span>
+            </h2>
+          </div>
+
+          <span className="public-store-count">
+            {visibleProducts.length} PRODUCTS
+          </span>
         </div>
 
-        {!loading && !error && mainCategories.length > 0 && (
-          <div className="public-store-category-browser">
-            <div className="public-store-main-categories" aria-label="Main store categories">
-              <button type="button" className={selectedParentId === 'ALL' ? 'active' : ''} onClick={() => { setSelectedParentId('ALL'); setSelectedChildId('ALL') }}>ALL PRODUCTS</button>
-              {mainCategories.map((category) => (
-                <button type="button" key={category.id} className={selectedParentId === category.id ? 'active' : ''} onClick={() => { setSelectedParentId(category.id); setSelectedChildId('ALL') }}>{category.name.toUpperCase()}</button>
-              ))}
-            </div>
-            {selectedParent && subcategories.length > 0 && (
-              <div className="public-store-subcategories">
-                <span className="public-store-subcategory-label">{selectedParent.name.toUpperCase()} CATEGORIES</span>
-                <div>
-                  <button type="button" className={selectedChildId === 'ALL' ? 'active' : ''} onClick={() => setSelectedChildId('ALL')}>ALL {selectedParent.name.toUpperCase()}</button>
-                  {subcategories.map((child) => (
-                    <button type="button" key={child.id} className={selectedChildId === child.id ? 'active' : ''} onClick={() => setSelectedChildId(child.id)}>{child.name}</button>
-                  ))}
-                </div>
+        {!loading &&
+          !error &&
+          mainCategories.length > 0 && (
+            <div className="public-store-category-browser">
+              <div
+                className="public-store-main-categories"
+                aria-label="Main store categories"
+              >
+                <button
+                  type="button"
+                  className={
+                    selectedParentId === 'ALL' ? 'active' : ''
+                  }
+                  onClick={() => {
+                    setSelectedParentId('ALL')
+                    setSelectedChildId('ALL')
+                  }}
+                >
+                  ALL PRODUCTS
+                </button>
+
+                {mainCategories.map((category) => (
+                  <button
+                    type="button"
+                    key={category.id}
+                    className={
+                      selectedParentId === category.id
+                        ? 'active'
+                        : ''
+                    }
+                    onClick={() => {
+                      setSelectedParentId(category.id)
+                      setSelectedChildId('ALL')
+                    }}
+                  >
+                    {category.name.toUpperCase()}
+                  </button>
+                ))}
               </div>
+
+              {selectedParent &&
+                subcategories.length > 0 && (
+                  <div className="public-store-subcategories">
+                    <span className="public-store-subcategory-label">
+                      {selectedParent.name.toUpperCase()} CATEGORIES
+                    </span>
+
+                    <div>
+                      <button
+                        type="button"
+                        className={
+                          selectedChildId === 'ALL'
+                            ? 'active'
+                            : ''
+                        }
+                        onClick={() =>
+                          setSelectedChildId('ALL')
+                        }
+                      >
+                        ALL {selectedParent.name.toUpperCase()}
+                      </button>
+
+                      {subcategories.map((child) => (
+                        <button
+                          type="button"
+                          key={child.id}
+                          className={
+                            selectedChildId === child.id
+                              ? 'active'
+                              : ''
+                          }
+                          onClick={() =>
+                            setSelectedChildId(child.id)
+                          }
+                        >
+                          {child.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+            </div>
+          )}
+
+        {loading ? (
+          <div
+            className="public-store-message"
+            role="status"
+          >
+            LOADING STORE...
+          </div>
+        ) : error ? (
+          <div
+            className="public-store-message"
+            role="alert"
+          >
+            {error}
+
+            <button
+              type="button"
+              onClick={() => void loadProducts()}
+            >
+              TRY AGAIN
+            </button>
+          </div>
+        ) : visibleProducts.length === 0 ? (
+          <div className="public-store-message">
+            <h3>
+              {selectedParentId === 'ALL'
+                ? 'THE STORE IS CURRENTLY EMPTY.'
+                : 'NO PRODUCTS IN THIS CATEGORY YET.'}
+            </h3>
+
+            <p>
+              Choose another category or check back later.
+            </p>
+
+            {selectedParentId !== 'ALL' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedParentId('ALL')
+                  setSelectedChildId('ALL')
+                }}
+              >
+                VIEW ALL PRODUCTS
+              </button>
             )}
+          </div>
+        ) : (
+          <div className="public-store-grid">
+            {visibleProducts.map((product) => {
+              const selectedPrice = product.prices.find(
+                (price) => price.currency === currency,
+              )
+
+              const outOfStock =
+                !product.is_unlimited_stock &&
+                (product.stock_quantity ?? 0) <= 0
+
+              return (
+                <article
+                  className="public-store-card"
+                  key={product.id}
+                >
+                  <div className="public-store-image">
+                    {product.image_url ? (
+                      <img
+                        src={product.image_url}
+                        alt={product.name}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div className="public-store-image-placeholder">
+                        AZUREX
+                      </div>
+                    )}
+
+                    {product.category && (
+                      <span className="public-store-category">
+                        {product.category.replace(' > ', ' / ')}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="public-store-card-content">
+                    <h3>{product.name}</h3>
+
+                    {product.description && (
+                      <p>{product.description}</p>
+                    )}
+
+                    <div className="public-store-prices">
+                      {product.prices.length > 0 ? (
+                        product.prices.map((price) => {
+                          const discount = getActiveDiscount(
+                            product.id,
+                            price.currency,
+                          )
+
+                          const discountedPrice = discount
+                            ? Math.max(
+                                0,
+                                Math.round(
+                                  (
+                                    price.amount -
+                                    (discount.discount_type === 'percentage'
+                                      ? price.amount *
+                                        (discount.discount_value / 100)
+                                      : discount.discount_value)
+                                  ) * 100,
+                                ) / 100,
+                              )
+                            : price.amount
+
+                          return (
+                            <div
+                              key={price.id}
+                              className="public-store-price-item"
+                            >
+                              {discount ? (
+                                <>
+                                  <span className="public-store-original-price">
+                                    {formatPrice(price)}
+                                  </span>
+
+                                  <strong className="public-store-discounted-price">
+                                    {formatMoney(
+                                      discountedPrice,
+                                      price.currency,
+                                    )}
+                                  </strong>
+
+                                  <span className="public-store-discount-label">
+                                    {discount.discount_type === 'percentage'
+                                      ? `${discount.discount_value}% OFF`
+                                      : `${formatMoney(
+                                          discount.discount_value,
+                                          price.currency,
+                                        )} OFF`}
+                                  </span>
+                                </>
+                              ) : (
+                                <strong>
+                                  {formatPrice(price)}
+                                </strong>
+                              )}
+                            </div>
+                          )
+                        })
+                      ) : (
+                        <span>PRICE UNAVAILABLE</span>
+                      )}
+                    </div>
+
+                    <div className="public-store-stock">
+                      {product.is_unlimited_stock
+                        ? 'IN STOCK'
+                        : (product.stock_quantity ?? 0) > 0
+                          ? `${product.stock_quantity} AVAILABLE`
+                          : 'OUT OF STOCK'}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="store-add-button"
+                      disabled={!selectedPrice || outOfStock}
+                      onClick={() => addToCart(product)}
+                    >
+                      {!selectedPrice
+                        ? `NO ${currency} PRICE`
+                        : outOfStock
+                          ? 'OUT OF STOCK'
+                          : 'ADD TO CART'}
+                    </button>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         )}
 
-        {loading ? <div className="public-store-message" role="status">LOADING STORE...</div>
-          : error ? <div className="public-store-message" role="alert">{error}<button type="button" onClick={() => void loadProducts()}>TRY AGAIN</button></div>
-          : visibleProducts.length === 0 ? (
-            <div className="public-store-message">
-              <h3>{selectedParentId === 'ALL' ? 'THE STORE IS CURRENTLY EMPTY.' : 'NO PRODUCTS IN THIS CATEGORY YET.'}</h3>
-              <p>Choose another category or check back later.</p>
-              {selectedParentId !== 'ALL' && <button type="button" onClick={() => { setSelectedParentId('ALL'); setSelectedChildId('ALL') }}>VIEW ALL PRODUCTS</button>}
+        {!order && (
+          <section
+            className="store-cart-section"
+            id="store-cart"
+          >
+            <div className="store-cart-heading">
+              <div>
+                <span className="eyebrow">
+                  YOUR SELECTION
+                </span>
+
+                <h2>
+                  SHOPPING <span>CART.</span>
+                </h2>
+              </div>
+
+              <span>{cartCount} ITEMS</span>
             </div>
-          ) : (
-            <div className="public-store-grid">
-              {visibleProducts.map((product) => (
-                <article className="public-store-card" key={product.id}>
-                  <div className="public-store-image">
-                    {product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy" decoding="async" /> : <div className="public-store-image-placeholder">AZUREX</div>}
-                    {product.category && <span className="public-store-category">{product.category.replace(' > ', ' / ')}</span>}
+
+            <div className="store-currency-control">
+              <label htmlFor="store-currency">
+                Checkout currency
+              </label>
+
+              <select
+                id="store-currency"
+                value={currency}
+                onChange={(event) =>
+                  setCurrency(event.target.value)
+                }
+              >
+                {CURRENCIES.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {cart.length === 0 ? (
+              <p className="store-cart-empty">
+                Your cart is empty. Add a product to get started.
+              </p>
+            ) : (
+              <>
+                <div className="store-cart-items">
+                  {cart.map((item) => {
+                    const price = item.product.prices.find(
+                      (itemPrice) =>
+                        itemPrice.currency === currency,
+                    )
+
+                    const discountedPrice = price
+                      ? getDiscountedPrice(
+                          item.product,
+                          price.amount,
+                        )
+                      : null
+
+                    return (
+                      <div
+                        className="store-cart-item"
+                        key={item.product.id}
+                      >
+                        <div className="store-cart-item-info">
+                          <strong>{item.product.name}</strong>
+
+                          <span>
+                            {price && discountedPrice !== null
+                              ? formatMoney(
+                                  discountedPrice,
+                                )
+                              : `No ${currency} price`}
+                          </span>
+                        </div>
+
+                        <div className="store-cart-quantity">
+                          <button
+                            type="button"
+                            aria-label={`Decrease ${item.product.name} quantity`}
+                            onClick={() =>
+                              changeQuantity(
+                                item.product.id,
+                                -1,
+                              )
+                            }
+                          >
+                            −
+                          </button>
+
+                          <span>{item.quantity}</span>
+
+                          <button
+                            type="button"
+                            aria-label={`Increase ${item.product.name} quantity`}
+                            disabled={
+                              !item.product.is_unlimited_stock &&
+                              item.quantity >=
+                                (item.product.stock_quantity ?? 0)
+                            }
+                            onClick={() =>
+                              changeQuantity(
+                                item.product.id,
+                                1,
+                              )
+                            }
+                          >
+                            +
+                          </button>
+                        </div>
+
+                        <strong className="store-cart-line-total">
+                          {price && discountedPrice !== null
+                            ? formatMoney(
+                                discountedPrice *
+                                  item.quantity,
+                              )
+                            : 'Unavailable'}
+                        </strong>
+
+                        <button
+                          type="button"
+                          className="store-cart-remove"
+                          onClick={() =>
+                            removeFromCart(item.product.id)
+                          }
+                        >
+                          REMOVE
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                <div className="store-cart-total">
+                  <span>SUBTOTAL</span>
+                  <strong>{formatMoney(cartTotal)}</strong>
+                </div>
+
+                {cartAutomaticDiscount > 0 && (
+                  <div className="store-cart-total store-discount-total">
+                    <span>AUTOMATIC DISCOUNT</span>
+                    <strong>
+                      -{formatMoney(cartAutomaticDiscount)}
+                    </strong>
                   </div>
-                  <div className="public-store-card-content">
-                    <h3>{product.name}</h3>
-                    {product.description && <p>{product.description}</p>}
-                    <div className="public-store-prices">{product.prices.length > 0 ? product.prices.map((price) => <strong key={price.id}>{formatPrice(price)}</strong>) : <span>PRICE UNAVAILABLE</span>}</div>
-                    <div className="public-store-stock">{product.is_unlimited_stock ? 'IN STOCK' : (product.stock_quantity ?? 0) > 0 ? `${product.stock_quantity} AVAILABLE` : 'OUT OF STOCK'}</div>
+                )}
+
+                <div className="store-cart-total">
+                  <span>ESTIMATED TOTAL</span>
+                  <strong>
+                    {formatMoney(cartEstimatedTotal)}
+                  </strong>
+                </div>
+
+                <div className="store-coupon-section">
+                  <label htmlFor="store-coupon-code">
+                    HAVE A COUPON CODE?
+                  </label>
+
+                  <div className="store-coupon-input-row">
+                    <input
+                      id="store-coupon-code"
+                      type="text"
+                      placeholder="ENTER COUPON CODE"
+                      value={couponCode}
+                      onChange={(event) =>
+                        setCouponCode(
+                          event.target.value.toUpperCase(),
+                        )
+                      }
+                      maxLength={64}
+                    />
+                  </div>
+
+                  <p>
+                    Your coupon will be validated during checkout.
+                    The server will automatically choose the better
+                    eligible discount.
+                  </p>
+                </div>
+
+                <p className="store-checkout-note">
+                  Payment is made by manual bank transfer. Your order
+                  will remain pending until the payment receipt is
+                  verified.
+                </p>
+
+                {checkoutError && (
+                  <p
+                    className="store-checkout-error"
+                    role="alert"
+                  >
+                    {checkoutError}
+                  </p>
+                )}
+
+                <button
+                  type="button"
+                  className="store-checkout-button"
+                  disabled={
+                    checkoutLoading || cart.length === 0
+                  }
+                  onClick={() => void startCheckout()}
+                >
+                  {checkoutLoading
+                    ? 'CREATING ORDER...'
+                    : 'CONTINUE TO CHECKOUT'}
+                </button>
+
+                <p className="store-login-note">
+                  You must be logged in to place an order.{' '}
+                  <Link to="/login">
+                    Log in to your AzureX account
+                  </Link>.
+                </p>
+              </>
+            )}
+          </section>
+        )}
+
+        {order && (
+          <section className="store-payment-section">
+            <div className="store-payment-heading">
+              <span className="eyebrow">
+                ORDER CREATED
+              </span>
+
+              <h2>
+                COMPLETE YOUR <span>PAYMENT.</span>
+              </h2>
+
+              <p>
+                Order number:{' '}
+                <strong>#{order.order_number}</strong>
+              </p>
+
+              <div className="store-order-breakdown">
+                <p>
+                  Subtotal:
+                  <strong>
+                    {formatMoney(
+                      order.subtotal,
+                      order.currency,
+                    )}
+                  </strong>
+                </p>
+
+                {order.automatic_discount > 0 && (
+                  <p>
+                    Automatic discount:
+                    <strong>
+                      -
+                      {formatMoney(
+                        order.automatic_discount,
+                        order.currency,
+                      )}
+                    </strong>
+                  </p>
+                )}
+
+                {order.coupon_discount > 0 && (
+                  <p>
+                    Coupon ({order.coupon_code}):
+                    <strong>
+                      -
+                      {formatMoney(
+                        order.coupon_discount,
+                        order.currency,
+                      )}
+                    </strong>
+                  </p>
+                )}
+
+                {order.discount_total > 0 && (
+                  <p>
+                    Total savings:
+                    <strong>
+                      -
+                      {formatMoney(
+                        order.discount_total,
+                        order.currency,
+                      )}
+                    </strong>
+                  </p>
+                )}
+
+                <p className="store-order-final-total">
+                  Amount to pay:
+                  <strong>
+                    {formatMoney(
+                      order.total,
+                      order.currency,
+                    )}
+                  </strong>
+                </p>
+              </div>
+            </div>
+
+            <div className="store-bank-account-list">
+              <h3>
+                TRANSFER TO ONE OF THESE BANK ACCOUNTS
+              </h3>
+
+              {bankAccounts.map((account) => (
+                <article
+                  className="store-bank-account"
+                  key={account.id}
+                >
+                  {account.logo_url && (
+                    <img
+                      src={account.logo_url}
+                      alt={`${account.bank_name} logo`}
+                      loading="lazy"
+                    />
+                  )}
+
+                  <div>
+                    <h4>{account.bank_name}</h4>
+
+                    <p>
+                      <strong>Account name:</strong>{' '}
+                      {account.account_name}
+                    </p>
+
+                    <p>
+                      <strong>Account number:</strong>{' '}
+                      {account.account_number}
+                    </p>
+
+                    {account.branch && (
+                      <p>
+                        <strong>Branch:</strong>{' '}
+                        {account.branch}
+                      </p>
+                    )}
+
+                    <p>
+                      <strong>Currency:</strong>{' '}
+                      {account.currency}
+                    </p>
                   </div>
                 </article>
               ))}
             </div>
-          )}
+
+            <div className="store-receipt-upload">
+              <h3>UPLOAD YOUR PAYMENT RECEIPT</h3>
+
+              <p>
+                Transfer the exact order amount, then upload your bank
+                receipt. Accepted formats: JPG, PNG, WEBP, or PDF.
+                Maximum size: 5 MB.
+              </p>
+
+              <label htmlFor="store-payment-receipt">
+                Select payment receipt
+              </label>
+
+              <input
+                id="store-payment-receipt"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+                onChange={(event) =>
+                  setReceipt(
+                    event.target.files?.[0] ?? null,
+                  )
+                }
+              />
+
+              {receipt && (
+                <p className="store-receipt-filename">
+                  Selected: {receipt.name}
+                </p>
+              )}
+
+              {receiptMessage && (
+                <p
+                  className="store-receipt-message"
+                  role="status"
+                >
+                  {receiptMessage}
+                </p>
+              )}
+
+              <button
+                type="button"
+                className="store-checkout-button"
+                disabled={receiptLoading || !receipt}
+                onClick={() => void submitReceipt()}
+              >
+                {receiptLoading
+                  ? 'UPLOADING RECEIPT...'
+                  : 'SUBMIT PAYMENT RECEIPT'}
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className="store-new-order-button"
+              onClick={startNewOrder}
+            >
+              BACK TO STORE
+            </button>
+          </section>
+        )}
       </section>
 
       <footer className="footer">
-        <Link to="/" className="footer-brand"><img src="/images/azurex-logo.png" alt="AzureX Paradise" className="footer-logo" loading="lazy" decoding="async" /></Link>
-        <p>© {new Date().getFullYear()} AZUREX NETWORK. ALL RIGHTS RESERVED.</p>
+        <Link to="/" className="footer-brand">
+          <img
+            src="/images/azurex-logo.png"
+            alt="AzureX Paradise"
+            className="footer-logo"
+            loading="lazy"
+            decoding="async"
+          />
+        </Link>
+
+        <p>
+          © {new Date().getFullYear()} AZUREX NETWORK.
+          ALL RIGHTS RESERVED.
+        </p>
+
         <Link to="/">BACK TO HOME ↑</Link>
       </footer>
     </main>

@@ -1162,22 +1162,28 @@ function App() {
       <Routes>
         <Route path="/" element={<PublicSite />} />
         <Route path="/store" element={<PublicStore />} />
+
+        {/* OWNER ROUTES */}
         <Route path="/owner" element={<OwnerLogin />} />
         <Route path="/owner/store" element={<StoreManager />} />
         <Route path="/owner/orders" element={<OrdersManager />} />
+        <Route
+          path="/owner/bank-accounts"
+          element={<BankAccountsManager />}
+        />
         <Route
           path="/owner/announcements"
           element={<AnnouncementsManager />}
         />
         <Route path="/owner/*" element={<OwnerDashboard />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+
+        {/* PLAYER ROUTES */}
         <Route path="/login" element={<PlayerAuth />} />
         <Route path="/dashboard" element={<PlayerDashboard />} />
         <Route path="/profile" element={<PlayerProfile />} />
-        <Route
-          path="/owner/bank-accounts"
-          element={<BankAccountsManager />}
-        />
+
+        {/* FALLBACK */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

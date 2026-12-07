@@ -327,3 +327,86 @@
     grid-template-columns: 1fr;
   }
 }
+
+.public-store-price-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.public-store-original-price {
+  color: #8293a6;
+  text-decoration: line-through;
+  font-size: 0.85rem;
+}
+
+.public-store-discounted-price {
+  color: #38bdf8;
+}
+
+.public-store-discount-label {
+  color: #07111d;
+  background: #38bdf8;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.store-discount-total strong {
+  color: #38bdf8;
+}
+
+.store-coupon-section {
+  margin: 22px 0;
+}
+
+.store-coupon-section label {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: 800;
+}
+
+.store-coupon-input-row input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  color: #fff;
+  background: #0b1928;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 8px;
+  outline: none;
+}
+
+.store-coupon-input-row input:focus {
+  border-color: #38bdf8;
+}
+
+.store-coupon-section p {
+  color: #a6b5c5;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.store-order-breakdown {
+  margin-top: 20px;
+  padding: 18px;
+  background: rgba(56, 189, 248, 0.05);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 10px;
+}
+
+.store-order-breakdown p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.store-order-breakdown .store-order-final-total {
+  padding-top: 12px;
+  border-top: 1px solid rgba(125, 211, 252, 0.2);
+  font-size: 1.1rem;
+}

@@ -19,6 +19,9 @@ type Order = {
   payment_status: PaymentStatus
   order_status: OrderStatus
   payment_reference: string | null
+  payment_receipt_path: string | null
+  payment_submitted_at: string | null
+  payment_verified_at: string | null
   created_at: string
   updated_at: string
 }
@@ -33,6 +36,13 @@ type OrderItem = {
   line_total: number
   created_at: string
 }
+
+type ConfirmAction =
+  | 'verify'
+  | 'reject'
+  | 'delete-selected'
+  | 'delete-all'
+  | null
 
 const ORDER_STATUSES: OrderStatus[] = [
   'pending',
@@ -73,16 +83,27 @@ export default function OrdersManager() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [email, setEmail] = useState('')
+
   const [orders, setOrders] = useState<Order[]>([])
   const [items, setItems] = useState<OrderItem[]>([])
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
 
   const [search, setSearch] = useState('')
-  const [paymentFilter, setPaymentFilter] = useState('all')
   const [orderFilter, setOrderFilter] = useState('all')
+
+  const [activeTab, setActiveTab] = useState<'receipts' | 'paid'>('receipts')
+
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
 
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+
+  const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null)
+
+  const [receiptLoading, setReceiptLoading] = useState(false)
+  const [receiptUrl, setReceiptUrl] = useState('')
+  const [receiptOrderId, setReceiptOrderId] = useState('')
+  const [receiptZoom, setReceiptZoom] = useState(1)
 
   const loadOrders = useCallback(async () => {
     const { data: orderData, error: orderError } = await supabase
@@ -109,6 +130,10 @@ export default function OrdersManager() {
       if (!current) return null
       return loadedOrders.find((order) => order.id === current.id) ?? null
     })
+
+    setSelectedIds((current) =>
+      current.filter((id) => loadedOrders.some((order) => order.id === id)),
+    )
   }, [])
 
   useEffect(() => {
@@ -165,6 +190,23 @@ export default function OrdersManager() {
     }
   }, [navigate, loadOrders])
 
+  // Keep payment-review receipts and verified paid orders in separate lists.
+  // Only pending orders with an uploaded receipt need review.
+  const receiptOrdersCount = useMemo(
+    () =>
+      orders.filter(
+        (order) =>
+          Boolean(order.payment_receipt_path) &&
+          order.payment_status === 'pending',
+      ).length,
+    [orders],
+  )
+
+  const paidOrdersCount = useMemo(
+    () => orders.filter((order) => order.payment_status === 'paid').length,
+    [orders],
+  )
+
   const filteredOrders = useMemo(() => {
     const term = search.trim().toLowerCase()
 
@@ -175,20 +217,58 @@ export default function OrdersManager() {
         order.customer_email.toLowerCase().includes(term)
 
       const matchesPayment =
-        paymentFilter === 'all' ||
-        order.payment_status === paymentFilter
+        activeTab === 'receipts'
+          ? Boolean(order.payment_receipt_path) &&
+            order.payment_status === 'pending'
+          : order.payment_status === 'paid'
 
       const matchesOrder =
-        orderFilter === 'all' ||
-        order.order_status === orderFilter
+        orderFilter === 'all' || order.order_status === orderFilter
 
       return matchesSearch && matchesPayment && matchesOrder
     })
-  }, [orders, search, paymentFilter, orderFilter])
+  }, [orders, search, orderFilter, activeTab])
 
   const selectedItems = selectedOrder
     ? items.filter((item) => item.order_id === selectedOrder.id)
     : []
+
+  const allVisibleSelected =
+    filteredOrders.length > 0 &&
+    filteredOrders.every((order) => selectedIds.includes(order.id))
+
+  const receiptIsPdf =
+    selectedOrder?.payment_receipt_path?.toLowerCase().endsWith('.pdf') ?? false
+
+  function clearFilters() {
+    setSearch('')
+    setOrderFilter('all')
+    setSelectedIds([])
+    setMessage('Filters cleared.')
+    setError('')
+  }
+
+  function toggleOrderSelection(id: string) {
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((selectedId) => selectedId !== id)
+        : [...current, id],
+    )
+  }
+
+  function toggleVisibleSelection() {
+    if (allVisibleSelected) {
+      setSelectedIds((current) =>
+        current.filter(
+          (id) => !filteredOrders.some((order) => order.id === id),
+        ),
+      )
+    } else {
+      setSelectedIds((current) => [
+        ...new Set([...current, ...filteredOrders.map((order) => order.id)]),
+      ])
+    }
+  }
 
   async function handleRefresh() {
     setError('')
@@ -204,15 +284,45 @@ export default function OrdersManager() {
     }
   }
 
+  async function handleViewReceipt() {
+    if (!selectedOrder?.payment_receipt_path || receiptLoading) return
+
+    setReceiptLoading(true)
+    setError('')
+    setMessage('')
+    setReceiptUrl('')
+    setReceiptOrderId('')
+    setReceiptZoom(1)
+
+    try {
+      const { data, error: signedUrlError } = await supabase.storage
+        .from('store-payment-receipts')
+        .createSignedUrl(selectedOrder.payment_receipt_path, 60 * 10)
+
+      if (signedUrlError) throw signedUrlError
+
+      setReceiptUrl(data.signedUrl)
+      setReceiptOrderId(selectedOrder.id)
+      setMessage('Payment receipt loaded.')
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Could not load the payment receipt.',
+      )
+    } finally {
+      setReceiptLoading(false)
+    }
+  }
+
   async function handleStatusChange(nextStatus: OrderStatus) {
     if (!selectedOrder || saving) return
 
-    // Fulfilment must not proceed before payment is verified.
     if (
       selectedOrder.payment_status !== 'paid' &&
       (nextStatus === 'processing' || nextStatus === 'completed')
     ) {
-      setError('This order cannot be processed until payment is verified.')
+      setError('Verify payment before processing this order.')
       return
     }
 
@@ -231,13 +341,124 @@ export default function OrdersManager() {
       if (updateError) throw updateError
 
       await loadOrders()
-      setMessage(`Order #${selectedOrder.order_number} updated successfully.`)
+      setMessage(`Order #${selectedOrder.order_number} updated.`)
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Could not update this order.',
       )
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function executeConfirmedAction() {
+    if (!confirmAction || saving) return
+
+    setSaving(true)
+    setError('')
+    setMessage('')
+
+    try {
+      if (confirmAction === 'verify' || confirmAction === 'reject') {
+        if (!selectedOrder) throw new Error('No order selected.')
+
+        if (!selectedOrder.payment_receipt_path) {
+          throw new Error('This order has no submitted receipt.')
+        }
+
+        if (selectedOrder.payment_status === 'paid') {
+          throw new Error('This payment has already been verified.')
+        }
+
+        const updateValues =
+          confirmAction === 'verify'
+            ? {
+                payment_status: 'paid',
+                payment_verified_at: new Date().toISOString(),
+              }
+            : {
+                payment_status: 'failed',
+                payment_verified_at: null,
+              }
+
+        const { error: updateError } = await supabase
+          .from('store_orders')
+          .update(updateValues)
+          .eq('id', selectedOrder.id)
+
+        if (updateError) throw updateError
+
+        await loadOrders()
+
+        setMessage(
+          confirmAction === 'verify'
+            ? `Payment for order #${selectedOrder.order_number} verified.`
+            : `Receipt for order #${selectedOrder.order_number} rejected.`,
+        )
+      }
+
+      if (
+        confirmAction === 'delete-selected' ||
+        confirmAction === 'delete-all'
+      ) {
+        const ids =
+          confirmAction === 'delete-all'
+            ? orders.map((order) => order.id)
+            : [...selectedIds]
+
+        if (ids.length === 0) {
+          throw new Error('There are no orders to delete.')
+        }
+
+        const ordersToDelete = orders.filter((order) =>
+          ids.includes(order.id),
+        )
+
+        const receiptPaths = ordersToDelete
+          .map((order) => order.payment_receipt_path)
+          .filter((path): path is string => Boolean(path))
+
+        // Order items are deleted automatically through ON DELETE CASCADE.
+        const { error: deleteError } = await supabase
+          .from('store_orders')
+          .delete()
+          .in('id', ids)
+
+        if (deleteError) throw deleteError
+
+        let cleanupWarning = ''
+
+        if (receiptPaths.length > 0) {
+          const { error: storageError } = await supabase.storage
+            .from('store-payment-receipts')
+            .remove(receiptPaths)
+
+          if (storageError) {
+            cleanupWarning =
+              ' Some receipt files could not be removed from storage.'
+          }
+        }
+
+        if (selectedOrder && ids.includes(selectedOrder.id)) {
+          setSelectedOrder(null)
+          setReceiptUrl('')
+          setReceiptOrderId('')
+        }
+
+        setSelectedIds([])
+        await loadOrders()
+
+        setMessage(
+          `${ids.length} order(s) permanently deleted.${cleanupWarning}`,
+        )
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'The requested action failed.',
+      )
+    } finally {
+      setSaving(false)
+      setConfirmAction(null)
     }
   }
 
@@ -270,6 +491,9 @@ export default function OrdersManager() {
           <Link className="owner-nav-link active" to="/owner/orders">
             Orders
           </Link>
+          <Link className="owner-nav-link" to="/owner/bank-accounts">
+            Bank Accounts
+          </Link>
           <Link className="owner-nav-link" to="/owner/announcements">
             Announcements
           </Link>
@@ -300,7 +524,7 @@ export default function OrdersManager() {
               AZUREX CONTROL CENTER
             </p>
             <h1>Orders Manager</h1>
-            <p>Review purchases and manage order fulfilment.</p>
+            <p>Review payments, previous purchases and fulfilment.</p>
           </div>
           <span className="owner-secure-label">OWNER ACCESS</span>
         </header>
@@ -311,19 +535,31 @@ export default function OrdersManager() {
         <section className="orders-panel">
           <div className="orders-heading">
             <div>
-              <h2>All Orders</h2>
-              <p>{filteredOrders.length} order(s) found</p>
+              <h2>{activeTab === 'receipts' ? 'Uploaded Receipts' : 'Paid Orders'}</h2>
+              <p>
+                {filteredOrders.length} visible ·{' '}
+                {activeTab === 'receipts' ? receiptOrdersCount : paidOrdersCount} total
+              </p>
             </div>
 
-            <button
+            <div className="orders-toolbar">
+              <button
                 className="orders-refresh-button"
                 type="button"
                 onClick={handleRefresh}
                 disabled={saving}
-            >
-            <span className="orders-refresh-icon">↻</span>
-                Refresh Orders
-            </button>
+              >
+                ↻ Refresh
+              </button>
+
+              <button
+                className="orders-clear-button"
+                type="button"
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </button>
+            </div>
           </div>
 
           <div className="orders-filters">
@@ -334,19 +570,6 @@ export default function OrdersManager() {
               placeholder="Search order number or customer email..."
               aria-label="Search orders"
             />
-
-            <select
-              value={paymentFilter}
-              onChange={(event) => setPaymentFilter(event.target.value)}
-              aria-label="Filter by payment status"
-            >
-              <option value="all">All payment statuses</option>
-              {PAYMENT_STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  Payment: {statusLabel(status)}
-                </option>
-              ))}
-            </select>
 
             <select
               value={orderFilter}
@@ -362,12 +585,91 @@ export default function OrdersManager() {
             </select>
           </div>
 
+          <div className="orders-tabs" role="tablist" aria-label="Order payment lists">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'receipts'}
+              className={`orders-tab ${activeTab === 'receipts' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('receipts')
+                setSelectedIds([])
+                setSelectedOrder(null)
+                setReceiptUrl('')
+                setReceiptOrderId('')
+                setReceiptZoom(1)
+                setMessage('')
+                setError('')
+              }}
+            >
+              Uploaded Receipts <span>{receiptOrdersCount}</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'paid'}
+              className={`orders-tab ${activeTab === 'paid' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('paid')
+                setSelectedIds([])
+                setSelectedOrder(null)
+                setReceiptUrl('')
+                setReceiptOrderId('')
+                setReceiptZoom(1)
+                setMessage('')
+                setError('')
+              }}
+            >
+              Paid Orders <span>{paidOrdersCount}</span>
+            </button>
+          </div>
+
+          <p className="orders-muted orders-tab-description">
+            {activeTab === 'receipts'
+              ? 'Showing only orders with an uploaded receipt awaiting payment verification.'
+              : 'Showing only orders with verified, paid payments.'}
+          </p>
+
+          <div className="orders-delete-toolbar">
+            <label className="orders-select-all">
+              <input
+                type="checkbox"
+                checked={allVisibleSelected}
+                onChange={toggleVisibleSelection}
+                disabled={filteredOrders.length === 0}
+              />
+              Select visible orders
+            </label>
+
+            <span>{selectedIds.length} selected</span>
+
+            <button
+              type="button"
+              className="orders-delete-selected"
+              disabled={selectedIds.length === 0 || saving}
+              onClick={() => setConfirmAction('delete-selected')}
+            >
+              Delete Selected
+            </button>
+
+            <button
+              type="button"
+              className="orders-delete-all"
+              disabled={orders.length === 0 || saving}
+              onClick={() => setConfirmAction('delete-all')}
+            >
+              Delete All
+            </button>
+          </div>
+
           {filteredOrders.length === 0 ? (
             <div className="store-empty">
               <h3>No orders found</h3>
               <p>
-                Orders will appear here when customers make purchases.
-                Try changing your search or filters.
+                {activeTab === 'receipts'
+                  ? 'There are no uploaded receipts awaiting verification.'
+                  : 'There are no paid orders matching your search.'}
               </p>
             </div>
           ) : (
@@ -375,6 +677,7 @@ export default function OrdersManager() {
               <table className="orders-table">
                 <thead>
                   <tr>
+                    <th>Select</th>
                     <th>Order</th>
                     <th>Customer</th>
                     <th>Date</th>
@@ -388,6 +691,14 @@ export default function OrdersManager() {
                 <tbody>
                   {filteredOrders.map((order) => (
                     <tr key={order.id}>
+                      <td>
+                        <input
+                          type="checkbox"
+                          checked={selectedIds.includes(order.id)}
+                          onChange={() => toggleOrderSelection(order.id)}
+                          aria-label={`Select order ${order.order_number}`}
+                        />
+                      </td>
                       <td>#{order.order_number}</td>
                       <td className="orders-customer">
                         {order.customer_email}
@@ -414,6 +725,9 @@ export default function OrdersManager() {
                             setSelectedOrder(order)
                             setMessage('')
                             setError('')
+                            setReceiptUrl('')
+                            setReceiptOrderId('')
+                            setReceiptZoom(1)
                           }}
                         >
                           View
@@ -437,7 +751,11 @@ export default function OrdersManager() {
 
               <button
                 type="button"
-                onClick={() => setSelectedOrder(null)}
+                onClick={() => {
+                  setSelectedOrder(null)
+                  setReceiptUrl('')
+                  setReceiptOrderId('')
+                }}
               >
                 Close details
               </button>
@@ -466,12 +784,146 @@ export default function OrdersManager() {
                   </span>
                 </strong>
               </div>
+              <div>
+                <span>Receipt submitted</span>
+                <strong>
+                  {selectedOrder.payment_submitted_at
+                    ? formatDate(selectedOrder.payment_submitted_at)
+                    : 'Not submitted'}
+                </strong>
+              </div>
+              <div>
+                <span>Payment verified</span>
+                <strong>
+                  {selectedOrder.payment_verified_at
+                    ? formatDate(selectedOrder.payment_verified_at)
+                    : 'Not verified'}
+                </strong>
+              </div>
             </div>
+
+            <h3 className="orders-subheading">Payment Receipt</h3>
+
+            {!selectedOrder.payment_receipt_path ? (
+              <p className="orders-muted">
+                The customer has not submitted a payment receipt.
+              </p>
+            ) : (
+              <div className="orders-payment-review">
+                <div className="orders-receipt-heading">
+                  <p>Uploaded payment receipt</p>
+                  <button
+                    type="button"
+                    className="orders-view-button"
+                    onClick={() => void handleViewReceipt()}
+                    disabled={receiptLoading}
+                  >
+                    {receiptLoading ? 'Loading...' : 'Load Receipt Preview'}
+                  </button>
+                </div>
+
+                {receiptUrl && receiptOrderId === selectedOrder.id && (
+                  <div className="orders-receipt-viewer">
+                    <div className="orders-zoom-controls">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setReceiptZoom((zoom) => Math.max(0.5, zoom - 0.25))
+                        }
+                        disabled={receiptZoom <= 0.5}
+                      >
+                        −
+                      </button>
+
+                      <span>{Math.round(receiptZoom * 100)}%</span>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setReceiptZoom((zoom) => Math.min(3, zoom + 0.25))
+                        }
+                        disabled={receiptZoom >= 3}
+                      >
+                        +
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setReceiptZoom(1)}
+                      >
+                        Reset
+                      </button>
+                    </div>
+
+                    <div className="orders-receipt-canvas">
+                      <div
+                        className="orders-receipt-scaled"
+                        style={{ transform: `scale(${receiptZoom})` }}
+                      >
+                        {receiptIsPdf ? (
+                          <iframe
+                            src={receiptUrl}
+                            title={`Payment receipt for order ${selectedOrder.order_number}`}
+                            className="orders-receipt-pdf"
+                          />
+                        ) : (
+                          <img
+                            src={receiptUrl}
+                            alt={`Payment receipt for order ${selectedOrder.order_number}`}
+                            className="orders-receipt-image"
+                          />
+                        )}
+                      </div>
+                    </div>
+
+                    <a
+                      href={receiptUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="orders-receipt-link"
+                    >
+                      Open original receipt in a new tab
+                    </a>
+                  </div>
+                )}
+
+                {selectedOrder.payment_status !== 'paid' &&
+                  selectedOrder.payment_status !== 'refunded' && (
+                    <div className="orders-payment-actions">
+                      <button
+                        type="button"
+                        className="orders-verify-button"
+                        disabled={saving}
+                        onClick={() => setConfirmAction('verify')}
+                      >
+                        VERIFY PAYMENT
+                      </button>
+
+                      <button
+                        type="button"
+                        className="orders-reject-button"
+                        disabled={saving}
+                        onClick={() => setConfirmAction('reject')}
+                      >
+                        REJECT RECEIPT
+                      </button>
+                    </div>
+                  )}
+
+                {selectedOrder.payment_status === 'paid' && (
+                  <p className="orders-payment-confirmed">
+                    Payment has been verified.
+                  </p>
+                )}
+              </div>
+            )}
 
             <h3 className="orders-subheading">Purchased Items</h3>
 
             {selectedItems.length === 0 ? (
-              <p className="orders-muted">No item records found for this order.</p>
+              <p className="orders-muted">
+                No item records found for this order.
+              </p>
             ) : (
               <div className="orders-items">
                 {selectedItems.map((item) => (
@@ -480,11 +932,17 @@ export default function OrdersManager() {
                       <strong>{item.product_name}</strong>
                       <span>
                         {item.quantity} ×{' '}
-                        {formatMoney(Number(item.unit_price), selectedOrder.currency)}
+                        {formatMoney(
+                          Number(item.unit_price),
+                          selectedOrder.currency,
+                        )}
                       </span>
                     </div>
                     <strong>
-                      {formatMoney(Number(item.line_total), selectedOrder.currency)}
+                      {formatMoney(
+                        Number(item.line_total),
+                        selectedOrder.currency,
+                      )}
                     </strong>
                   </div>
                 ))}
@@ -495,13 +953,19 @@ export default function OrdersManager() {
               <div>
                 <span>Subtotal</span>
                 <strong>
-                  {formatMoney(Number(selectedOrder.subtotal), selectedOrder.currency)}
+                  {formatMoney(
+                    Number(selectedOrder.subtotal),
+                    selectedOrder.currency,
+                  )}
                 </strong>
               </div>
               <div className="orders-grand-total">
                 <span>Total</span>
                 <strong>
-                  {formatMoney(Number(selectedOrder.total), selectedOrder.currency)}
+                  {formatMoney(
+                    Number(selectedOrder.total),
+                    selectedOrder.currency,
+                  )}
                 </strong>
               </div>
             </div>
@@ -509,9 +973,7 @@ export default function OrdersManager() {
             <div className="orders-fulfilment">
               <div>
                 <h3>Fulfilment Status</h3>
-                <p>
-                  Update the order progress. Payment status is read-only.
-                </p>
+                <p>Payment must be verified before processing.</p>
               </div>
 
               <select
@@ -523,19 +985,12 @@ export default function OrdersManager() {
                 aria-label="Change fulfilment status"
               >
                 {ORDER_STATUSES.map((status) => {
-                  const requiresPayment =
-                    status === 'processing' || status === 'completed'
-
                   const blocked =
-                    requiresPayment &&
+                    (status === 'processing' || status === 'completed') &&
                     selectedOrder.payment_status !== 'paid'
 
                   return (
-                    <option
-                      key={status}
-                      value={status}
-                      disabled={blocked}
-                    >
+                    <option key={status} value={status} disabled={blocked}>
                       {statusLabel(status)}
                       {blocked ? ' — payment required' : ''}
                     </option>
@@ -547,12 +1002,95 @@ export default function OrdersManager() {
             {selectedOrder.payment_status !== 'paid' && (
               <p className="orders-warning">
                 This order cannot be processed or completed until its payment
-                has been verified by the payment system.
+                has been verified.
               </p>
             )}
           </section>
         )}
       </section>
+
+      {confirmAction && (
+        <div
+          className="orders-modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !saving) {
+              setConfirmAction(null)
+            }
+          }}
+        >
+          <section
+            className="orders-confirm-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="orders-confirm-title"
+          >
+            <h2 id="orders-confirm-title">
+              {confirmAction === 'verify' && 'Verify Payment'}
+              {confirmAction === 'reject' && 'Reject Receipt'}
+              {confirmAction === 'delete-selected' && 'Delete Selected Orders'}
+              {confirmAction === 'delete-all' && 'Delete ALL Orders'}
+            </h2>
+
+            {confirmAction === 'verify' && (
+              <p>
+                Confirm that you checked the receipt and received payment for
+                order #{selectedOrder?.order_number}.
+              </p>
+            )}
+
+            {confirmAction === 'reject' && (
+              <p>
+                Reject the submitted receipt for order #{selectedOrder?.order_number}?
+                The payment will be marked as failed.
+              </p>
+            )}
+
+            {confirmAction === 'delete-selected' && (
+              <p>
+                Permanently delete {selectedIds.length} selected order(s)?
+                Their order items will also be deleted. This cannot be undone.
+              </p>
+            )}
+
+            {confirmAction === 'delete-all' && (
+              <p className="orders-danger-message">
+                WARNING: This will permanently delete ALL {orders.length} orders,
+                including paid and completed orders, and their associated items.
+                This action cannot be undone.
+              </p>
+            )}
+
+            <div className="orders-modal-actions">
+              <button
+                type="button"
+                className="orders-modal-cancel"
+                disabled={saving}
+                onClick={() => setConfirmAction(null)}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="orders-modal-confirm"
+                disabled={saving}
+                onClick={() => void executeConfirmedAction()}
+              >
+                {saving
+                  ? 'PLEASE WAIT...'
+                  : confirmAction === 'verify'
+                    ? 'VERIFY PAYMENT'
+                    : confirmAction === 'reject'
+                      ? 'REJECT RECEIPT'
+                      : confirmAction === 'delete-all'
+                        ? 'YES, DELETE ALL'
+                        : 'CONFIRM DELETE'}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   )
 }
