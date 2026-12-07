@@ -849,140 +849,6 @@ Membership benefits are activated after payment verification by the AzureX team.
         {message && <p className="store-message">{message}</p>}
         {error && <p className="store-error">{error}</p>}
 
-        <section className="store-category-manager">
-          <div className="store-products-heading">
-            <div>
-              <h2>
-                Store Categories
-              </h2>
-              <p>Organise your store into main categories and subcategories.</p>
-            </div>
-            <div className="store-category-heading-actions">
-              <span className="store-category-total">{categories.filter((item) => !item.parent_id).length} MAIN CATEGORIES</span>
-            </div>
-          </div>
-
-          <form className="store-category-add" onSubmit={handleAddCategory}>
-            <input value={newCategory} onChange={(event) => setNewCategory(event.target.value)} placeholder="New main category (e.g. Survival)" maxLength={60} required />
-            <button type="submit" disabled={categorySaving}>{categorySaving ? 'ADDING...' : 'ADD CATEGORY'}</button>
-          </form>
-
-          <form className="store-category-add store-subcategory-add" onSubmit={handleAddSubcategory}>
-            <select value={subcategoryParentId} onChange={(event) => setSubcategoryParentId(event.target.value)} required>
-              <option value="">Choose parent category</option>
-              {categories.filter((item) => !item.parent_id).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
-            <input value={newSubcategory} onChange={(event) => setNewSubcategory(event.target.value)} placeholder="New subcategory (e.g. Crate Keys)" maxLength={60} required />
-            <button type="submit" disabled={categorySaving || !subcategoryParentId}>{categorySaving ? 'ADDING...' : 'ADD SUBCATEGORY'}</button>
-          </form>
-
-        <div className="store-category-tree">
-          {categories
-            .filter((item) => !item.parent_id)
-            .map((parent) => {
-              const children = categories.filter(
-                (item) => item.parent_id === parent.id,
-              )
-
-              const parentProductCount = products.filter(
-                (product) =>
-                  product.category === parent.name ||
-                  product.category.startsWith(`${parent.name} > `),
-              ).length
-
-              const isCollapsed = !expandedCategoryIds.includes(parent.id)
-
-              return (
-                <article className="store-category-parent" key={parent.id}>
-                  <div className="store-category-parent-heading">
-                    <button
-                      type="button"
-                      className="store-category-collapse"
-                      onClick={() => toggleCategory(parent.id)}
-                      aria-expanded={!isCollapsed}
-                    >
-                      <span className="store-category-arrow">
-                        {isCollapsed ? '▶' : '▼'}
-                      </span>
-
-                      <span className="store-category-title">
-                        <strong>{parent.name}</strong>
-                        <small>
-                          {parentProductCount} product(s) across this category
-                        </small>
-                      </span>
-                    </button>
-
-                    <div className="store-category-actions">
-                      <button
-                        type="button"
-                        onClick={() => handleRenameCategory(parent)}
-                      >
-                        RENAME
-                      </button>
-
-                      <button
-                        type="button"
-                        className="store-category-delete"
-                        onClick={() => handleDeleteCategory(parent)}
-                      >
-                        DELETE
-                      </button>
-                    </div>
-                  </div>
-
-                  {!isCollapsed && (
-                    <>
-                      {children.length > 0 ? (
-                        <div className="store-category-children">
-                          {children.map((child) => {
-                            const path = `${parent.name} > ${child.name}`
-
-                            const count = products.filter(
-                              (product) => product.category === path,
-                            ).length
-
-                            return (
-                              <div className="store-category-child" key={child.id}>
-                                <div>
-                                  <span>↳</span>
-                                  <strong>{child.name}</strong>
-                                  <small>{count} product(s)</small>
-                                </div>
-
-                                <div className="store-category-actions">
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRenameCategory(child)}
-                                  >
-                                    RENAME
-                                  </button>
-
-                                  <button
-                                    type="button"
-                                    className="store-category-delete"
-                                    onClick={() => handleDeleteCategory(child)}
-                                  >
-                                    DELETE
-                                  </button>
-                                </div>
-                              </div>
-                            )
-                          })}
-                        </div>
-                      ) : (
-                        <p className="store-category-no-children">
-                          No subcategories yet. Add one above.
-                        </p>
-                      )}
-                    </>
-                  )}
-                </article>
-              )
-            })}
-        </div>
-        </section>
-
         <section className="store-membership-presets">
           <div className="store-membership-presets-heading">
             <div>
@@ -1312,6 +1178,140 @@ Membership benefits are activated after payment verification by the AzureX team.
           )}
         </section>
       </section>
+
+      <section className="store-category-manager">
+          <div className="store-products-heading">
+            <div>
+              <h2>
+                Store Categories
+              </h2>
+              <p>Organise your store into main categories and subcategories.</p>
+            </div>
+            <div className="store-category-heading-actions">
+              <span className="store-category-total">{categories.filter((item) => !item.parent_id).length} MAIN CATEGORIES</span>
+            </div>
+          </div>
+
+          <form className="store-category-add" onSubmit={handleAddCategory}>
+            <input value={newCategory} onChange={(event) => setNewCategory(event.target.value)} placeholder="New main category (e.g. Survival)" maxLength={60} required />
+            <button type="submit" disabled={categorySaving}>{categorySaving ? 'ADDING...' : 'ADD CATEGORY'}</button>
+          </form>
+
+          <form className="store-category-add store-subcategory-add" onSubmit={handleAddSubcategory}>
+            <select value={subcategoryParentId} onChange={(event) => setSubcategoryParentId(event.target.value)} required>
+              <option value="">Choose parent category</option>
+              {categories.filter((item) => !item.parent_id).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+            </select>
+            <input value={newSubcategory} onChange={(event) => setNewSubcategory(event.target.value)} placeholder="New subcategory (e.g. Crate Keys)" maxLength={60} required />
+            <button type="submit" disabled={categorySaving || !subcategoryParentId}>{categorySaving ? 'ADDING...' : 'ADD SUBCATEGORY'}</button>
+          </form>
+
+        <div className="store-category-tree">
+          {categories
+            .filter((item) => !item.parent_id)
+            .map((parent) => {
+              const children = categories.filter(
+                (item) => item.parent_id === parent.id,
+              )
+
+              const parentProductCount = products.filter(
+                (product) =>
+                  product.category === parent.name ||
+                  product.category.startsWith(`${parent.name} > `),
+              ).length
+
+              const isCollapsed = !expandedCategoryIds.includes(parent.id)
+
+              return (
+                <article className="store-category-parent" key={parent.id}>
+                  <div className="store-category-parent-heading">
+                    <button
+                      type="button"
+                      className="store-category-collapse"
+                      onClick={() => toggleCategory(parent.id)}
+                      aria-expanded={!isCollapsed}
+                    >
+                      <span className="store-category-arrow">
+                        {isCollapsed ? '▶' : '▼'}
+                      </span>
+
+                      <span className="store-category-title">
+                        <strong>{parent.name}</strong>
+                        <small>
+                          {parentProductCount} product(s) across this category
+                        </small>
+                      </span>
+                    </button>
+
+                    <div className="store-category-actions">
+                      <button
+                        type="button"
+                        onClick={() => handleRenameCategory(parent)}
+                      >
+                        RENAME
+                      </button>
+
+                      <button
+                        type="button"
+                        className="store-category-delete"
+                        onClick={() => handleDeleteCategory(parent)}
+                      >
+                        DELETE
+                      </button>
+                    </div>
+                  </div>
+
+                  {!isCollapsed && (
+                    <>
+                      {children.length > 0 ? (
+                        <div className="store-category-children">
+                          {children.map((child) => {
+                            const path = `${parent.name} > ${child.name}`
+
+                            const count = products.filter(
+                              (product) => product.category === path,
+                            ).length
+
+                            return (
+                              <div className="store-category-child" key={child.id}>
+                                <div>
+                                  <span>↳</span>
+                                  <strong>{child.name}</strong>
+                                  <small>{count} product(s)</small>
+                                </div>
+
+                                <div className="store-category-actions">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRenameCategory(child)}
+                                  >
+                                    RENAME
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    className="store-category-delete"
+                                    onClick={() => handleDeleteCategory(child)}
+                                  >
+                                    DELETE
+                                  </button>
+                                </div>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      ) : (
+                        <p className="store-category-no-children">
+                          No subcategories yet. Add one above.
+                        </p>
+                      )}
+                    </>
+                  )}
+                </article>
+              )
+            })}
+        </div>
+        </section>
 
       {pendingDelete && (
         <div
