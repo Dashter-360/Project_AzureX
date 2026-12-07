@@ -1,6 +1,5 @@
-
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 type StorePrice = {
@@ -72,12 +71,15 @@ type CreatedOrder = {
 const CURRENCIES = ['LKR', 'USD', 'EUR', 'GBP', 'INR', 'AUD', 'CAD']
 
 export default function PublicStore() {
+  const location = useLocation()
+
   const [products, setProducts] = useState<StoreProduct[]>([])
   const [categories, setCategories] = useState<StoreCategory[]>([])
   const [discounts, setDiscounts] = useState<ProductDiscount[]>([])
 
   const [selectedParentId, setSelectedParentId] = useState('ALL')
   const [selectedChildId, setSelectedChildId] = useState('ALL')
+  const [categoriesExpanded, setCategoriesExpanded] = useState(false)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -231,8 +233,42 @@ export default function PublicStore() {
     }
   }, [loadProducts])
 
+  // The Community section links directly to the highlighted membership showcase.
+  useEffect(() => {
+    if (location.hash !== '#memberships' || loading || categories.length === 0) return
+
+    requestAnimationFrame(() => {
+      document.getElementById('memberships')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    })
+  }, [location.hash, loading, categories])
+
+  const membershipProducts = useMemo(
+    () =>
+      products.filter((product) => {
+        const category = product.category?.trim().toLowerCase() ?? ''
+        return category === 'memberships' || category.startsWith('memberships > ')
+      }),
+    [products],
+  )
+
+  const hasMembershipCategory = categories.some(
+    (category) => !category.parent_id && category.name.trim().toLowerCase() === 'memberships',
+  )
+
+  const regularProducts = useMemo(
+    () => products.filter((product) => !membershipProducts.some((item) => item.id === product.id)),
+    [products, membershipProducts],
+  )
+
   const mainCategories = useMemo(
-    () => categories.filter((category) => !category.parent_id),
+    () =>
+      categories.filter(
+        (category) =>
+          !category.parent_id && category.name.trim().toLowerCase() !== 'memberships',
+      ),
     [categories],
   )
 
@@ -246,8 +282,8 @@ export default function PublicStore() {
   )
 
   const visibleProducts = useMemo(() => {
-    if (selectedParentId === 'ALL') return products
-    if (!selectedParent) return products
+    if (selectedParentId === 'ALL') return regularProducts
+    if (!selectedParent) return regularProducts
 
     if (selectedChildId !== 'ALL') {
       const child = categories.find(
@@ -256,19 +292,19 @@ export default function PublicStore() {
 
       if (!child) return []
 
-      return products.filter(
+      return regularProducts.filter(
         (product) =>
           product.category === `${selectedParent.name} > ${child.name}`,
       )
     }
 
-    return products.filter(
+    return regularProducts.filter(
       (product) =>
         product.category === selectedParent.name ||
         product.category?.startsWith(`${selectedParent.name} > `),
     )
   }, [
-    products,
+    regularProducts,
     categories,
     selectedParentId,
     selectedChildId,
@@ -697,7 +733,78 @@ export default function PublicStore() {
         </p>
       </section>
 
-      <section className="public-store-content">
+      {hasMembershipCategory && (
+        <section className="public-store-memberships" id="memberships">
+          <div className="public-store-membership-heading">
+            <span className="eyebrow">AZUREX COMMUNITY EXCLUSIVE</span>
+            <h2>CHOOSE YOUR <span>MEMBERSHIP.</span></h2>
+            <p>Unlock lifetime community perks with a one-time purchase. Memberships are activated after your payment is verified by the AzureX team.</p>
+          </div>
+
+          {membershipProducts.length === 0 ? (
+            <div className="public-store-membership-empty">
+              Membership options are being prepared. Check back soon.
+            </div>
+          ) : (
+            <div className="public-store-membership-grid">
+              {membershipProducts.map((product) => {
+                const selectedPrice = product.prices.find((price) => price.currency === currency)
+                const outOfStock = !product.is_unlimited_stock && (product.stock_quantity ?? 0) <= 0
+                const discount = selectedPrice ? getActiveDiscount(product.id, currency) : undefined
+                const discountedPrice = selectedPrice
+                  ? discount
+                    ? Math.max(0, Math.round((selectedPrice.amount - (discount.discount_type === 'percentage' ? selectedPrice.amount * (discount.discount_value / 100) : discount.discount_value)) * 100) / 100)
+                    : selectedPrice.amount
+                  : null
+
+                return (
+                  <article className="public-store-membership-card" key={product.id}>
+                    <div className="public-store-membership-card-top">
+                      <span>AZUREX LIFETIME</span>
+                      <span className="public-store-membership-tag">ONE-TIME</span>
+                    </div>
+                    {product.image_url ? (
+                      <img src={product.image_url} alt={product.name} loading="lazy" decoding="async" />
+                    ) : (
+                      <div className="public-store-membership-placeholder">AZUREX</div>
+                    )}
+                    <div className="public-store-membership-card-content">
+                      <h3>{product.name}</h3>
+                      {product.description && <p>{product.description}</p>}
+                      <div className="public-store-membership-price">
+                        {selectedPrice && discountedPrice !== null ? (
+                          <>
+                            {discount && <span className="public-store-original-price">{formatPrice(selectedPrice)}</span>}
+                            <strong>{formatMoney(discountedPrice)}</strong>
+                            {discount && <small>{discount.discount_type === 'percentage' ? `${discount.discount_value}% OFF` : `${formatMoney(discount.discount_value)} OFF`}</small>}
+                          </>
+                        ) : (
+                          <strong>PRICE NOT SET</strong>
+                        )}
+                      </div>
+                      <ul>
+                        <li>Lifetime membership</li>
+                        <li>One-time payment</li>
+                        <li>Owner-verified activation</li>
+                      </ul>
+                      <button
+                        type="button"
+                        className="store-add-button"
+                        disabled={!selectedPrice || outOfStock}
+                        onClick={() => addToCart(product)}
+                      >
+                        {!selectedPrice ? `NO ${currency} PRICE` : outOfStock ? 'OUT OF STOCK' : 'GET MEMBERSHIP'}
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
+      <section className="public-store-content" id="store-products">
         <div className="public-store-heading">
           <div>
             <span className="eyebrow">
@@ -718,83 +825,97 @@ export default function PublicStore() {
           !error &&
           mainCategories.length > 0 && (
             <div className="public-store-category-browser">
-              <div
-                className="public-store-main-categories"
-                aria-label="Main store categories"
+              <button
+                type="button"
+                className="public-store-category-toggle"
+                aria-expanded={categoriesExpanded}
+                aria-controls="public-store-category-options"
+                onClick={() => setCategoriesExpanded((current) => !current)}
               >
-                <button
-                  type="button"
-                  className={
-                    selectedParentId === 'ALL' ? 'active' : ''
-                  }
-                  onClick={() => {
-                    setSelectedParentId('ALL')
-                    setSelectedChildId('ALL')
-                  }}
-                >
-                  ALL PRODUCTS
-                </button>
+                <span>BROWSE STORE CATEGORIES</span>
+                <span aria-hidden="true">{categoriesExpanded ? '−' : '+'}</span>
+              </button>
 
-                {mainCategories.map((category) => (
+              {categoriesExpanded && (
+                <div className="public-store-category-options" id="public-store-category-options">
+                <div
+                  className="public-store-main-categories"
+                  aria-label="Main store categories"
+                >
                   <button
                     type="button"
-                    key={category.id}
                     className={
-                      selectedParentId === category.id
-                        ? 'active'
-                        : ''
+                      selectedParentId === 'ALL' ? 'active' : ''
                     }
                     onClick={() => {
-                      setSelectedParentId(category.id)
+                      setSelectedParentId('ALL')
                       setSelectedChildId('ALL')
                     }}
                   >
-                    {category.name.toUpperCase()}
+                    ALL PRODUCTS
                   </button>
-                ))}
-              </div>
 
-              {selectedParent &&
-                subcategories.length > 0 && (
-                  <div className="public-store-subcategories">
-                    <span className="public-store-subcategory-label">
-                      {selectedParent.name.toUpperCase()} CATEGORIES
-                    </span>
+                  {mainCategories.map((category) => (
+                    <button
+                      type="button"
+                      key={category.id}
+                      className={
+                        selectedParentId === category.id
+                          ? 'active'
+                          : ''
+                      }
+                      onClick={() => {
+                        setSelectedParentId(category.id)
+                        setSelectedChildId('ALL')
+                      }}
+                    >
+                      {category.name.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
 
-                    <div>
-                      <button
-                        type="button"
-                        className={
-                          selectedChildId === 'ALL'
-                            ? 'active'
-                            : ''
-                        }
-                        onClick={() =>
-                          setSelectedChildId('ALL')
-                        }
-                      >
-                        ALL {selectedParent.name.toUpperCase()}
-                      </button>
+                {selectedParent &&
+                  subcategories.length > 0 && (
+                    <div className="public-store-subcategories">
+                      <span className="public-store-subcategory-label">
+                        {selectedParent.name.toUpperCase()} CATEGORIES
+                      </span>
 
-                      {subcategories.map((child) => (
+                      <div>
                         <button
                           type="button"
-                          key={child.id}
                           className={
-                            selectedChildId === child.id
+                            selectedChildId === 'ALL'
                               ? 'active'
-                              : ''
-                          }
+                              : ''}
                           onClick={() =>
-                            setSelectedChildId(child.id)
+                            setSelectedChildId('ALL')
                           }
                         >
-                          {child.name}
+                          ALL {selectedParent.name.toUpperCase()}
                         </button>
-                      ))}
+
+                        {subcategories.map((child) => (
+                          <button
+                            type="button"
+                            key={child.id}
+                            className={
+                              selectedChildId === child.id
+                                ? 'active'
+                                : ''
+                            }
+                            onClick={() =>
+                              setSelectedChildId(child.id)
+                            }
+                          >
+                            {child.name}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
+              )}
             </div>
           )}
 

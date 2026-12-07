@@ -13,6 +13,7 @@ import PlayerAuth from './pages/PlayerAuth'
 import PlayerDashboard from './pages/PlayerDashboard'
 import PlayerProfile from './pages/PlayerProfile'
 import BankAccountsManager from './pages/owner/BankAccountsManager'
+import DiscountsManager from './pages/owner/DiscountsManager'
 
 const SERVER_ADDRESS = 'azurex.site'
 const JAVA_PORT = '4013'
@@ -1131,6 +1132,44 @@ useEffect(() => {
             <span>↗</span>
           </a>
         </div>
+        
+        {/* FEATURED LIFETIME MEMBERSHIPS */}
+        <div className="community-membership">
+          <div className="community-membership-content">
+            <span className="community-membership-label">
+              AZUREX EXCLUSIVE
+            </span>
+
+            <h3>
+              UNLOCK YOUR <span>AZUREX LEGACY.</span>
+            </h3>
+
+            <p>
+              Become an official AzureX member. Unlock exclusive
+              membership benefits with a one-time purchase and
+              enjoy lifetime access.
+            </p>
+
+            <div className="community-membership-features">
+              <span>✓ Lifetime Membership</span>
+              <span>✓ Exclusive Member Benefits</span>
+              <span>✓ One-Time Payment</span>
+            </div>
+
+            <Link
+              to="/store#memberships"
+              className="community-membership-button"
+            >
+              EXPLORE MEMBERSHIPS <span>↗</span>
+            </Link>
+          </div>
+
+          <div className="community-membership-decoration">
+            <span>AZUREX</span>
+            <strong>MEMBER</strong>
+            <small>YOUR LEGACY STARTS HERE</small>
+          </div>
+        </div>
       </section>
 
       {/* FOOTER */}
@@ -1184,6 +1223,7 @@ function App() {
 
         {/* FALLBACK */}
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/owner/discounts" element={<DiscountsManager />} />
       </Routes>
     </BrowserRouter>
   )

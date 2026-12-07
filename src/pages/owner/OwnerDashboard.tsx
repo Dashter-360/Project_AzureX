@@ -96,6 +96,9 @@ export default function OwnerDashboard() {
           <Link className="owner-nav-link" to="/owner/bank-accounts">
             Bank Accounts
           </Link>
+          <Link className="owner-nav-link" to="/owner/discounts">
+            Discounts
+          </Link>
         </nav>
 
         <div className="owner-sidebar-bottom">

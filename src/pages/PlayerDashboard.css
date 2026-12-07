@@ -1,3 +1,189 @@
 .player-dashboard-page{min-height:100vh;position:relative;overflow:hidden;background:#07111d;color:#edf7ff;font-family:Inter,Arial,sans-serif}.player-dashboard-glow{position:absolute;width:520px;height:520px;top:80px;right:-220px;background:radial-gradient(circle,rgba(56,189,248,.14),transparent 68%);pointer-events:none}.player-dashboard-header{height:82px;padding:0 clamp(22px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(148,190,220,.13);position:relative;z-index:1}.player-dashboard-logo img{display:block;width:150px;max-height:54px;object-fit:contain}.player-dashboard-nav{display:flex;align-items:center;gap:30px}.player-dashboard-nav a,.player-dashboard-nav button{font:700 11px Inter,Arial,sans-serif;letter-spacing:1.3px;color:#a9bdce;text-decoration:none;background:none;border:0;cursor:pointer}.player-dashboard-nav a:hover,.player-dashboard-nav button:hover{color:#58c9fa}.player-dashboard-nav button:disabled{opacity:.5;cursor:wait}.player-dashboard-content{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:64px 0 24px;position:relative;z-index:1}.player-dashboard-welcome{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:38px}.player-dashboard-eyebrow{display:block;color:#55c7f7;font-size:10px;font-weight:800;letter-spacing:2px}.player-dashboard-welcome h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(38px,6vw,66px);line-height:1;margin:13px 0 12px;letter-spacing:.5px}.player-dashboard-welcome h1 span{color:#58c9fa}.player-dashboard-welcome p,.player-dashboard-server p,.player-dashboard-help p{color:#91a6b9;font-size:13px;line-height:1.8;margin:0;max-width:620px}.player-dashboard-avatar{width:76px;height:76px;flex:0 0 76px;border:1px solid rgba(88,201,250,.55);border-radius:20px;background:linear-gradient(145deg,rgba(56,189,248,.22),rgba(56,189,248,.04));display:grid;place-items:center;color:#78d5ff;font-family:'Barlow Condensed',Impact,sans-serif;font-size:38px}.player-dashboard-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.player-dashboard-panel{min-width:0;padding:26px;border:1px solid rgba(148,190,220,.15);border-radius:14px;background:linear-gradient(145deg,rgba(17,34,51,.94),rgba(9,22,36,.96));box-shadow:0 18px 55px rgba(0,0,0,.12)}.player-dashboard-panel h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:25px;letter-spacing:.7px;margin:8px 0 20px}.player-dashboard-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.player-dashboard-status{display:flex;align-items:center;gap:7px;color:#8de2b0;font-size:9px;font-weight:800;letter-spacing:1px;white-space:nowrap}.player-dashboard-status i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.7)}.player-dashboard-details{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px}.player-dashboard-details div{min-width:0}.player-dashboard-details span,.player-dashboard-server-address span{display:block;color:#71899d;font-size:9px;font-weight:800;letter-spacing:1.2px;margin-bottom:8px}.player-dashboard-details strong{display:block;color:#e4f2fc;font-size:13px;font-weight:600;overflow-wrap:anywhere}.player-dashboard-details .player-dashboard-id{font-size:10px;color:#9cb3c7}.player-dashboard-server{background:linear-gradient(145deg,rgba(11,48,70,.96),rgba(9,24,39,.98));border-color:rgba(56,189,248,.25)}.player-dashboard-server h2{margin-bottom:8px}.player-dashboard-server-address{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:14px;background:rgba(3,13,23,.55);border:1px solid rgba(128,190,220,.15);border-radius:9px}.player-dashboard-server-address strong{font-size:14px;letter-spacing:.3px}.player-dashboard-server-address button{border:0;border-radius:6px;padding:10px 13px;background:#38bdf8;color:#041421;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;white-space:nowrap}.player-dashboard-server-note{margin-top:12px;color:#7894a9;font-size:10px}.player-dashboard-shortcuts h2,.player-dashboard-help h2{margin-bottom:15px}.player-dashboard-shortcut-list{display:grid;gap:9px}.player-dashboard-shortcut-list a{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid rgba(148,190,220,.11);border-radius:9px;text-decoration:none;color:#eaf6ff;transition:border-color .2s,background .2s}.player-dashboard-shortcut-list a:hover{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.06)}.player-dashboard-shortcut-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:rgba(56,189,248,.12);color:#69d0ff;font-size:18px}.player-dashboard-shortcut-list a>span:nth-child(2){display:grid;gap:4px;flex:1}.player-dashboard-shortcut-list strong{font-size:10px;letter-spacing:1px}.player-dashboard-shortcut-list small{font-size:10px;color:#8098ac}.player-dashboard-shortcut-list b{color:#58c9fa}.player-dashboard-help{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.player-dashboard-support-link{display:inline-flex;align-items:center;gap:16px;margin-top:20px;padding:12px 15px;border:1px solid rgba(56,189,248,.45);border-radius:6px;color:#70d3ff;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px}.player-dashboard-footer{display:flex;justify-content:space-between;gap:15px;margin-top:35px;padding-top:18px;border-top:1px solid rgba(148,190,220,.12);color:#60788d;font-size:9px;font-weight:700;letter-spacing:1.2px}.player-dashboard-loading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:#07111d;color:#75d3ff;font-size:11px;font-weight:800;letter-spacing:1.5px}.player-dashboard-spinner{width:30px;height:30px;border:2px solid rgba(88,201,250,.2);border-top-color:#58c9fa;border-radius:50%;animation:player-dashboard-spin .8s linear infinite}@keyframes player-dashboard-spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.player-dashboard-header{height:72px;padding:0 20px}.player-dashboard-logo img{width:120px}.player-dashboard-nav{gap:14px}.player-dashboard-nav a,.player-dashboard-nav button{font-size:9px;letter-spacing:.7px}.player-dashboard-content{padding-top:42px}.player-dashboard-grid{grid-template-columns:1fr}.player-dashboard-panel{padding:21px}.player-dashboard-welcome h1{font-size:43px}.player-dashboard-avatar{width:58px;height:58px;flex-basis:58px;border-radius:15px;font-size:29px}}
 @media(max-width:460px){.player-dashboard-nav{gap:10px}.player-dashboard-nav a,.player-dashboard-nav button{font-size:8px}.player-dashboard-logo img{width:100px}.player-dashboard-welcome{align-items:flex-start}.player-dashboard-welcome h1{font-size:36px}.player-dashboard-welcome p{font-size:12px}.player-dashboard-details{grid-template-columns:1fr}.player-dashboard-panel-heading{flex-direction:column}.player-dashboard-footer{flex-direction:column}}
+/* =================================
+   PLAYER LIFETIME MEMBERSHIPS
+================================= */
+
+.player-dashboard-memberships {
+  grid-column: 1 / -1;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background:
+    radial-gradient(ellipse at top right, rgba(14, 165, 233, 0.12), transparent 55%),
+    rgba(7, 17, 29, 0.9);
+}
+
+.player-membership-count {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.player-membership-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 120px;
+  color: #a6b5c5;
+  font-size: 12px;
+}
+
+.player-membership-error {
+  color: #fca5a5;
+}
+
+.player-membership-empty {
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.player-membership-empty-icon {
+  color: #38bdf8;
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.player-membership-empty h3 {
+  color: #f1f5f9;
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+
+.player-membership-empty p {
+  max-width: 480px;
+  margin: 0 auto 22px;
+  color: #a6b5c5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.player-membership-store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 45px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #03111e;
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.player-membership-store-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.player-membership-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.player-membership-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 13px;
+  background: rgba(5, 16, 29, 0.8);
+}
+
+.player-membership-card-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.13);
+  color: #7dd3fc;
+  font-size: 22px;
+}
+
+.player-membership-card-info {
+  min-width: 0;
+}
+
+.player-membership-card-info h3 {
+  margin: 0 0 10px;
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.player-membership-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.player-membership-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.player-membership-status.is-active {
+  color: #4ade80;
+}
+
+.player-membership-status.is-active i {
+  background: #4ade80;
+  box-shadow: 0 0 9px rgba(74, 222, 128, 0.6);
+}
+
+.player-membership-status.is-revoked {
+  color: #f87171;
+}
+
+.player-membership-status.is-revoked i {
+  background: #f87171;
+}
+
+.player-membership-card-info p {
+  margin: 5px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.player-membership-lifetime {
+  display: block;
+  margin-top: 12px;
+  color: #7dd3fc;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+}
+
+@media (max-width: 600px) {
+  .player-membership-list {
+    grid-template-columns: 1fr;
+  }
+
+  .player-membership-card {
+    padding: 17px;
+  }
+
+  .player-membership-empty {
+    padding: 25px 10px;
+  }
+}   

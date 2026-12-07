@@ -87,6 +87,8 @@ export default function StoreManager() {
   const [products, setProducts] = useState<Product[]>([])
   const [prices, setPrices] = useState<Price[]>([])
   const [categories, setCategories] = useState<StoreCategory[]>([])
+  const [expandedCategoryIds, setExpandedCategoryIds] = useState<string[]>([])
+  const [creatingMembershipTemplates, setCreatingMembershipTemplates] = useState(false)
   const [newCategory, setNewCategory] = useState('')
   const [newSubcategory, setNewSubcategory] = useState('')
   const [subcategoryParentId, setSubcategoryParentId] = useState('')
@@ -190,6 +192,14 @@ export default function StoreManager() {
     }
   }, [navigate, loadProducts])
 
+  function toggleCategory(categoryId: string) {
+    setExpandedCategoryIds((current) =>
+      current.includes(categoryId)
+        ? current.filter((id) => id !== categoryId)
+        : [...current, categoryId],
+    )
+  }
+
   function updateField<K extends keyof ProductForm>(
     field: K,
     value: ProductForm[K],
@@ -259,6 +269,119 @@ export default function StoreManager() {
       setError(err instanceof Error ? err.message : 'Could not add subcategory.')
     } finally {
       setCategorySaving(false)
+    }
+  }
+
+  async function handleCreateMembershipTemplates() {
+    if (creatingMembershipTemplates) return
+
+    setCreatingMembershipTemplates(true)
+    setError('')
+    setMessage('')
+
+    const templates = [
+      {
+        tier: 'Bronze',
+        name: 'AzureX Bronze Lifetime Membership',
+        slug: 'azurex-bronze-lifetime-membership',
+        description: 'BRONZE LIFETIME MEMBERSHIP\n\nA starter AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
+      },
+      {
+        tier: 'Silver',
+        name: 'AzureX Silver Lifetime Membership',
+        slug: 'azurex-silver-lifetime-membership',
+        description: 'SILVER LIFETIME MEMBERSHIP\n\nAn enhanced AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
+      },
+      {
+        tier: 'Gold',
+        name: 'AzureX Gold Lifetime Membership',
+        slug: 'azurex-gold-lifetime-membership',
+        description: 'GOLD LIFETIME MEMBERSHIP\n\nThe premium AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
+      },
+    ]
+
+    try {
+      let { data: membershipRoot, error: rootError } = await supabase
+        .from('store_categories')
+        .select('id, name, parent_id, sort_order')
+        .is('parent_id', null)
+        .ilike('name', 'Memberships')
+        .maybeSingle()
+
+      if (rootError) throw rootError
+
+      if (!membershipRoot) {
+        const { data, error: insertRootError } = await supabase
+          .from('store_categories')
+          .insert({ name: 'Memberships', parent_id: null, sort_order: 900 })
+          .select('id, name, parent_id, sort_order')
+          .single()
+        if (insertRootError) throw insertRootError
+        membershipRoot = data
+      }
+
+      let createdProducts = 0
+      let existingProducts = 0
+
+      for (const template of templates) {
+        let { data: childCategory, error: childError } = await supabase
+          .from('store_categories')
+          .select('id, name, parent_id, sort_order')
+          .eq('parent_id', membershipRoot.id)
+          .ilike('name', template.tier)
+          .maybeSingle()
+
+        if (childError) throw childError
+
+        if (!childCategory) {
+          const { data, error: insertChildError } = await supabase
+            .from('store_categories')
+            .insert({
+              name: template.tier,
+              parent_id: membershipRoot.id,
+              sort_order: templates.findIndex((item) => item.tier === template.tier) + 1,
+            })
+            .select('id, name, parent_id, sort_order')
+            .single()
+          if (insertChildError) throw insertChildError
+          childCategory = data
+        }
+
+        const { data: existingProduct, error: productLookupError } = await supabase
+          .from('store_products')
+          .select('id')
+          .eq('slug', template.slug)
+          .maybeSingle()
+
+        if (productLookupError) throw productLookupError
+        if (existingProduct) {
+          existingProducts += 1
+          continue
+        }
+
+        const { error: productInsertError } = await supabase
+          .from('store_products')
+          .insert({
+            name: template.name,
+            slug: template.slug,
+            description: template.description,
+            category: `${membershipRoot.name} > ${childCategory.name}`,
+            image_url: null,
+            stock_quantity: null,
+            is_unlimited_stock: true,
+            is_published: false,
+          })
+
+        if (productInsertError) throw productInsertError
+        createdProducts += 1
+      }
+
+      await loadProducts()
+      setMessage(`${createdProducts} membership template(s) created as drafts. ${existingProducts} existing template(s) were left unchanged. Edit each template, add your prices and images, then publish when ready.`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create the membership templates.')
+    } finally {
+      setCreatingMembershipTemplates(false)
     }
   }
 
@@ -667,6 +790,9 @@ export default function StoreManager() {
           <Link className="owner-nav-link active" to="/owner/store">
             Store
           </Link>
+          <Link className="owner-nav-link" to="/owner/discounts">
+            Discounts
+          </Link>
           <Link className="owner-nav-link" to="/owner/announcements">
             Announcements
           </Link>
@@ -709,7 +835,17 @@ export default function StoreManager() {
               <h2>Store Categories</h2>
               <p>Organise your store into main categories and subcategories.</p>
             </div>
-            <span className="store-category-total">{categories.filter((item) => !item.parent_id).length} MAIN CATEGORIES</span>
+            <div className="store-category-heading-actions">
+              <span className="store-category-total">{categories.filter((item) => !item.parent_id).length} MAIN CATEGORIES</span>
+              <button
+                type="button"
+                className="store-membership-template-button"
+                onClick={() => void handleCreateMembershipTemplates()}
+                disabled={creatingMembershipTemplates}
+              >
+                {creatingMembershipTemplates ? 'CREATING TEMPLATES...' : 'CREATE MEMBERSHIP TEMPLATES'}
+              </button>
+            </div>
           </div>
 
           <form className="store-category-add" onSubmit={handleAddCategory}>
@@ -726,38 +862,111 @@ export default function StoreManager() {
             <button type="submit" disabled={categorySaving || !subcategoryParentId}>{categorySaving ? 'ADDING...' : 'ADD SUBCATEGORY'}</button>
           </form>
 
-          <div className="store-category-tree">
-            {categories.filter((item) => !item.parent_id).map((parent) => {
-              const children = categories.filter((item) => item.parent_id === parent.id)
-              const parentProductCount = products.filter((product) => product.category === parent.name || product.category.startsWith(`${parent.name} > `)).length
+        <div className="store-category-tree">
+          {categories
+            .filter((item) => !item.parent_id)
+            .map((parent) => {
+              const children = categories.filter(
+                (item) => item.parent_id === parent.id,
+              )
+
+              const parentProductCount = products.filter(
+                (product) =>
+                  product.category === parent.name ||
+                  product.category.startsWith(`${parent.name} > `),
+              ).length
+
+              const isCollapsed = !expandedCategoryIds.includes(parent.id)
+
               return (
                 <article className="store-category-parent" key={parent.id}>
                   <div className="store-category-parent-heading">
-                    <div><strong>{parent.name}</strong><small>{parentProductCount} product(s) across this category</small></div>
+                    <button
+                      type="button"
+                      className="store-category-collapse"
+                      onClick={() => toggleCategory(parent.id)}
+                      aria-expanded={!isCollapsed}
+                    >
+                      <span className="store-category-arrow">
+                        {isCollapsed ? '▶' : '▼'}
+                      </span>
+
+                      <span className="store-category-title">
+                        <strong>{parent.name}</strong>
+                        <small>
+                          {parentProductCount} product(s) across this category
+                        </small>
+                      </span>
+                    </button>
+
                     <div className="store-category-actions">
-                      <button type="button" onClick={() => handleRenameCategory(parent)}>RENAME</button>
-                      <button type="button" className="store-category-delete" onClick={() => handleDeleteCategory(parent)}>DELETE</button>
+                      <button
+                        type="button"
+                        onClick={() => handleRenameCategory(parent)}
+                      >
+                        RENAME
+                      </button>
+
+                      <button
+                        type="button"
+                        className="store-category-delete"
+                        onClick={() => handleDeleteCategory(parent)}
+                      >
+                        DELETE
+                      </button>
                     </div>
                   </div>
-                  {children.length > 0 ? (
-                    <div className="store-category-children">
-                      {children.map((child) => {
-                        const path = `${parent.name} > ${child.name}`
-                        const count = products.filter((product) => product.category === path).length
-                        return <div className="store-category-child" key={child.id}>
-                          <div><span>↳</span><strong>{child.name}</strong><small>{count} product(s)</small></div>
-                          <div className="store-category-actions">
-                            <button type="button" onClick={() => handleRenameCategory(child)}>RENAME</button>
-                            <button type="button" className="store-category-delete" onClick={() => handleDeleteCategory(child)}>DELETE</button>
-                          </div>
+
+                  {!isCollapsed && (
+                    <>
+                      {children.length > 0 ? (
+                        <div className="store-category-children">
+                          {children.map((child) => {
+                            const path = `${parent.name} > ${child.name}`
+
+                            const count = products.filter(
+                              (product) => product.category === path,
+                            ).length
+
+                            return (
+                              <div className="store-category-child" key={child.id}>
+                                <div>
+                                  <span>↳</span>
+                                  <strong>{child.name}</strong>
+                                  <small>{count} product(s)</small>
+                                </div>
+
+                                <div className="store-category-actions">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRenameCategory(child)}
+                                  >
+                                    RENAME
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    className="store-category-delete"
+                                    onClick={() => handleDeleteCategory(child)}
+                                  >
+                                    DELETE
+                                  </button>
+                                </div>
+                              </div>
+                            )
+                          })}
                         </div>
-                      })}
-                    </div>
-                  ) : <p className="store-category-no-children">No subcategories yet. Add one above.</p>}
+                      ) : (
+                        <p className="store-category-no-children">
+                          No subcategories yet. Add one above.
+                        </p>
+                      )}
+                    </>
+                  )}
                 </article>
               )
             })}
-          </div>
+        </div>
         </section>
 
         <section className="store-editor">
