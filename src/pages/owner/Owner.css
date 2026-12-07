@@ -492,9 +492,12 @@
 }
 
 .store-form textarea {
-  min-height: 110px;
+  width: 100%;
+  min-height: 280px;
   resize: vertical;
-  line-height: 1.6;
+  line-height: 1.8;
+  padding: 16px;
+  font-size: 14px;
 }
 
 .store-form label small {

@@ -1002,7 +1002,7 @@ Membership benefits are activated after payment verification by the AzureX team.
                 onChange={(event) =>
                   updateField('description', event.target.value)
                 }
-                rows={4}
+                rows={20}
                 placeholder="Describe what the player receives..."
               />
             </label>
