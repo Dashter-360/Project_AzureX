@@ -69,33 +69,6 @@ const emptyForm = (): ProductForm => ({
   prices: emptyPrices(),
 })
 
-const MEMBERSHIP_PRESETS = [
-  {
-    tier: 'Bronze',
-    name: 'AzureX Bronze Lifetime Membership',
-    slug: 'azurex-bronze-lifetime-membership',
-    description:
-      'BRONZE LIFETIME MEMBERSHIP\n\nA starter AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
-    category: 'Bronze',
-  },
-  {
-    tier: 'Silver',
-    name: 'AzureX Silver Lifetime Membership',
-    slug: 'azurex-silver-lifetime-membership',
-    description:
-      'SILVER LIFETIME MEMBERSHIP\n\nAn enhanced AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
-    category: 'Silver',
-  },
-  {
-    tier: 'Gold',
-    name: 'AzureX Gold Lifetime Membership',
-    slug: 'azurex-gold-lifetime-membership',
-    description:
-      'GOLD LIFETIME MEMBERSHIP\n\nThe premium AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
-    category: 'Gold',
-  },
-]
-
 function makeSlug(value: string) {
   return value
     .toLowerCase()
@@ -349,56 +322,6 @@ export default function StoreManager() {
     }
     setPendingDelete({ type: 'category', category })
   }
-
-
-function applyMembershipPreset(preset: MembershipPreset) {
-  const membershipRoot = categories.find(
-    (item) =>
-      !item.parent_id &&
-      item.name.trim().toLowerCase() === 'memberships',
-  )
-
-  const membershipChild = membershipRoot
-    ? categories.find(
-        (item) =>
-          item.parent_id === membershipRoot.id &&
-          item.name.trim().toLowerCase() ===
-            preset.category.toLowerCase(),
-      )
-    : undefined
-
-  if (!membershipRoot || !membershipChild) {
-    setError(
-      `Create Memberships > ${preset.category} in Store Categories first.`,
-    )
-    return
-  }
-
-  const prices = emptyPrices()
-  prices.LKR = preset.lkr
-  prices.USD = preset.usd
-
-  setForm({
-    ...emptyForm(),
-    name: preset.name,
-    slug: preset.slug,
-    description: preset.description,
-    category: `Memberships > ${preset.category}`,
-    is_unlimited_stock: true,
-    is_published: false,
-    prices,
-  })
-
-  setCategoryParent(membershipRoot.name)
-  setCategoryChild(membershipChild.name)
-  setEditingId(null)
-  setImageFile(null)
-  setError('')
-  setMessage(`${preset.tier} preset loaded. Customize it before saving.`)
-
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
 
   function resetForm() {
     setForm(emptyForm())
@@ -1064,13 +987,13 @@ Membership benefits are activated after payment verification by the AzureX team.
           <div className="store-membership-presets-heading">
             <div>
               <span>AZUREX COMMUNITY EXCLUSIVE</span>
-              <h2>Membership Templates</h2>
+              <h2>PREMADE MEMBERSHIP SETUPS</h2>
               <p>
-                Choose a premade membership design. Each template loads into
-                the product editor, where you can customize it before saving.
+                Choose a membership tier to load a complete editable product
+                setup into the product editor.
               </p>
             </div>
-            <strong>EDITABLE PRESETS</strong>
+            <strong>3 READY-MADE SETUPS</strong>
           </div>
 
           <div className="store-membership-presets-grid">
@@ -1080,97 +1003,56 @@ Membership benefits are activated after payment verification by the AzureX team.
                 key={preset.tier}
               >
                 <span className="store-membership-preset-tier">
-                  {preset.tier.toUpperCase()} MEMBERSHIP
+                  {preset.tier.toUpperCase()} TIER
                 </span>
 
                 <h3>{preset.name}</h3>
 
-                <p>
-                  Lifetime access · One-time payment · Owner-verified activation
-                </p>
+                <div className="store-membership-preset-prices">
+                  <strong>LKR {Number(preset.lkr).toLocaleString('en-LK')}</strong>
+                  <span>USD {preset.usd}</span>
+                </div>
+
+                <ul>
+                  {preset.tier === 'Bronze' && (
+                    <>
+                      <li>Exclusive Bronze role</li>
+                      <li>Member announcements</li>
+                      <li>In-game recognition</li>
+                    </>
+                  )}
+
+                  {preset.tier === 'Silver' && (
+                    <>
+                      <li>All Bronze benefits</li>
+                      <li>Priority community support</li>
+                      <li>Silver-exclusive events</li>
+                    </>
+                  )}
+
+                  {preset.tier === 'Gold' && (
+                    <>
+                      <li>All Silver benefits</li>
+                      <li>Priority support</li>
+                      <li>Gold-exclusive privileges</li>
+                    </>
+                  )}
+                </ul>
+
+                <span className="store-membership-preset-lifetime">
+                  ONE-TIME PAYMENT · LIFETIME
+                </span>
 
                 <button
                   type="button"
                   onClick={() => applyMembershipPreset(preset)}
                 >
-                  USE THIS TEMPLATE
+                  USE THIS SETUP
                 </button>
               </article>
             ))}
           </div>
         </section>
-
-
-<section className="store-membership-presets">
-  <div className="store-membership-presets-heading">
-    <div>
-      <span>AZUREX COMMUNITY EXCLUSIVE</span>
-      <h2>PREMADE MEMBERSHIP SETUPS</h2>
-      <p>
-        Choose a membership tier to load a complete editable product
-        setup into the product editor.
-      </p>
-    </div>
-    <strong>3 READY-MADE SETUPS</strong>
-  </div>
-
-  <div className="store-membership-presets-grid">
-    {MEMBERSHIP_PRESETS.map((preset) => (
-      <article
-        className={`store-membership-preset-card ${preset.tier.toLowerCase()}`}
-        key={preset.tier}
-      >
-        <span className="store-membership-preset-tier">
-          {preset.tier.toUpperCase()} TIER
-        </span>
-
-        <h3>{preset.name}</h3>
-
-        <div className="store-membership-preset-prices">
-          <strong>LKR {Number(preset.lkr).toLocaleString('en-LK')}</strong>
-          <span>USD {preset.usd}</span>
-        </div>
-
-        <ul>
-          {preset.tier === 'Bronze' && (
-            <>
-              <li>Exclusive Bronze role</li>
-              <li>Member announcements</li>
-              <li>In-game recognition</li>
-            </>
-          )}
-
-          {preset.tier === 'Silver' && (
-            <>
-              <li>All Bronze benefits</li>
-              <li>Priority community support</li>
-              <li>Silver-exclusive events</li>
-            </>
-          )}
-
-          {preset.tier === 'Gold' && (
-            <>
-              <li>All Silver benefits</li>
-              <li>Priority support</li>
-              <li>Gold-exclusive privileges</li>
-            </>
-          )}
-        </ul>
-
-        <span className="store-membership-preset-lifetime">
-          ONE-TIME PAYMENT · LIFETIME
-        </span>
-
-        <button
-          type="button"
-          onClick={() => applyMembershipPreset(preset)}
-        >
-          USE THIS SETUP
-        </button>
-      </article>
-    ))}
-  </div>
-</section>
 
 
         <section className="store-editor">
