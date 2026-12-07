@@ -347,12 +347,12 @@ type MembershipPreset = {
 const MEMBERSHIP_PRESETS: MembershipPreset[] = [
   {
     tier: 'Bronze',
-    name: 'AzureX Bronze Lifetime Membership',
-    slug: 'azurex-bronze-lifetime-membership',
+    name: 'Bronze',
+    slug: 'azurex-bronze-membership',
     category: 'Bronze',
     lkr: '1500',
     usd: '5',
-    description: `AZUREX BRONZE LIFETIME MEMBERSHIP
+    description: `AZUREX BRONZE MEMBERSHIP
 
 YOUR COMMUNITY JOURNEY STARTS HERE.
 
@@ -370,12 +370,12 @@ Membership benefits are activated after payment verification by the AzureX team.
   },
   {
     tier: 'Silver',
-    name: 'AzureX Silver Lifetime Membership',
-    slug: 'azurex-silver-lifetime-membership',
+    name: 'Silver',
+    slug: 'azurex-silver-membership',
     category: 'Silver',
     lkr: '3000',
     usd: '10',
-    description: `AZUREX SILVER LIFETIME MEMBERSHIP
+    description: `AZUREX SILVER MEMBERSHIP
 
 UNLOCK MORE FROM THE AZUREX COMMUNITY.
 
@@ -394,12 +394,12 @@ Membership benefits are activated after payment verification by the AzureX team.
   },
   {
     tier: 'Gold',
-    name: 'AzureX Gold Lifetime Membership',
-    slug: 'azurex-gold-lifetime-membership',
+    name: 'Gold',
+    slug: 'azurex-gold-membership',
     category: 'Gold',
     lkr: '5000',
     usd: '15',
-    description: `AZUREX GOLD LIFETIME MEMBERSHIP
+    description: `AZUREX GOLD MEMBERSHIP
 
 THE PREMIUM AZUREX COMMUNITY EXPERIENCE.
 
