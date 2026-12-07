@@ -69,6 +69,33 @@ const emptyForm = (): ProductForm => ({
   prices: emptyPrices(),
 })
 
+const MEMBERSHIP_PRESETS = [
+  {
+    tier: 'Bronze',
+    name: 'AzureX Bronze Lifetime Membership',
+    slug: 'azurex-bronze-lifetime-membership',
+    description:
+      'BRONZE LIFETIME MEMBERSHIP\n\nA starter AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
+    category: 'Bronze',
+  },
+  {
+    tier: 'Silver',
+    name: 'AzureX Silver Lifetime Membership',
+    slug: 'azurex-silver-lifetime-membership',
+    description:
+      'SILVER LIFETIME MEMBERSHIP\n\nAn enhanced AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
+    category: 'Silver',
+  },
+  {
+    tier: 'Gold',
+    name: 'AzureX Gold Lifetime Membership',
+    slug: 'azurex-gold-lifetime-membership',
+    description:
+      'GOLD LIFETIME MEMBERSHIP\n\nThe premium AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
+    category: 'Gold',
+  },
+]
+
 function makeSlug(value: string) {
   return value
     .toLowerCase()
@@ -88,7 +115,6 @@ export default function StoreManager() {
   const [prices, setPrices] = useState<Price[]>([])
   const [categories, setCategories] = useState<StoreCategory[]>([])
   const [expandedCategoryIds, setExpandedCategoryIds] = useState<string[]>([])
-  const [creatingMembershipTemplates, setCreatingMembershipTemplates] = useState(false)
   const [newCategory, setNewCategory] = useState('')
   const [newSubcategory, setNewSubcategory] = useState('')
   const [subcategoryParentId, setSubcategoryParentId] = useState('')
@@ -272,119 +298,6 @@ export default function StoreManager() {
     }
   }
 
-  async function handleCreateMembershipTemplates() {
-    if (creatingMembershipTemplates) return
-
-    setCreatingMembershipTemplates(true)
-    setError('')
-    setMessage('')
-
-    const templates = [
-      {
-        tier: 'Bronze',
-        name: 'AzureX Bronze Lifetime Membership',
-        slug: 'azurex-bronze-lifetime-membership',
-        description: 'BRONZE LIFETIME MEMBERSHIP\n\nA starter AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
-      },
-      {
-        tier: 'Silver',
-        name: 'AzureX Silver Lifetime Membership',
-        slug: 'azurex-silver-lifetime-membership',
-        description: 'SILVER LIFETIME MEMBERSHIP\n\nAn enhanced AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
-      },
-      {
-        tier: 'Gold',
-        name: 'AzureX Gold Lifetime Membership',
-        slug: 'azurex-gold-lifetime-membership',
-        description: 'GOLD LIFETIME MEMBERSHIP\n\nThe premium AzureX community membership. Edit this description to add the final benefits, exclusive perks, access details, and rewards included with this tier.',
-      },
-    ]
-
-    try {
-      let { data: membershipRoot, error: rootError } = await supabase
-        .from('store_categories')
-        .select('id, name, parent_id, sort_order')
-        .is('parent_id', null)
-        .ilike('name', 'Memberships')
-        .maybeSingle()
-
-      if (rootError) throw rootError
-
-      if (!membershipRoot) {
-        const { data, error: insertRootError } = await supabase
-          .from('store_categories')
-          .insert({ name: 'Memberships', parent_id: null, sort_order: 900 })
-          .select('id, name, parent_id, sort_order')
-          .single()
-        if (insertRootError) throw insertRootError
-        membershipRoot = data
-      }
-
-      let createdProducts = 0
-      let existingProducts = 0
-
-      for (const template of templates) {
-        let { data: childCategory, error: childError } = await supabase
-          .from('store_categories')
-          .select('id, name, parent_id, sort_order')
-          .eq('parent_id', membershipRoot.id)
-          .ilike('name', template.tier)
-          .maybeSingle()
-
-        if (childError) throw childError
-
-        if (!childCategory) {
-          const { data, error: insertChildError } = await supabase
-            .from('store_categories')
-            .insert({
-              name: template.tier,
-              parent_id: membershipRoot.id,
-              sort_order: templates.findIndex((item) => item.tier === template.tier) + 1,
-            })
-            .select('id, name, parent_id, sort_order')
-            .single()
-          if (insertChildError) throw insertChildError
-          childCategory = data
-        }
-
-        const { data: existingProduct, error: productLookupError } = await supabase
-          .from('store_products')
-          .select('id')
-          .eq('slug', template.slug)
-          .maybeSingle()
-
-        if (productLookupError) throw productLookupError
-        if (existingProduct) {
-          existingProducts += 1
-          continue
-        }
-
-        const { error: productInsertError } = await supabase
-          .from('store_products')
-          .insert({
-            name: template.name,
-            slug: template.slug,
-            description: template.description,
-            category: `${membershipRoot.name} > ${childCategory.name}`,
-            image_url: null,
-            stock_quantity: null,
-            is_unlimited_stock: true,
-            is_published: false,
-          })
-
-        if (productInsertError) throw productInsertError
-        createdProducts += 1
-      }
-
-      await loadProducts()
-      setMessage(`${createdProducts} membership template(s) created as drafts. ${existingProducts} existing template(s) were left unchanged. Edit each template, add your prices and images, then publish when ready.`)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create the membership templates.')
-    } finally {
-      setCreatingMembershipTemplates(false)
-    }
-  }
-
   async function handleRenameCategory(category: StoreCategory) {
     const nextName = window.prompt(`Rename "${category.name}" to:`, category.name)?.trim()
     if (!nextName || nextName === category.name) return
@@ -437,6 +350,56 @@ export default function StoreManager() {
     setPendingDelete({ type: 'category', category })
   }
 
+
+function applyMembershipPreset(preset: MembershipPreset) {
+  const membershipRoot = categories.find(
+    (item) =>
+      !item.parent_id &&
+      item.name.trim().toLowerCase() === 'memberships',
+  )
+
+  const membershipChild = membershipRoot
+    ? categories.find(
+        (item) =>
+          item.parent_id === membershipRoot.id &&
+          item.name.trim().toLowerCase() ===
+            preset.category.toLowerCase(),
+      )
+    : undefined
+
+  if (!membershipRoot || !membershipChild) {
+    setError(
+      `Create Memberships > ${preset.category} in Store Categories first.`,
+    )
+    return
+  }
+
+  const prices = emptyPrices()
+  prices.LKR = preset.lkr
+  prices.USD = preset.usd
+
+  setForm({
+    ...emptyForm(),
+    name: preset.name,
+    slug: preset.slug,
+    description: preset.description,
+    category: `Memberships > ${preset.category}`,
+    is_unlimited_stock: true,
+    is_published: false,
+    prices,
+  })
+
+  setCategoryParent(membershipRoot.name)
+  setCategoryChild(membershipChild.name)
+  setEditingId(null)
+  setImageFile(null)
+  setError('')
+  setMessage(`${preset.tier} preset loaded. Customize it before saving.`)
+
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+
   function resetForm() {
     setForm(emptyForm())
     setCategoryParent('')
@@ -446,6 +409,140 @@ export default function StoreManager() {
     setMessage('')
     setError('')
   }
+
+
+type MembershipPreset = {
+  tier: string
+  name: string
+  slug: string
+  description: string
+  category: string
+  lkr: string
+  usd: string
+}
+
+const MEMBERSHIP_PRESETS: MembershipPreset[] = [
+  {
+    tier: 'Bronze',
+    name: 'AzureX Bronze Lifetime Membership',
+    slug: 'azurex-bronze-lifetime-membership',
+    category: 'Bronze',
+    lkr: '1500',
+    usd: '5',
+    description: `AZUREX BRONZE LIFETIME MEMBERSHIP
+
+YOUR COMMUNITY JOURNEY STARTS HERE.
+
+BENEFITS:
+• Bronze community member status
+• Exclusive Bronze member role
+• Access to Bronze member-only announcements
+• Special in-game recognition
+• Lifetime membership access
+
+PAYMENT:
+One-time payment. No recurring subscription.
+
+Membership benefits are activated after payment verification by the AzureX team.`,
+  },
+  {
+    tier: 'Silver',
+    name: 'AzureX Silver Lifetime Membership',
+    slug: 'azurex-silver-lifetime-membership',
+    category: 'Silver',
+    lkr: '3000',
+    usd: '10',
+    description: `AZUREX SILVER LIFETIME MEMBERSHIP
+
+UNLOCK MORE FROM THE AZUREX COMMUNITY.
+
+BENEFITS:
+• All Bronze membership benefits
+• Exclusive Silver member role
+• Priority community support
+• Access to Silver-exclusive events
+• Special in-game recognition
+• Lifetime membership access
+
+PAYMENT:
+One-time payment. No recurring subscription.
+
+Membership benefits are activated after payment verification by the AzureX team.`,
+  },
+  {
+    tier: 'Gold',
+    name: 'AzureX Gold Lifetime Membership',
+    slug: 'azurex-gold-lifetime-membership',
+    category: 'Gold',
+    lkr: '5000',
+    usd: '15',
+    description: `AZUREX GOLD LIFETIME MEMBERSHIP
+
+THE PREMIUM AZUREX COMMUNITY EXPERIENCE.
+
+BENEFITS:
+• All Bronze and Silver membership benefits
+• Exclusive Gold member role
+• Priority support and assistance
+• Access to exclusive Gold events
+• Premium in-game recognition
+• Special community privileges
+• Lifetime membership access
+
+PAYMENT:
+One-time payment. No recurring subscription.
+
+Membership benefits are activated after payment verification by the AzureX team.`,
+  },
+]
+
+
+  function applyMembershipPreset(
+  preset: (typeof MEMBERSHIP_PRESETS)[number],
+) {
+  const membershipRoot = categories.find(
+    (item) =>
+      !item.parent_id &&
+      item.name.trim().toLowerCase() === 'memberships',
+  )
+
+  const membershipChild = membershipRoot
+    ? categories.find(
+        (item) =>
+          item.parent_id === membershipRoot.id &&
+          item.name.trim().toLowerCase() ===
+            preset.category.toLowerCase(),
+      )
+    : undefined
+
+  if (!membershipRoot || !membershipChild) {
+    setError(
+      `Please create the Memberships category and its ${preset.tier} subcategory first.`,
+    )
+    return
+  }
+
+  setForm({
+    ...emptyForm(),
+    name: preset.name,
+    slug: preset.slug,
+    description: preset.description,
+    is_unlimited_stock: true,
+    is_published: false,
+  })
+
+  setCategoryParent(membershipRoot.name)
+  setCategoryChild(membershipChild.name)
+  setEditingId(null)
+  setImageFile(null)
+  setMessage(`${preset.tier} membership template loaded. Edit it before saving.`)
+  setError('')
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  })
+}
 
   function startEditing(product: Product) {
     const productPrices = emptyPrices()
@@ -832,19 +929,13 @@ export default function StoreManager() {
         <section className="store-category-manager">
           <div className="store-products-heading">
             <div>
-              <h2>Store Categories</h2>
+              <h2>
+                Store Categories
+              </h2>
               <p>Organise your store into main categories and subcategories.</p>
             </div>
             <div className="store-category-heading-actions">
               <span className="store-category-total">{categories.filter((item) => !item.parent_id).length} MAIN CATEGORIES</span>
-              <button
-                type="button"
-                className="store-membership-template-button"
-                onClick={() => void handleCreateMembershipTemplates()}
-                disabled={creatingMembershipTemplates}
-              >
-                {creatingMembershipTemplates ? 'CREATING TEMPLATES...' : 'CREATE MEMBERSHIP TEMPLATES'}
-              </button>
             </div>
           </div>
 
@@ -968,6 +1059,119 @@ export default function StoreManager() {
             })}
         </div>
         </section>
+
+        <section className="store-membership-presets">
+          <div className="store-membership-presets-heading">
+            <div>
+              <span>AZUREX COMMUNITY EXCLUSIVE</span>
+              <h2>Membership Templates</h2>
+              <p>
+                Choose a premade membership design. Each template loads into
+                the product editor, where you can customize it before saving.
+              </p>
+            </div>
+            <strong>EDITABLE PRESETS</strong>
+          </div>
+
+          <div className="store-membership-presets-grid">
+            {MEMBERSHIP_PRESETS.map((preset) => (
+              <article
+                className={`store-membership-preset-card ${preset.tier.toLowerCase()}`}
+                key={preset.tier}
+              >
+                <span className="store-membership-preset-tier">
+                  {preset.tier.toUpperCase()} MEMBERSHIP
+                </span>
+
+                <h3>{preset.name}</h3>
+
+                <p>
+                  Lifetime access · One-time payment · Owner-verified activation
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => applyMembershipPreset(preset)}
+                >
+                  USE THIS TEMPLATE
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+
+
+<section className="store-membership-presets">
+  <div className="store-membership-presets-heading">
+    <div>
+      <span>AZUREX COMMUNITY EXCLUSIVE</span>
+      <h2>PREMADE MEMBERSHIP SETUPS</h2>
+      <p>
+        Choose a membership tier to load a complete editable product
+        setup into the product editor.
+      </p>
+    </div>
+    <strong>3 READY-MADE SETUPS</strong>
+  </div>
+
+  <div className="store-membership-presets-grid">
+    {MEMBERSHIP_PRESETS.map((preset) => (
+      <article
+        className={`store-membership-preset-card ${preset.tier.toLowerCase()}`}
+        key={preset.tier}
+      >
+        <span className="store-membership-preset-tier">
+          {preset.tier.toUpperCase()} TIER
+        </span>
+
+        <h3>{preset.name}</h3>
+
+        <div className="store-membership-preset-prices">
+          <strong>LKR {Number(preset.lkr).toLocaleString('en-LK')}</strong>
+          <span>USD {preset.usd}</span>
+        </div>
+
+        <ul>
+          {preset.tier === 'Bronze' && (
+            <>
+              <li>Exclusive Bronze role</li>
+              <li>Member announcements</li>
+              <li>In-game recognition</li>
+            </>
+          )}
+
+          {preset.tier === 'Silver' && (
+            <>
+              <li>All Bronze benefits</li>
+              <li>Priority community support</li>
+              <li>Silver-exclusive events</li>
+            </>
+          )}
+
+          {preset.tier === 'Gold' && (
+            <>
+              <li>All Silver benefits</li>
+              <li>Priority support</li>
+              <li>Gold-exclusive privileges</li>
+            </>
+          )}
+        </ul>
+
+        <span className="store-membership-preset-lifetime">
+          ONE-TIME PAYMENT · LIFETIME
+        </span>
+
+        <button
+          type="button"
+          onClick={() => applyMembershipPreset(preset)}
+        >
+          USE THIS SETUP
+        </button>
+      </article>
+    ))}
+  </div>
+</section>
+
 
         <section className="store-editor">
           <div className="store-editor-heading">

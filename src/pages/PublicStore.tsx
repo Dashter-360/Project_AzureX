@@ -79,7 +79,6 @@ export default function PublicStore() {
 
   const [selectedParentId, setSelectedParentId] = useState('ALL')
   const [selectedChildId, setSelectedChildId] = useState('ALL')
-  const [categoriesExpanded, setCategoriesExpanded] = useState(false)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -825,28 +824,17 @@ export default function PublicStore() {
           !error &&
           mainCategories.length > 0 && (
             <div className="public-store-category-browser">
-              <button
-                type="button"
-                className="public-store-category-toggle"
-                aria-expanded={categoriesExpanded}
-                aria-controls="public-store-category-options"
-                onClick={() => setCategoriesExpanded((current) => !current)}
+              <div
+                className="public-store-category-options"
+                id="public-store-category-options"
               >
-                <span>BROWSE STORE CATEGORIES</span>
-                <span aria-hidden="true">{categoriesExpanded ? '−' : '+'}</span>
-              </button>
-
-              {categoriesExpanded && (
-                <div className="public-store-category-options" id="public-store-category-options">
                 <div
                   className="public-store-main-categories"
                   aria-label="Main store categories"
                 >
                   <button
                     type="button"
-                    className={
-                      selectedParentId === 'ALL' ? 'active' : ''
-                    }
+                    className={selectedParentId === 'ALL' ? 'active' : ''}
                     onClick={() => {
                       setSelectedParentId('ALL')
                       setSelectedChildId('ALL')
@@ -859,11 +847,7 @@ export default function PublicStore() {
                     <button
                       type="button"
                       key={category.id}
-                      className={
-                        selectedParentId === category.id
-                          ? 'active'
-                          : ''
-                      }
+                      className={selectedParentId === category.id ? 'active' : ''}
                       onClick={() => {
                         setSelectedParentId(category.id)
                         setSelectedChildId('ALL')
@@ -874,48 +858,35 @@ export default function PublicStore() {
                   ))}
                 </div>
 
-                {selectedParent &&
-                  subcategories.length > 0 && (
-                    <div className="public-store-subcategories">
-                      <span className="public-store-subcategory-label">
-                        {selectedParent.name.toUpperCase()} CATEGORIES
-                      </span>
+                {selectedParent && subcategories.length > 0 && (
+                  <div className="public-store-subcategories">
+                    <span className="public-store-subcategory-label">
+                      {selectedParent.name.toUpperCase()} CATEGORIES
+                    </span>
 
-                      <div>
+                    <div>
+                      <button
+                        type="button"
+                        className={selectedChildId === 'ALL' ? 'active' : ''}
+                        onClick={() => setSelectedChildId('ALL')}
+                      >
+                        ALL {selectedParent.name.toUpperCase()}
+                      </button>
+
+                      {subcategories.map((child) => (
                         <button
                           type="button"
-                          className={
-                            selectedChildId === 'ALL'
-                              ? 'active'
-                              : ''}
-                          onClick={() =>
-                            setSelectedChildId('ALL')
-                          }
+                          key={child.id}
+                          className={selectedChildId === child.id ? 'active' : ''}
+                          onClick={() => setSelectedChildId(child.id)}
                         >
-                          ALL {selectedParent.name.toUpperCase()}
+                          {child.name}
                         </button>
-
-                        {subcategories.map((child) => (
-                          <button
-                            type="button"
-                            key={child.id}
-                            className={
-                              selectedChildId === child.id
-                                ? 'active'
-                                : ''
-                            }
-                            onClick={() =>
-                              setSelectedChildId(child.id)
-                            }
-                          >
-                            {child.name}
-                          </button>
-                        ))}
-                      </div>
+                      ))}
                     </div>
-                  )}
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
