@@ -51,13 +51,6 @@ const ORDER_STATUSES: OrderStatus[] = [
   'cancelled',
 ]
 
-const PAYMENT_STATUSES: PaymentStatus[] = [
-  'pending',
-  'paid',
-  'failed',
-  'refunded',
-]
-
 function formatMoney(amount: number, currency: string) {
   try {
     return new Intl.NumberFormat('en', {
