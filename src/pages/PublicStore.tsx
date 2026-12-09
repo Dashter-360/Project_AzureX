@@ -827,6 +827,13 @@ export default function PublicStore() {
               {membershipProducts.map((product) => {
                 const selectedPrice = product.prices.find((price) => price.currency === currency)
                 const outOfStock = !product.is_unlimited_stock && (product.stock_quantity ?? 0) <= 0
+                const discount = selectedPrice ? getActiveDiscount(product.id, currency) : undefined
+                const discountedPrice = selectedPrice
+                  ? discount
+                    ? Math.max(0, Math.round((selectedPrice.amount - (discount.discount_type === 'percentage' ? selectedPrice.amount * (discount.discount_value / 100) : discount.discount_value)) * 100) / 100)
+                    : selectedPrice.amount
+                  : null
+
                 return (
                   <article className="public-store-membership-card" key={product.id}>
                     <div className="public-store-membership-card-top">
@@ -841,45 +848,13 @@ export default function PublicStore() {
                     <div className="public-store-membership-card-content">
                       <h3>{product.name}</h3>
                       {product.description && <p>{product.description}</p>}
-                      <div className="public-store-membership-prices">
-                        {product.prices.length > 0 ? (
-                          product.prices.map((price) => {
-                            const priceDiscount = getActiveDiscount(product.id, price.currency)
-                            const priceAfterDiscount = priceDiscount
-                              ? Math.max(
-                                  0,
-                                  Math.round(
-                                    (price.amount - (
-                                      priceDiscount.discount_type === 'percentage'
-                                        ? price.amount * (priceDiscount.discount_value / 100)
-                                        : priceDiscount.discount_value
-                                    )) * 100,
-                                  ) / 100,
-                                )
-                              : price.amount
-
-                            return (
-                              <div
-                                className={`public-store-membership-price-row ${price.currency === currency ? 'is-selected' : ''}`}
-                                key={price.id}
-                              >
-                                <span>{price.currency}</span>
-                                <div>
-                                  {priceDiscount && (
-                                    <del>{formatPrice(price)}</del>
-                                  )}
-                                  <strong>{formatMoney(priceAfterDiscount, price.currency)}</strong>
-                                  {priceDiscount && (
-                                    <small>
-                                      {priceDiscount.discount_type === 'percentage'
-                                        ? `${priceDiscount.discount_value}% OFF`
-                                        : `${formatMoney(priceDiscount.discount_value, price.currency)} OFF`}
-                                    </small>
-                                  )}
-                                </div>
-                              </div>
-                            )
-                          })
+                      <div className="public-store-membership-price">
+                        {selectedPrice && discountedPrice !== null ? (
+                          <>
+                            {discount && <span className="public-store-original-price">{formatPrice(selectedPrice)}</span>}
+                            <strong>{formatMoney(discountedPrice)}</strong>
+                            {discount && <small>{discount.discount_type === 'percentage' ? `${discount.discount_value}% OFF` : `${formatMoney(discount.discount_value)} OFF`}</small>}
+                          </>
                         ) : (
                           <strong>PRICE NOT SET</strong>
                         )}
