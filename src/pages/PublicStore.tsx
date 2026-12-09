@@ -827,13 +827,6 @@ export default function PublicStore() {
               {membershipProducts.map((product) => {
                 const selectedPrice = product.prices.find((price) => price.currency === currency)
                 const outOfStock = !product.is_unlimited_stock && (product.stock_quantity ?? 0) <= 0
-                const discount = selectedPrice ? getActiveDiscount(product.id, currency) : undefined
-                const discountedPrice = selectedPrice
-                  ? discount
-                    ? Math.max(0, Math.round((selectedPrice.amount - (discount.discount_type === 'percentage' ? selectedPrice.amount * (discount.discount_value / 100) : discount.discount_value)) * 100) / 100)
-                    : selectedPrice.amount
-                  : null
-
                 return (
                   <article className="public-store-membership-card" key={product.id}>
                     <div className="public-store-membership-card-top">
