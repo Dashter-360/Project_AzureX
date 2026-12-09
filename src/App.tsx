@@ -8,6 +8,8 @@ import StoreManager from './pages/owner/StoreManager'
 import OrdersManager from './pages/owner/OrdersManager'
 import AnnouncementsManager from './pages/owner/AnnouncementsManager'
 import PublicStore from './pages/PublicStore'
+import PublicEvents from './pages/PublicEvents'
+import EventsManager from './pages/owner/EventsManager'
 import { supabase } from './lib/supabase'
 import PlayerAuth from './pages/PlayerAuth'
 import PlayerDashboard from './pages/PlayerDashboard'
@@ -395,6 +397,7 @@ useEffect(() => {
           <a href="#modes" onClick={closeMenu}>Game Modes</a>
           <a href="#announcements" onClick={closeMenu}>News</a>
           <Link to="/store" onClick={closeMenu}>Store</Link>
+          <Link to="/events" onClick={closeMenu}>Events</Link>
           <a href="#connect" onClick={closeMenu}>Connect</a>
           <a href="#status" onClick={closeMenu}>Server Status</a>
           <a href="#about" onClick={closeMenu}>About</a>
@@ -1202,11 +1205,13 @@ function App() {
         <Route path="/" element={<PublicSite />} />
         <Route path="/store" element={<PublicStore />} />
         <Route path="/cart" element={<PublicStore />} />
+        <Route path="/events" element={<PublicEvents />} />
 
         {/* OWNER ROUTES */}
         <Route path="/owner" element={<OwnerLogin />} />
         <Route path="/owner/store" element={<StoreManager />} />
         <Route path="/owner/orders" element={<OrdersManager />} />
+        <Route path="/owner/events" element={<EventsManager />} />
         <Route
           path="/owner/bank-accounts"
           element={<BankAccountsManager />}
