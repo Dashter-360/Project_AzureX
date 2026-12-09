@@ -6182,3 +6182,28 @@ button:disabled {
 .store-cart-shop-button:hover{background:#fff}
 @media(max-width:900px){.store-cart-layout{grid-template-columns:minmax(0,1fr) 300px;gap:14px}.store-cart-product-card,.store-cart-items-heading{grid-template-columns:minmax(0,1fr) 100px 105px;gap:9px}.store-cart-product>img,.store-cart-product-placeholder{width:82px;height:82px;flex-basis:82px}}
 @media(max-width:700px){.public-store-cart-content{width:min(calc(100% - 24px),560px);padding:22px 0 55px}.store-cart-page{padding:20px 14px}.store-cart-page-heading{align-items:flex-start;flex-direction:column}.store-continue-shopping{min-height:38px}.store-cart-page-meta{align-items:flex-start;flex-direction:column}.store-cart-layout{grid-template-columns:1fr}.store-cart-items-heading{display:none}.store-cart-product-card{grid-template-columns:minmax(0,1fr) auto;gap:15px 10px;padding:15px 12px}.store-cart-product{grid-column:1/-1}.store-cart-product>img,.store-cart-product-placeholder{width:88px;height:88px;flex-basis:88px}.store-cart-product-quantity{justify-content:flex-start}.store-cart-mobile-label{display:block;margin-bottom:7px;color:#718fa5;font-size:8px;font-weight:900;letter-spacing:.8px}.store-cart-product-subtotal{align-items:flex-end}.store-cart-summary{position:static}}
+
+
+/* LKR-based store currency conversion */
+.store-price-converter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.store-price-converter .store-save-button {
+  width: auto;
+  min-width: 190px;
+  margin: 0;
+}
+
+.store-price-converter > span {
+  color: #8fa6ba;
+  font-size: 11px;
+  line-height: 1.7;
+  flex: 1;
+  min-width: 220px;
+}
+
