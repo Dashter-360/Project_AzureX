@@ -1254,7 +1254,7 @@ export default function PublicStore() {
                               <button
                                 type="button"
                                 aria-label={`Increase ${currentProduct.name} quantity`}
-                                disabled={!item.product.is_unlimited_stock && item.quantity >= (item.product.stock_quantity ?? 0)}
+                                disabled={!currentProduct.is_unlimited_stock && item.quantity >= (currentProduct.stock_quantity ?? 0)}
                                 onClick={() => changeQuantity(currentProduct.id, 1)}
                               >+</button>
                             </div>
