@@ -1201,6 +1201,7 @@ function App() {
       <Routes>
         <Route path="/" element={<PublicSite />} />
         <Route path="/store" element={<PublicStore />} />
+        <Route path="/cart" element={<PublicStore />} />
 
         {/* OWNER ROUTES */}
         <Route path="/owner" element={<OwnerLogin />} />

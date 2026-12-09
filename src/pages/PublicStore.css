@@ -410,3 +410,92 @@
   border-top: 1px solid rgba(125, 211, 252, 0.2);
   font-size: 1.1rem;
 }
+
+/* =========================================
+   AZUREX SHOPPING CART PAGE
+========================================= */
+
+.store-cart-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #b8cad9;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: color .2s ease;
+}
+
+.store-cart-nav:hover {
+  color: #58c9fa;
+}
+
+.store-cart-nav strong {
+  display: grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: #38bdf8;
+  color: #041421;
+  font-size: 10px;
+}
+
+.public-store-page.is-cart-page .public-store-hero,
+.public-store-page.is-cart-page .public-store-memberships {
+  display: none;
+}
+
+.public-store-page.is-cart-page .public-store-content > :not(.store-cart-section) {
+  display: none;
+}
+
+.public-store-page.is-cart-page .public-store-content {
+  width: min(1100px, calc(100% - 36px));
+  margin: 35px auto 80px;
+}
+
+.public-store-page.is-cart-page .store-cart-section {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid rgba(88, 201, 250, .2);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top right, rgba(56,189,248,.09), transparent 55%),
+    linear-gradient(145deg, #102338, #071421);
+  box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
+
+.public-store-page.is-cart-page .store-cart-heading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(148,190,220,.15);
+}
+
+.public-store-page.is-cart-page .store-cart-item {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(148,190,220,.12);
+}
+
+.public-store-page.is-cart-page .store-cart-empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: #a9bdce;
+}
+
+@media(max-width: 600px) {
+  .store-cart-nav {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .store-cart-nav svg {
+    width: 20px;
+    height: 20px;
+  }
+}

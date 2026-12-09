@@ -412,12 +412,19 @@ export default function OrdersManager() {
           .filter((path): path is string => Boolean(path))
 
         // Order items are deleted automatically through ON DELETE CASCADE.
-        const { error: deleteError } = await supabase
+        const { data: deletedOrders, error: deleteError } = await supabase
           .from('store_orders')
           .delete()
           .in('id', ids)
+          .select('id')
 
         if (deleteError) throw deleteError
+
+        if (!deletedOrders || deletedOrders.length === 0) {
+          throw new Error(
+            'No orders were deleted. Check the owner access and store_orders DELETE RLS policy.',
+          )
+        }
 
         let cleanupWarning = ''
 

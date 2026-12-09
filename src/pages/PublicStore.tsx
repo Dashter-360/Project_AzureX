@@ -72,6 +72,7 @@ const CURRENCIES = ['LKR', 'USD', 'EUR', 'GBP', 'INR', 'AUD', 'CAD']
 
 export default function PublicStore() {
   const location = useLocation()
+  const isCartPage = location.pathname === '/cart'
 
   const [products, setProducts] = useState<StoreProduct[]>([])
   const [categories, setCategories] = useState<StoreCategory[]>([])
@@ -83,8 +84,22 @@ export default function PublicStore() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const [cart, setCart] = useState<CartItem[]>([])
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const savedCart = localStorage.getItem('azurex-store-cart-v1')
+      return savedCart ? JSON.parse(savedCart) as CartItem[] : []
+    } catch {
+      return []
+    }
+  })
+
   const [currency, setCurrency] = useState('LKR')
+    useEffect(() => {
+    localStorage.setItem(
+      'azurex-store-cart-v1',
+      JSON.stringify(cart),
+    )
+  }, [cart])
   const [couponCode, setCouponCode] = useState('')
 
   const [checkoutLoading, setCheckoutLoading] = useState(false)
@@ -690,7 +705,7 @@ export default function PublicStore() {
   }
 
   return (
-    <main className="public-store-page">
+    <main className={`public-store-page ${isCartPage ? 'is-cart-page' : ''}`}>
       <header className="navbar">
         <Link to="/" className="brand">
           <img
@@ -704,11 +719,34 @@ export default function PublicStore() {
           <Link to="/">HOME</Link>
           <Link to="/#announcements">NEWS</Link>
           <Link to="/#connect">CONNECT</Link>
-          <Link
-            to="/store"
-            className="store-nav-active"
-          >
+          <Link to="/store" className={!isCartPage ? 'store-nav-active' : ''}>
             STORE
+          </Link>
+
+          <Link
+            to="/cart"
+            className={`store-cart-nav ${isCartPage ? 'store-nav-active' : ''}`}
+            aria-label={`Shopping cart with ${cartCount} items`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="23"
+              height="23"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+
+            <span>CART</span>
+
+            <strong>{cartCount}</strong>
           </Link>
         </nav>
 
@@ -1069,7 +1107,7 @@ export default function PublicStore() {
           </div>
         )}
 
-        {!order && (
+        {!order && isCartPage && (
           <section
             className="store-cart-section"
             id="store-cart"
