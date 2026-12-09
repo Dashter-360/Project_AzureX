@@ -58,8 +58,16 @@ export default function PublicEvents() {
     }
   }, [])
 
-  const upcoming = events.filter((event) => new Date(event.start_at).getTime() >= Date.now())
-  const past = events.filter((event) => new Date(event.start_at).getTime() < Date.now())
+  const now = Date.now()
+  const upcoming = events.filter((event) => {
+    const start = new Date(event.start_at).getTime()
+    const end = event.end_at ? new Date(event.end_at).getTime() : null
+    return start >= now || (start < now && (end === null || end >= now))
+  })
+  const past = events.filter((event) => {
+    const end = event.end_at ? new Date(event.end_at).getTime() : new Date(event.start_at).getTime()
+    return end < now
+  })
 
   return (
     <main className="public-events-page">
@@ -79,7 +87,7 @@ export default function PublicEvents() {
           : events.length === 0 ? <div className="public-events-message">No events have been announced yet. Check back soon!</div>
             : <>
               {upcoming.length > 0 && <section className="public-events-section">
-                <div className="public-events-section-heading"><span>COMING UP</span><h2>Upcoming <strong>events.</strong></h2></div>
+                <div className="public-events-section-heading"><span>COMING UP</span><h2>Live &amp; upcoming <strong>events.</strong></h2></div>
                 <div className="public-events-grid">
                   {upcoming.map((event) => <article className="public-event-card" key={event.id}>
                     {event.cover_image_url ? <img src={event.cover_image_url} alt="" loading="lazy" /> : <div className="public-event-placeholder">AZUREX</div>}
