@@ -225,6 +225,25 @@ export default function PublicStore() {
     setLoading(false)
   }, [])
 
+  // Refresh saved cart product snapshots with the latest published prices.
+  // This ensures changing the single cart currency selector can use newly saved
+  // currency prices even when the item was added to the cart earlier.
+  useEffect(() => {
+    if (products.length === 0 || cart.length === 0) return
+
+    setCart((currentCart) =>
+      currentCart.map((item) => {
+        const latestProduct = products.find(
+          (product) => product.id === item.product.id,
+        )
+
+        return latestProduct
+          ? { ...item, product: latestProduct }
+          : item
+      }),
+    )
+  }, [products])
+
   useEffect(() => {
     void loadProducts()
 
