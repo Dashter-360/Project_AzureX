@@ -386,6 +386,7 @@ export default function StoreManager() {
   }
 
   function resetForm() {
+    setExchangeRateNote('')
     setForm(emptyForm())
     setCategoryParent('')
     setCategoryChild('')
@@ -530,6 +531,7 @@ Membership benefits are activated after payment verification by the AzureX team.
 }
 
   function startEditing(product: Product) {
+    setExchangeRateNote('')
     const productPrices = emptyPrices()
 
     prices
