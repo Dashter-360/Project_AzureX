@@ -41,8 +41,8 @@ export default function PlayerDashboard() {
   const [copied, setCopied] = useState(false)
 
   const [memberships, setMemberships] = useState<PlayerMembership[]>([])
-  const [membershipsLoading, setMembershipsLoading] = useState(true)
-  const [membershipError, setMembershipError] = useState('')
+  const [, setMembershipsLoading] = useState(true)
+  const [, setMembershipError] = useState('')
 
   const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([])
   const [purchaseItems, setPurchaseItems] = useState<PurchaseItem[]>([])
