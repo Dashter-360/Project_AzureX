@@ -100,6 +100,16 @@ export default function PublicStore() {
       JSON.stringify(cart),
     )
   }, [cart])
+  const [cartNotice, setCartNotice] = useState('')
+    useEffect(() => {
+    if (!cartNotice) return
+
+    const timeout = window.setTimeout(() => {
+      setCartNotice('')
+    }, 2600)
+
+    return () => window.clearTimeout(timeout)
+  }, [cartNotice])
   const [couponCode, setCouponCode] = useState('')
 
   const [checkoutLoading, setCheckoutLoading] = useState(false)
@@ -724,7 +734,7 @@ export default function PublicStore() {
           </Link>
 
           <Link
-            to="/cart"
+            to="/cart#store-cart"
             className={`store-cart-nav ${isCartPage ? 'store-nav-active' : ''}`}
             aria-label={`Shopping cart with ${cartCount} items`}
           >
@@ -743,9 +753,6 @@ export default function PublicStore() {
               <circle cx="20" cy="21" r="1" />
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
             </svg>
-
-            <span>CART</span>
-
             <strong>{cartCount}</strong>
           </Link>
         </nav>
