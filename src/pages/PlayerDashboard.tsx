@@ -6,10 +6,31 @@ import './PlayerDashboard.css'
 
 type PlayerMembership = {
   id: string
+  product_id: string | null
+  image_url?: string | null
   membership_name: string
   status: 'active' | 'revoked'
   activated_at: string
   expires_at: string | null
+}
+
+type PurchaseOrder = {
+  id: string
+  order_number: number
+  created_at: string
+  currency: string
+  total: number
+  payment_status: string
+  order_status: string
+}
+
+type PurchaseItem = {
+  id: string
+  order_id: string
+  product_name: string
+  quantity: number
+  unit_price: number
+  line_total: number
 }
 
 export default function PlayerDashboard() {
@@ -20,8 +41,13 @@ export default function PlayerDashboard() {
   const [copied, setCopied] = useState(false)
 
   const [memberships, setMemberships] = useState<PlayerMembership[]>([])
-  const [membershipsLoading, setMembershipsLoading] = useState(true)
-  const [membershipError, setMembershipError] = useState('')
+  const [, setMembershipsLoading] = useState(true)
+  const [, setMembershipError] = useState('')
+
+  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([])
+  const [purchaseItems, setPurchaseItems] = useState<PurchaseItem[]>([])
+  const [purchasesLoading, setPurchasesLoading] = useState(true)
+  const [purchasesError, setPurchasesError] = useState('')
 
   useEffect(() => {
     let active = true
@@ -69,7 +95,7 @@ export default function PlayerDashboard() {
 
       const { data, error } = await supabase
         .from('player_memberships')
-        .select('id, membership_name, status, activated_at, expires_at')
+        .select('id, product_id, membership_name, status, activated_at, expires_at')
         .eq('user_id', user.id)
         .order('activated_at', { ascending: false })
 
@@ -80,13 +106,98 @@ export default function PlayerDashboard() {
         setMembershipError('Unable to load your memberships. Please refresh the page.')
         setMemberships([])
       } else {
-        setMemberships((data || []) as PlayerMembership[])
+        const loadedMemberships = (data || []) as PlayerMembership[]
+        const productIds = [...new Set(loadedMemberships.map((membership) => membership.product_id).filter((id): id is string => Boolean(id)))]
+        let imageByProduct: Record<string, string> = {}
+
+        if (productIds.length > 0) {
+          const { data: products, error: productsError } = await supabase
+            .from('store_products')
+            .select('id, image_url')
+            .in('id', productIds)
+
+          if (!productsError) {
+            imageByProduct = Object.fromEntries(
+              (products ?? [])
+                .filter((product) => Boolean(product.image_url))
+                .map((product) => [product.id, product.image_url as string]),
+            )
+          }
+        }
+
+        setMemberships(loadedMemberships.map((membership) => ({
+          ...membership,
+          image_url: membership.product_id ? imageByProduct[membership.product_id] ?? null : null,
+        })))
       }
 
       setMembershipsLoading(false)
     }
 
     void loadMemberships()
+
+    return () => {
+      active = false
+    }
+  }, [user?.id])
+
+
+  useEffect(() => {
+    if (!user) return
+
+    let active = true
+
+    const loadPurchaseHistory = async () => {
+      setPurchasesLoading(true)
+      setPurchasesError('')
+
+      const { data: orderData, error: orderError } = await supabase
+        .from('store_orders')
+        .select('id, order_number, created_at, currency, total, payment_status, order_status')
+        .eq('customer_user_id', user.id)
+        .order('created_at', { ascending: false })
+
+      if (!active) return
+
+      if (orderError) {
+        console.error('Purchase history loading error:', orderError)
+        setPurchasesError('Unable to load your purchase history. Please refresh the page.')
+        setPurchaseOrders([])
+        setPurchaseItems([])
+        setPurchasesLoading(false)
+        return
+      }
+
+      const loadedOrders = (orderData ?? []) as PurchaseOrder[]
+      setPurchaseOrders(loadedOrders)
+
+      if (loadedOrders.length === 0) {
+        setPurchaseItems([])
+        setPurchasesLoading(false)
+        return
+      }
+
+      const orderIds = loadedOrders.map((order) => order.id)
+      const { data: itemData, error: itemError } = await supabase
+        .from('store_order_items')
+        .select('id, order_id, product_name, quantity, unit_price, line_total')
+        .in('order_id', orderIds)
+        .order('created_at', { ascending: true })
+
+      if (!active) return
+
+      if (itemError) {
+        console.error('Purchase item loading error:', itemError)
+        setPurchasesError('Your orders loaded, but their purchased items could not be loaded.')
+        setPurchaseItems([])
+      } else {
+        setPurchaseItems((itemData ?? []) as PurchaseItem[])
+      }
+
+      setPurchasesLoading(false)
+    }
+
+    void loadPurchaseHistory()
 
     return () => {
       active = false
@@ -168,8 +279,17 @@ export default function PlayerDashboard() {
         <div className="player-dashboard-welcome">
           <div>
             <span className="player-dashboard-eyebrow">AZUREX NETWORK / PLAYER PORTAL</span>
-            <h1>
+            <h1 className="player-dashboard-welcome-title">
               WELCOME, <span>{username.toUpperCase()}.</span>
+              {activeMemberships.filter((membership) => membership.image_url).map((membership) => (
+                <img
+                  key={membership.id}
+                  className="player-dashboard-membership-badge"
+                  src={membership.image_url as string}
+                  alt={membership.membership_name}
+                  title={membership.membership_name}
+                />
+              ))}
             </h1>
             <p>
               Your AzureX journey starts here. Manage your account and jump back into the realm.
@@ -220,71 +340,72 @@ export default function PlayerDashboard() {
             </div>
           </section>
 
-          <section className="player-dashboard-panel player-dashboard-memberships">
+          <section className="player-dashboard-panel player-dashboard-purchases">
             <div className="player-dashboard-panel-heading">
               <div>
-                <span className="player-dashboard-eyebrow">YOUR AZUREX BENEFITS</span>
-                <h2>MY MEMBERSHIPS</h2>
+                <span className="player-dashboard-eyebrow">YOUR AZUREX TRANSACTIONS</span>
+                <h2>PURCHASE HISTORY</h2>
               </div>
-
-              <span className="player-membership-count">
-                {membershipsLoading ? '...' : `${activeMemberships.length} ACTIVE`}
+              <span className="player-purchase-count">
+                {purchasesLoading ? '...' : `${purchaseOrders.length} ORDERS`}
               </span>
             </div>
 
-            {membershipsLoading ? (
+            {purchasesLoading ? (
               <div className="player-membership-message">
                 <span className="player-dashboard-spinner" />
-                <p>LOADING YOUR MEMBERSHIPS...</p>
+                <p>LOADING YOUR PURCHASES...</p>
               </div>
-            ) : membershipError ? (
-              <div className="player-membership-message player-membership-error">
-                {membershipError}
-              </div>
-            ) : memberships.length === 0 ? (
-              <div className="player-membership-empty">
-                <div className="player-membership-empty-icon">✦</div>
-                <h3>YOUR LEGACY STARTS HERE.</h3>
-                <p>
-                  You haven't unlocked an AzureX membership yet. Explore our exclusive
-                  lifetime membership tiers.
-                </p>
-                <Link to="/store#memberships" className="player-membership-store-button">
-                  EXPLORE MEMBERSHIPS <span>↗</span>
+            ) : purchasesError ? (
+              <div className="player-purchase-empty player-purchase-error">{purchasesError}</div>
+            ) : purchaseOrders.length === 0 ? (
+              <div className="player-purchase-empty">
+                <div className="player-purchase-empty-icon">▤</div>
+                <h3>NO PURCHASES YET.</h3>
+                <p>Your store orders will appear here, including orders waiting for payment verification.</p>
+                <Link to="/store" className="player-membership-store-button">
+                  EXPLORE THE STORE <span>↗</span>
                 </Link>
               </div>
             ) : (
-              <div className="player-membership-list">
-                {memberships.map((membership) => (
-                  <article className="player-membership-card" key={membership.id}>
-                    <div className="player-membership-card-icon">✦</div>
+              <div className="player-purchase-list">
+                {purchaseOrders.map((purchase) => {
+                  const orderItems = purchaseItems.filter((item) => item.order_id === purchase.id)
+                  const paymentStatus = purchase.payment_status.toLowerCase()
+                  return (
+                    <article className="player-purchase-card" key={purchase.id}>
+                      <div className="player-purchase-header">
+                        <div>
+                          <strong>ORDER #{purchase.order_number}</strong>
+                          <span>{formatDate(purchase.created_at)}</span>
+                          <span>Order status: {purchase.order_status.replace(/_/g, ' ').toUpperCase()}</span>
+                        </div>
+                        <span className={`player-purchase-status ${paymentStatus}`}>
+                          {purchase.payment_status.replace(/_/g, ' ').toUpperCase()}
+                        </span>
+                      </div>
 
-                    <div className="player-membership-card-info">
-                      <h3>{membership.membership_name}</h3>
+                      <div className="player-purchase-items">
+                        {orderItems.length === 0 ? (
+                          <p className="player-purchase-empty">No item details available for this order.</p>
+                        ) : orderItems.map((item) => (
+                          <div className="player-purchase-item" key={item.id}>
+                            <div>
+                              <strong>{item.product_name}</strong>
+                              <span>{item.quantity} × {purchase.currency} {Number(item.unit_price).toLocaleString()}</span>
+                            </div>
+                            <strong>{purchase.currency} {Number(item.line_total).toLocaleString()}</strong>
+                          </div>
+                        ))}
+                      </div>
 
-                      <span
-                        className={`player-membership-status ${
-                          membership.status === 'active' ? 'is-active' : 'is-revoked'
-                        }`}
-                      >
-                        <i />
-                        {membership.status === 'active' ? 'ACTIVE MEMBER' : 'REVOKED'}
-                      </span>
-
-                      <p>
-                        Activated: {formatDate(membership.activated_at)}
-                      </p>
-
-                      {membership.status === 'active' && !membership.expires_at ? (
-                        <strong className="player-membership-lifetime">
-                          ♛ LIFETIME ACCESS · NO EXPIRY
-                        </strong>
-                      ) : membership.expires_at ? (
-                        <p>Expires: {formatDate(membership.expires_at)}</p>
-                      ) : null}
-                    </div>
-                  </article>
-                ))}
+                      <div className="player-purchase-footer">
+                        <span>ORDER TOTAL</span>
+                        <strong>{purchase.currency} {Number(purchase.total).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+                      </div>
+                    </article>
+                  )
+                })}
               </div>
             )}
           </section>

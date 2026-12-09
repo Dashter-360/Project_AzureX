@@ -257,6 +257,18 @@ export default function PublicStore() {
     }
   }, [loadProducts])
 
+  // Scroll to the requested cart section after the cart route has rendered.
+  useEffect(() => {
+    if (!isCartPage || location.hash !== '#store-cart' || order) return
+
+    requestAnimationFrame(() => {
+      document.getElementById('store-cart')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    })
+  }, [isCartPage, location.hash, location.pathname, order])
+
   // The Community section links directly to the highlighted membership showcase.
   useEffect(() => {
     if (location.hash !== '#memberships' || loading || categories.length === 0) return
@@ -437,6 +449,7 @@ export default function PublicStore() {
 
   function addToCart(product: StoreProduct) {
     setCheckoutError('')
+    setCartNotice(`${product.name} added to your cart.`)
 
     setCart((currentCart) => {
       const existing = currentCart.find(
@@ -761,6 +774,24 @@ export default function PublicStore() {
           JOIN AZUREX <span>↗</span>
         </Link>
       </header>
+
+      {cartNotice && (
+        <div className="store-cart-toast" role="status" aria-live="polite">
+          <span className="store-cart-toast-icon" aria-hidden="true">✓</span>
+          <div className="store-cart-toast-message">
+            <strong>ADDED TO CART</strong>
+            <p>{cartNotice}</p>
+          </div>
+          <Link to="/cart#store-cart">VIEW CART ↗</Link>
+          <button
+            type="button"
+            aria-label="Close notification"
+            onClick={() => setCartNotice('')}
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       <section className="public-store-hero">
         <span className="eyebrow">
