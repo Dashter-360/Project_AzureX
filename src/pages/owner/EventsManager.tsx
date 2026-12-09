@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import './Owner.css'
 
@@ -68,6 +68,8 @@ function formatEventDate(value: string) {
 }
 
 export default function EventsManager() {
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
   const [events, setEvents] = useState<EventRecord[]>([])
   const [form, setForm] = useState<EventForm>(emptyForm)
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -102,7 +104,10 @@ export default function EventsManager() {
         return
       }
 
-      if (active) await fetchEvents()
+      if (active) {
+        setEmail(sessionData.session.user.email ?? '')
+        await fetchEvents()
+      }
     }
 
     const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
@@ -126,6 +131,11 @@ export default function EventsManager() {
     setPreviewUrl(url)
     return () => URL.revokeObjectURL(url)
   }, [selectedImage])
+
+  async function handleLogout() {
+    await supabase.auth.signOut()
+    navigate('/owner', { replace: true })
+  }
 
   async function fetchEvents() {
     setLoading(true)
@@ -350,7 +360,8 @@ export default function EventsManager() {
           <Link className="owner-nav-link" to="/owner/discounts">Discounts</Link>
         </nav>
         <div className="owner-sidebar-bottom">
-          <span>OWNER CONTROL CENTER</span>
+          <span>{email}</span>
+          <button type="button" onClick={handleLogout}>SIGN OUT</button>
           <Link to="/owner/dashboard">← Back to Dashboard</Link>
           <Link to="/">Public website</Link>
         </div>
