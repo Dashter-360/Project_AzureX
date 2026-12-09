@@ -225,6 +225,25 @@ export default function PublicStore() {
     setLoading(false)
   }, [])
 
+  // Refresh saved cart product snapshots with the latest published prices.
+  // This ensures changing the single cart currency selector can use newly saved
+  // currency prices even when the item was added to the cart earlier.
+  useEffect(() => {
+    if (products.length === 0 || cart.length === 0) return
+
+    setCart((currentCart) =>
+      currentCart.map((item) => {
+        const latestProduct = products.find(
+          (product) => product.id === item.product.id,
+        )
+
+        return latestProduct
+          ? { ...item, product: latestProduct }
+          : item
+      }),
+    )
+  }, [products])
+
   useEffect(() => {
     void loadProducts()
 
@@ -347,14 +366,21 @@ export default function PublicStore() {
     selectedParent,
   ])
 
+  // Always resolve cart items against the latest products loaded from Supabase.
+  // The localStorage cart is only a saved selection; its embedded price data can be stale.
+  function getCurrentCartProduct(item: CartItem): StoreProduct {
+    return products.find((product) => product.id === item.product.id) ?? item.product
+  }
+
   const cartCount = cart.reduce(
     (total, item) => total + item.quantity,
     0,
   )
 
   const cartTotal = cart.reduce((total, item) => {
-    const price = item.product.prices.find(
-      (itemPrice) => itemPrice.currency === currency,
+    const currentProduct = getCurrentCartProduct(item)
+    const price = currentProduct.prices.find(
+      (itemPrice) => itemPrice.currency.trim().toUpperCase() === currency,
     )
 
     return total + (price ? price.amount * item.quantity : 0)
@@ -425,14 +451,15 @@ export default function PublicStore() {
   }
 
   const cartAutomaticDiscount = cart.reduce((total, item) => {
-    const price = item.product.prices.find(
-      (itemPrice) => itemPrice.currency === currency,
+    const currentProduct = getCurrentCartProduct(item)
+    const price = currentProduct.prices.find(
+      (itemPrice) => itemPrice.currency.trim().toUpperCase() === currency,
     )
 
     if (!price) return total
 
     const discountedPrice = getDiscountedPrice(
-      item.product,
+      currentProduct,
       price.amount,
     )
 
@@ -509,12 +536,12 @@ export default function PublicStore() {
       return
     }
 
-    const missingPrices = cart.filter(
-      (item) =>
-        !item.product.prices.some(
-          (price) => price.currency === currency,
-        ),
-    )
+    const missingPrices = cart.filter((item) => {
+      const currentProduct = getCurrentCartProduct(item)
+      return !currentProduct.prices.some(
+        (price) => price.currency.trim().toUpperCase() === currency,
+      )
+    })
 
     if (missingPrices.length > 0) {
       setCheckoutError(
@@ -793,6 +820,7 @@ export default function PublicStore() {
         </div>
       )}
 
+      {!isCartPage && (
       <section className="public-store-hero">
         <span className="eyebrow">
           THE OFFICIAL AZUREX MARKETPLACE
@@ -807,8 +835,9 @@ export default function PublicStore() {
           Your next adventure starts here.
         </p>
       </section>
+      )}
 
-      {hasMembershipCategory && (
+      {hasMembershipCategory && !isCartPage && (
         <section className="public-store-memberships" id="memberships">
           <div className="public-store-membership-heading">
             <span className="eyebrow">AZUREX COMMUNITY EXCLUSIVE</span>
@@ -879,7 +908,9 @@ export default function PublicStore() {
         </section>
       )}
 
-      <section className="public-store-content" id="store-products">
+      <section className={`public-store-content ${isCartPage ? 'public-store-cart-content' : ''}`} id="store-products">
+        {!isCartPage && (
+          <>
         <div className="public-store-heading">
           <div>
             <span className="eyebrow">
@@ -1056,65 +1087,50 @@ export default function PublicStore() {
                     )}
 
                     <div className="public-store-prices">
-                      {product.prices.length > 0 ? (
-                        product.prices.map((price) => {
-                          const discount = getActiveDiscount(
-                            product.id,
-                            price.currency,
-                          )
-
+                      {selectedPrice ? (
+                        (() => {
+                          const discount = getActiveDiscount(product.id, currency)
                           const discountedPrice = discount
                             ? Math.max(
                                 0,
                                 Math.round(
                                   (
-                                    price.amount -
+                                    selectedPrice.amount -
                                     (discount.discount_type === 'percentage'
-                                      ? price.amount *
-                                        (discount.discount_value / 100)
+                                      ? selectedPrice.amount * (discount.discount_value / 100)
                                       : discount.discount_value)
                                   ) * 100,
                                 ) / 100,
                               )
-                            : price.amount
+                            : selectedPrice.amount
 
                           return (
                             <div
-                              key={price.id}
+                              key={selectedPrice.id}
                               className="public-store-price-item"
                             >
                               {discount ? (
                                 <>
                                   <span className="public-store-original-price">
-                                    {formatPrice(price)}
+                                    {formatPrice(selectedPrice)}
                                   </span>
-
                                   <strong className="public-store-discounted-price">
-                                    {formatMoney(
-                                      discountedPrice,
-                                      price.currency,
-                                    )}
+                                    {formatMoney(discountedPrice, currency)}
                                   </strong>
-
                                   <span className="public-store-discount-label">
                                     {discount.discount_type === 'percentage'
                                       ? `${discount.discount_value}% OFF`
-                                      : `${formatMoney(
-                                          discount.discount_value,
-                                          price.currency,
-                                        )} OFF`}
+                                      : `${formatMoney(discount.discount_value, currency)} OFF`}
                                   </span>
                                 </>
                               ) : (
-                                <strong>
-                                  {formatPrice(price)}
-                                </strong>
+                                <strong>{formatPrice(selectedPrice)}</strong>
                               )}
                             </div>
                           )
-                        })
+                        })()
                       ) : (
-                        <span>PRICE UNAVAILABLE</span>
+                        <span>NO {currency} PRICE</span>
                       )}
                     </div>
 
@@ -1145,223 +1161,189 @@ export default function PublicStore() {
           </div>
         )}
 
+          </>
+        )}
+
         {!order && isCartPage && (
-          <section
-            className="store-cart-section"
-            id="store-cart"
-          >
-            <div className="store-cart-heading">
+          <section className="store-cart-section store-cart-page" id="store-cart">
+            <div className="store-cart-page-heading">
               <div>
-                <span className="eyebrow">
-                  YOUR SELECTION
-                </span>
-
-                <h2>
-                  SHOPPING <span>CART.</span>
-                </h2>
+                <span className="eyebrow">AZUREX MARKETPLACE / YOUR SELECTION</span>
+                <h1>SHOPPING <span>CART.</span></h1>
+                <p>Review your items before continuing to secure checkout.</p>
               </div>
-
-              <span>{cartCount} ITEMS</span>
+              <Link to="/store" className="store-continue-shopping">← CONTINUE SHOPPING</Link>
             </div>
 
-            <div className="store-currency-control">
-              <label htmlFor="store-currency">
-                Checkout currency
-              </label>
-
-              <select
-                id="store-currency"
-                value={currency}
-                onChange={(event) =>
-                  setCurrency(event.target.value)
-                }
-              >
-                {CURRENCIES.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+            <div className="store-cart-page-meta">
+              <strong>{cartCount} {cartCount === 1 ? 'ITEM' : 'ITEMS'} IN YOUR CART</strong>
+              <div className="store-currency-control">
+                <label htmlFor="store-currency">Currency</label>
+                <select
+                  id="store-currency"
+                  value={currency}
+                  onChange={(event) => setCurrency(event.target.value)}
+                >
+                  {CURRENCIES.map((item) => (
+                    <option key={item} value={item}>{item}</option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             {cart.length === 0 ? (
-              <p className="store-cart-empty">
-                Your cart is empty. Add a product to get started.
-              </p>
+              <div className="store-cart-empty-state">
+                <div className="store-cart-empty-icon" aria-hidden="true">🛒</div>
+                <h2>YOUR CART IS WAITING.</h2>
+                <p>Looks like you haven't added anything yet. Explore the AzureX marketplace and find something for your adventure.</p>
+                <Link to="/store" className="store-cart-shop-button">EXPLORE THE STORE <span>↗</span></Link>
+              </div>
             ) : (
-              <>
-                <div className="store-cart-items">
-                  {cart.map((item) => {
-                    const price = item.product.prices.find(
-                      (itemPrice) =>
-                        itemPrice.currency === currency,
-                    )
-
-                    const discountedPrice = price
-                      ? getDiscountedPrice(
-                          item.product,
-                          price.amount,
-                        )
-                      : null
-
-                    return (
-                      <div
-                        className="store-cart-item"
-                        key={item.product.id}
-                      >
-                        <div className="store-cart-item-info">
-                          <strong>{item.product.name}</strong>
-
-                          <span>
-                            {price && discountedPrice !== null
-                              ? formatMoney(
-                                  discountedPrice,
-                                )
-                              : `No ${currency} price`}
-                          </span>
-                        </div>
-
-                        <div className="store-cart-quantity">
-                          <button
-                            type="button"
-                            aria-label={`Decrease ${item.product.name} quantity`}
-                            onClick={() =>
-                              changeQuantity(
-                                item.product.id,
-                                -1,
-                              )
-                            }
-                          >
-                            −
-                          </button>
-
-                          <span>{item.quantity}</span>
-
-                          <button
-                            type="button"
-                            aria-label={`Increase ${item.product.name} quantity`}
-                            disabled={
-                              !item.product.is_unlimited_stock &&
-                              item.quantity >=
-                                (item.product.stock_quantity ?? 0)
-                            }
-                            onClick={() =>
-                              changeQuantity(
-                                item.product.id,
-                                1,
-                              )
-                            }
-                          >
-                            +
-                          </button>
-                        </div>
-
-                        <strong className="store-cart-line-total">
-                          {price && discountedPrice !== null
-                            ? formatMoney(
-                                discountedPrice *
-                                  item.quantity,
-                              )
-                            : 'Unavailable'}
-                        </strong>
-
-                        <button
-                          type="button"
-                          className="store-cart-remove"
-                          onClick={() =>
-                            removeFromCart(item.product.id)
-                          }
-                        >
-                          REMOVE
-                        </button>
-                      </div>
-                    )
-                  })}
-                </div>
-
-                <div className="store-cart-total">
-                  <span>SUBTOTAL</span>
-                  <strong>{formatMoney(cartTotal)}</strong>
-                </div>
-
-                {cartAutomaticDiscount > 0 && (
-                  <div className="store-cart-total store-discount-total">
-                    <span>AUTOMATIC DISCOUNT</span>
-                    <strong>
-                      -{formatMoney(cartAutomaticDiscount)}
-                    </strong>
-                  </div>
-                )}
-
-                <div className="store-cart-total">
-                  <span>ESTIMATED TOTAL</span>
-                  <strong>
-                    {formatMoney(cartEstimatedTotal)}
-                  </strong>
-                </div>
-
-                <div className="store-coupon-section">
-                  <label htmlFor="store-coupon-code">
-                    HAVE A COUPON CODE?
-                  </label>
-
-                  <div className="store-coupon-input-row">
-                    <input
-                      id="store-coupon-code"
-                      type="text"
-                      placeholder="ENTER COUPON CODE"
-                      value={couponCode}
-                      onChange={(event) =>
-                        setCouponCode(
-                          event.target.value.toUpperCase(),
-                        )
-                      }
-                      maxLength={64}
-                    />
+              <div className="store-cart-layout">
+                <div className="store-cart-main">
+                  <div className="store-cart-items-heading">
+                    <strong>PRODUCT</strong>
+                    <strong>QUANTITY</strong>
+                    <strong>SUBTOTAL</strong>
                   </div>
 
-                  <p>
-                    Your coupon will be validated during checkout.
-                    The server will automatically choose the better
-                    eligible discount.
+                  <div className="store-cart-items">
+                    {cart.map((item) => {
+                      const currentProduct = getCurrentCartProduct(item)
+                      const price = currentProduct.prices.find(
+                        (itemPrice) => itemPrice.currency.trim().toUpperCase() === currency,
+                      )
+                      const discountedPrice = price
+                        ? getDiscountedPrice(currentProduct, price.amount)
+                        : null
+                      const discountAmount = price && discountedPrice !== null
+                        ? Math.max(0, price.amount - discountedPrice)
+                        : 0
+
+                      return (
+                        <article className="store-cart-item store-cart-product-card" key={currentProduct.id}>
+                          <div className="store-cart-product">
+                            {currentProduct.image_url ? (
+                              <img src={currentProduct.image_url} alt={currentProduct.name} />
+                            ) : (
+                              <div className="store-cart-product-placeholder">AZUREX</div>
+                            )}
+                            <div className="store-cart-product-info">
+                              <span className="store-cart-product-category">{currentProduct.category || 'AZUREX STORE'}</span>
+                              <strong>{currentProduct.name}</strong>
+                              {currentProduct.description && <p>{currentProduct.description}</p>}
+                              <button
+                                type="button"
+                                className="store-cart-remove"
+                                onClick={() => removeFromCart(currentProduct.id)}
+                              >
+                                REMOVE ITEM
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="store-cart-product-quantity">
+                            <span className="store-cart-mobile-label">QUANTITY</span>
+                            <div className="store-cart-quantity">
+                              <button
+                                type="button"
+                                aria-label={`Decrease ${currentProduct.name} quantity`}
+                                onClick={() => changeQuantity(currentProduct.id, -1)}
+                              >−</button>
+                              <span>{item.quantity}</span>
+                              <button
+                                type="button"
+                                aria-label={`Increase ${currentProduct.name} quantity`}
+                                disabled={!currentProduct.is_unlimited_stock && item.quantity >= (currentProduct.stock_quantity ?? 0)}
+                                onClick={() => changeQuantity(currentProduct.id, 1)}
+                              >+</button>
+                            </div>
+                          </div>
+
+                          <div className="store-cart-product-subtotal">
+                            <span className="store-cart-mobile-label">SUBTOTAL</span>
+                            {price && discountedPrice !== null ? (
+                              <>
+                                {discountAmount > 0 && <del>{formatMoney(price.amount * item.quantity)}</del>}
+                                <strong>{formatMoney(discountedPrice * item.quantity)}</strong>
+                              </>
+                            ) : (
+                              <strong className="store-cart-unavailable">No {currency} price</strong>
+                            )}
+                          </div>
+                        </article>
+                      )
+                    })}
+                  </div>
+                  <div className="store-cart-secure-note">
+                    <span aria-hidden="true">✦</span>
+                    Your cart is saved on this device while you browse AzureX.
+                  </div>
+                </div>
+
+                <aside className="store-cart-summary">
+                  <div className="store-cart-summary-heading">
+                    <span>ORDER SUMMARY</span>
+                    <strong>✦</strong>
+                  </div>
+
+                  <div className="store-cart-summary-row">
+                    <span>Subtotal</span>
+                    <strong>{formatMoney(cartTotal)}</strong>
+                  </div>
+
+                  {cartAutomaticDiscount > 0 && (
+                    <div className="store-cart-summary-row store-cart-summary-saving">
+                      <span>Automatic savings</span>
+                      <strong>-{formatMoney(cartAutomaticDiscount)}</strong>
+                    </div>
+                  )}
+
+                  <div className="store-cart-summary-total">
+                    <span>Estimated total</span>
+                    <strong>{formatMoney(cartEstimatedTotal)}</strong>
+                  </div>
+
+                  <div className="store-coupon-section">
+                    <label htmlFor="store-coupon-code">PROMO CODE</label>
+                    <div className="store-coupon-input-row">
+                      <input
+                        id="store-coupon-code"
+                        type="text"
+                        placeholder="ENTER COUPON CODE"
+                        value={couponCode}
+                        onChange={(event) => setCouponCode(event.target.value.toUpperCase())}
+                        maxLength={64}
+                      />
+                    </div>
+                    <p>We'll validate your code at checkout and apply the best eligible discount.</p>
+                  </div>
+
+                  <p className="store-checkout-note">
+                    Secure order creation. Payment is completed by manual bank transfer and verified by the AzureX team.
                   </p>
-                </div>
 
-                <p className="store-checkout-note">
-                  Payment is made by manual bank transfer. Your order
-                  will remain pending until the payment receipt is
-                  verified.
-                </p>
+                  {checkoutError && <p className="store-checkout-error" role="alert">{checkoutError}</p>}
 
-                {checkoutError && (
-                  <p
-                    className="store-checkout-error"
-                    role="alert"
+                  <button
+                    type="button"
+                    className="store-checkout-button"
+                    disabled={checkoutLoading || cart.length === 0}
+                    onClick={() => void startCheckout()}
                   >
-                    {checkoutError}
+                    {checkoutLoading ? 'CREATING ORDER...' : 'PROCEED TO CHECKOUT'}
+                    {!checkoutLoading && <span>→</span>}
+                  </button>
+
+                  <p className="store-login-note">
+                    You must be logged in to place an order. <Link to="/login">Log in</Link>.
                   </p>
-                )}
-
-                <button
-                  type="button"
-                  className="store-checkout-button"
-                  disabled={
-                    checkoutLoading || cart.length === 0
-                  }
-                  onClick={() => void startCheckout()}
-                >
-                  {checkoutLoading
-                    ? 'CREATING ORDER...'
-                    : 'CONTINUE TO CHECKOUT'}
-                </button>
-
-                <p className="store-login-note">
-                  You must be logged in to place an order.{' '}
-                  <Link to="/login">
-                    Log in to your AzureX account
-                  </Link>.
-                </p>
-              </>
+                  <div className="store-cart-trust">
+                    <span>✓ OWNER-VERIFIED PAYMENTS</span>
+                    <span>✓ ORDER TRACKING IN YOUR DASHBOARD</span>
+                  </div>
+                </aside>
+              </div>
             )}
           </section>
         )}

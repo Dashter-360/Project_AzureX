@@ -105,6 +105,8 @@ export default function StoreManager() {
     | null
   >(null)
   const [deleting, setDeleting] = useState(false)
+  const [convertingPrices, setConvertingPrices] = useState(false)
+  const [exchangeRateNote, setExchangeRateNote] = useState('')
 
   const loadProducts = useCallback(async () => {
     const { data: productData, error: productError } = await supabase
@@ -219,6 +221,66 @@ export default function StoreManager() {
     }))
   }
 
+  async function generatePricesFromLkr() {
+    const basePrice = Number(form.prices.LKR)
+
+    if (!form.prices.LKR.trim() || !Number.isFinite(basePrice) || basePrice <= 0) {
+      setError('Enter a valid LKR base price before generating other currencies.')
+      return
+    }
+
+    setConvertingPrices(true)
+    setError('')
+    setMessage('')
+
+    try {
+      const response = await fetch('https://open.er-api.com/v6/latest/LKR')
+
+      if (!response.ok) {
+        throw new Error('Could not retrieve the latest exchange rates. Please try again.')
+      }
+
+      const result = await response.json() as {
+        result?: string
+        time_last_update_utc?: string
+        rates?: Record<string, number>
+      }
+
+      if (result.result !== 'success' || !result.rates) {
+        throw new Error('The exchange-rate service returned an invalid response.')
+      }
+
+      const convertedPrices = { ...form.prices }
+
+      for (const targetCurrency of CURRENCIES) {
+        if (targetCurrency === 'LKR') continue
+        const rate = result.rates[targetCurrency]
+
+        if (!Number.isFinite(rate)) {
+          throw new Error('An exchange rate for ' + targetCurrency + ' is unavailable.')
+        }
+
+        convertedPrices[targetCurrency] = (Math.round(basePrice * rate * 100) / 100).toFixed(2)
+      }
+
+      setForm((current) => ({
+        ...current,
+        prices: convertedPrices,
+      }))
+
+      setExchangeRateNote(
+        result.time_last_update_utc
+          ? 'Converted using rates updated ' + result.time_last_update_utc + '. Review or edit any currency price before saving.'
+          : 'Prices converted using the latest available exchange rates. Review or edit them before saving.',
+      )
+      setMessage('Currency prices generated from your LKR base price. You can still edit each currency manually.')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Currency conversion failed.')
+    } finally {
+      setConvertingPrices(false)
+    }
+  }
+
   async function handleAddCategory(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const name = newCategory.trim()
@@ -324,6 +386,7 @@ export default function StoreManager() {
   }
 
   function resetForm() {
+    setExchangeRateNote('')
     setForm(emptyForm())
     setCategoryParent('')
     setCategoryChild('')
@@ -468,6 +531,7 @@ Membership benefits are activated after payment verification by the AzureX team.
 }
 
   function startEditing(product: Product) {
+    setExchangeRateNote('')
     const productPrices = emptyPrices()
 
     prices
@@ -1038,8 +1102,21 @@ Membership benefits are activated after payment verification by the AzureX team.
 
             <h3>Product Prices</h3>
             <p className="store-help">
-              Set the actual price for each currency. Leave unused currencies empty.
+              Set an LKR base price and generate the other currencies using current exchange rates, or enter every currency manually. Generated prices are saved as fixed product prices so checkout and bank-transfer totals stay consistent.
             </p>
+
+            <div className="store-price-converter">
+              <button
+                type="button"
+                className="store-save-button"
+                onClick={() => void generatePricesFromLkr()}
+                disabled={convertingPrices}
+              >
+                {convertingPrices ? 'FETCHING EXCHANGE RATES...' : 'CONVERT FROM LKR'}
+              </button>
+              <span>Uses LKR as the base currency. You can manually edit any converted amount below.</span>
+            </div>
+            {exchangeRateNote && <p className="store-help">{exchangeRateNote}</p>}
 
             <div className="store-price-grid">
               {CURRENCIES.map((currency) => (
