@@ -79,6 +79,7 @@ export default function OrdersManager() {
 
   const [orders, setOrders] = useState<Order[]>([])
   const [items, setItems] = useState<OrderItem[]>([])
+  const [productImages, setProductImages] = useState<Record<string, string>>({})
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
 
   const [search, setSearch] = useState('')
@@ -115,6 +116,26 @@ export default function OrdersManager() {
 
     const loadedOrders = (orderData ?? []) as Order[]
     const loadedItems = (itemData ?? []) as OrderItem[]
+    const productIds = [...new Set(loadedItems.map((item) => item.product_id).filter((id): id is string => Boolean(id)))]
+
+    if (productIds.length > 0) {
+      const { data: productData, error: productError } = await supabase
+        .from('store_products')
+        .select('id, image_url')
+        .in('id', productIds)
+
+      if (productError) throw productError
+
+      setProductImages(
+        Object.fromEntries(
+          (productData ?? [])
+            .filter((product) => Boolean(product.image_url))
+            .map((product) => [product.id, product.image_url as string]),
+        ),
+      )
+    } else {
+      setProductImages({})
+    }
 
     setOrders(loadedOrders)
     setItems(loadedItems)
@@ -680,6 +701,7 @@ export default function OrdersManager() {
                     <th>Select</th>
                     <th>Order</th>
                     <th>Customer</th>
+                    <th>Purchased items</th>
                     <th>Date</th>
                     <th>Total</th>
                     <th>Payment</th>
@@ -702,6 +724,23 @@ export default function OrdersManager() {
                       <td>#{order.order_number}</td>
                       <td className="orders-customer">
                         {order.customer_email}
+                      </td>
+                      <td>
+                        <div className="orders-list-items">
+                          {items.filter((item) => item.order_id === order.id).map((item) => (
+                            <div className="orders-list-item" key={item.id}>
+                              {item.product_id && productImages[item.product_id] ? (
+                                <img src={productImages[item.product_id]} alt="" loading="lazy" />
+                              ) : (
+                                <span className="orders-list-item-placeholder" aria-hidden="true">✦</span>
+                              )}
+                              <span>
+                                <strong>{item.product_name}</strong>
+                                <small>{item.quantity} × {formatMoney(Number(item.unit_price), order.currency)}</small>
+                              </span>
+                            </div>
+                          ))}
+                        </div>
                       </td>
                       <td>{formatDate(order.created_at)}</td>
                       <td>
@@ -928,7 +967,12 @@ export default function OrdersManager() {
               <div className="orders-items">
                 {selectedItems.map((item) => (
                   <div className="orders-item" key={item.id}>
-                    <div>
+                    {item.product_id && productImages[item.product_id] ? (
+                      <img className="orders-item-image" src={productImages[item.product_id]} alt="" loading="lazy" />
+                    ) : (
+                      <div className="orders-item-image orders-item-image-placeholder" aria-hidden="true">✦</div>
+                    )}
+                    <div className="orders-item-info">
                       <strong>{item.product_name}</strong>
                       <span>
                         {item.quantity} ×{' '}
