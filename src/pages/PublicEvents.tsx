@@ -18,7 +18,7 @@ type EventStatus = 'LIVE' | 'UPCOMING' | 'COMPLETED'
 
 function getStatus(event: PublicEvent, now: number): EventStatus {
   const start = new Date(event.start_at).getTime()
-  const end = event.end_at ? new Date(event.end_at).getTime() : start
+  const end = event.end_at ? new Date(event.end_at).getTime() : Number.POSITIVE_INFINITY
   if (start <= now && end >= now) return 'LIVE'
   return end < now ? 'COMPLETED' : 'UPCOMING'
 }
