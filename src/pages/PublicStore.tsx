@@ -1079,65 +1079,50 @@ export default function PublicStore() {
                     )}
 
                     <div className="public-store-prices">
-                      {product.prices.length > 0 ? (
-                        product.prices.map((price) => {
-                          const discount = getActiveDiscount(
-                            product.id,
-                            price.currency,
-                          )
-
+                      {selectedPrice ? (
+                        (() => {
+                          const discount = getActiveDiscount(product.id, currency)
                           const discountedPrice = discount
                             ? Math.max(
                                 0,
                                 Math.round(
                                   (
-                                    price.amount -
+                                    selectedPrice.amount -
                                     (discount.discount_type === 'percentage'
-                                      ? price.amount *
-                                        (discount.discount_value / 100)
+                                      ? selectedPrice.amount * (discount.discount_value / 100)
                                       : discount.discount_value)
                                   ) * 100,
                                 ) / 100,
                               )
-                            : price.amount
+                            : selectedPrice.amount
 
                           return (
                             <div
-                              key={price.id}
+                              key={selectedPrice.id}
                               className="public-store-price-item"
                             >
                               {discount ? (
                                 <>
                                   <span className="public-store-original-price">
-                                    {formatPrice(price)}
+                                    {formatPrice(selectedPrice)}
                                   </span>
-
                                   <strong className="public-store-discounted-price">
-                                    {formatMoney(
-                                      discountedPrice,
-                                      price.currency,
-                                    )}
+                                    {formatMoney(discountedPrice, currency)}
                                   </strong>
-
                                   <span className="public-store-discount-label">
                                     {discount.discount_type === 'percentage'
                                       ? `${discount.discount_value}% OFF`
-                                      : `${formatMoney(
-                                          discount.discount_value,
-                                          price.currency,
-                                        )} OFF`}
+                                      : `${formatMoney(discount.discount_value, currency)} OFF`}
                                   </span>
                                 </>
                               ) : (
-                                <strong>
-                                  {formatPrice(price)}
-                                </strong>
+                                <strong>{formatPrice(selectedPrice)}</strong>
                               )}
                             </div>
                           )
-                        })
+                        })()
                       ) : (
-                        <span>PRICE UNAVAILABLE</span>
+                        <span>NO {currency} PRICE</span>
                       )}
                     </div>
 
