@@ -169,8 +169,8 @@ export default function EventsManager() {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
-    if (!file.type.startsWith('image/')) {
-      setError('Please choose a valid image file.')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      setError('Choose a JPG, PNG, WEBP or GIF image.')
       return
     }
     if (file.size > MAX_IMAGE_SIZE) {
