@@ -441,11 +441,6 @@ useEffect(() => {
       {/* HERO */}
       <section className="hero-section" id="home">
         <div className="hero-background">
-          <div className="home-bg-slideshow scene-3" aria-hidden="true">
-  <img src="/images/AzureX_01.webp" alt="" fetchPriority="high" decoding="async" />
-  <img src="/images/AzureX_02.webp" alt="" loading="lazy" decoding="async" />
-  <img src="/images/AzureX_03.webp" alt="" loading="lazy" decoding="async" />
-</div>
           <div className="hero-overlay"></div>
           <div className="hero-grid"></div>
         </div>
