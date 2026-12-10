@@ -557,11 +557,6 @@ useEffect(() => {
           </p>
         </div>
 
-        <div className="home-section-visual news-visual">
-          <img src="/images/azurex-events.jpg" alt="AzureX community news and server highlights" loading="lazy" decoding="async" />
-          <div><span>STAY IN THE LOOP</span><strong>THE LATEST FROM OUR WORLD.</strong></div>
-        </div>
-
         {announcementsLoading ? (
           <div className="public-announcements-message" role="status">
             LOADING ANNOUNCEMENTS...
@@ -688,10 +683,6 @@ useEffect(() => {
           </p>
         </div>
 
-        <div className="home-section-visual status-visual">
-          <img src="/images/azurex-survival.jpg" alt="Explore the AzureX Paradise survival world" loading="lazy" decoding="async" />
-          <div><span>ONE WORLD. ENDLESS STORIES.</span><strong>MAKE IT YOURS.</strong></div>
-        </div>
         <div className="live-status-panel">
           <div className="live-status-header">
             <div>
@@ -828,11 +819,6 @@ useEffect(() => {
             Choose your Minecraft edition, copy the connection details,
             and join the same shared SMP world with your friends.
           </p>
-        </div>
-
-        <div className="home-section-visual connect-visual">
-          <img src="/images/azurex-hero.jpg" alt="A scenic view representing the AzureX Minecraft world" loading="lazy" decoding="async" />
-          <div><span>JAVA + BEDROCK CROSSPLAY</span><strong>YOUR NEXT ADVENTURE IS ONE JOIN AWAY.</strong></div>
         </div>
 
         <div className="connection-grid">
@@ -1032,10 +1018,6 @@ useEffect(() => {
           </p>
         </div>
         <div className="smp-feature-card">
-          <div className="smp-feature-image">
-            <img src="/images/azurex-survival.jpg" alt="AzureX Paradise SMP survival gameplay" loading="lazy" decoding="async" />
-            <span className="smp-image-label"><i></i> CURRENTLY AVAILABLE</span>
-          </div>
           <div className="smp-feature-content">
             <span className="eyebrow">THE AZUREX EXPERIENCE</span>
             <h3>SURVIVE. BUILD.<br /><span>BELONG.</span></h3>
@@ -1056,10 +1038,6 @@ useEffect(() => {
 
       {/* ABOUT */}
       <section className="about-section" id="about">
-        <div className="about-visual">
-          <img src="/images/azurex-events.jpg" alt="A glimpse into the AzureX community experience" loading="lazy" decoding="async" />
-          <span>BUILT BY PLAYERS. SHAPED BY COMMUNITY.</span>
-        </div>
         <div className="about-copy">
           <span className="eyebrow">MORE THAN A SERVER</span>
           <h2>
@@ -1081,9 +1059,6 @@ useEffect(() => {
 
       {/* COMMUNITY */}
       <section className="community-section home-reveal" id="community">
-        <div className="community-visual">
-          <img src="/images/azurex-hero.webp" alt="Enter the AzureX Paradise Minecraft world" loading="lazy" decoding="async" />
-        </div>
         <span className="eyebrow">YOUR ADVENTURE STARTS HERE</span>
 
         <h2>
