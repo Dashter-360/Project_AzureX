@@ -118,7 +118,7 @@ button:disabled {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-image: url('/images/azurex-hero.webp?v=3');
+  background-image: none;
   background-position: center 55%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -6248,8 +6248,7 @@ button:disabled {
 .live-status-section,.connect-section,.public-announcements-section,.smp-section{position:relative;isolation:isolate}
 .live-status-panel{position:relative;z-index:1;border-radius:16px;backdrop-filter:blur(12px)}
 .connection-card{border-radius:15px}
-.connection-card::before{content:"";position:absolute;inset:0;opacity:.12;background:url('/images/azurex-survival.jpg') center/cover;transition:opacity .4s,transform .8s;pointer-events:none}
-.connection-card:hover::before{opacity:.22;transform:scale(1.04)}
+
 .connection-card>*{position:relative;z-index:1}
 .smp-section{padding:110px 9%;background:radial-gradient(ellipse at 15% 30%,rgba(14,100,145,.2),transparent 45%),linear-gradient(180deg,#07111d,#0a1b2a);border-top:1px solid rgba(125,211,252,.08);border-bottom:1px solid rgba(125,211,252,.08)}
 .smp-feature-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);max-width:1180px;margin:0 auto;overflow:hidden;border:1px solid rgba(125,211,252,.25);border-radius:20px;background:linear-gradient(135deg,#102a40,#091725);box-shadow:0 25px 80px rgba(0,0,0,.32)}
