@@ -16,6 +16,8 @@ import PlayerDashboard from './pages/PlayerDashboard'
 import PlayerProfile from './pages/PlayerProfile'
 import BankAccountsManager from './pages/owner/BankAccountsManager'
 import DiscountsManager from './pages/owner/DiscountsManager'
+import PlayersManager from './pages/owner/PlayersManager'
+import SettingsManager from './pages/owner/SettingsManager'
 
 const SERVER_ADDRESS = 'azurex.site'
 const JAVA_PORT = '4013'
@@ -1212,6 +1214,8 @@ function App() {
         <Route path="/owner/store" element={<StoreManager />} />
         <Route path="/owner/orders" element={<OrdersManager />} />
         <Route path="/owner/events" element={<EventsManager />} />
+        <Route path="/owner/players" element={<PlayersManager />} />
+        <Route path="/owner/settings" element={<SettingsManager />} />
         <Route
           path="/owner/bank-accounts"
           element={<BankAccountsManager />}
