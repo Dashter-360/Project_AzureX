@@ -557,6 +557,11 @@ useEffect(() => {
           </p>
         </div>
 
+        <div className="home-section-visual news-visual">
+          <img src="/images/azurex-events.jpg" alt="AzureX community news and server highlights" loading="lazy" decoding="async" />
+          <div><span>STAY IN THE LOOP</span><strong>THE LATEST FROM OUR WORLD.</strong></div>
+        </div>
+
         {announcementsLoading ? (
           <div className="public-announcements-message" role="status">
             LOADING ANNOUNCEMENTS...
