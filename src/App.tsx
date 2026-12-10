@@ -441,6 +441,11 @@ useEffect(() => {
       {/* HERO */}
       <section className="hero-section" id="home">
         <div className="hero-background">
+          <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_01.webp" alt="" fetchPriority="high" decoding="async" />
+  <img src="/images/AzureX_02.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_03.webp" alt="" loading="lazy" decoding="async" />
+</div>
           <div className="hero-overlay"></div>
           <div className="hero-grid"></div>
         </div>
@@ -548,6 +553,11 @@ useEffect(() => {
 
       {/* PUBLIC ANNOUNCEMENTS */}
       <section className="public-announcements-section" id="announcements">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_04.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_05.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_06.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
           <span className="eyebrow">THE LATEST FROM AZUREX</span>
           <h2>NEWS &amp; <span>ANNOUNCEMENTS.</span></h2>
@@ -674,6 +684,11 @@ useEffect(() => {
 
       {/* LIVE SERVER STATUS */}
       <section className="live-status-section" id="status">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_07.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_08.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_09.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
           <span className="eyebrow">REAL-TIME NETWORK INFORMATION</span>
           <h2>AZUREX SERVER <span>STATUS.</span></h2>
@@ -812,6 +827,11 @@ useEffect(() => {
 
       {/* CONNECTION SECTION */}
       <section className="connect-section" id="connect">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_10.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_11.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_12.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
           <span className="eyebrow">YOUR JOURNEY STARTS HERE</span>
           <h2>CONNECT TO <span>AZUREX.</span></h2>
@@ -1008,6 +1028,11 @@ useEffect(() => {
 
       {/* CURRENT GAME MODE */}
       <section className="smp-section home-reveal" id="smp">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_13.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_14.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_15.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
           <span className="eyebrow">ONE WORLD. ONE COMMUNITY.</span>
           <h2>WELCOME TO <span>AZUREX SMP.</span></h2>
@@ -1038,6 +1063,10 @@ useEffect(() => {
 
       {/* ABOUT */}
       <section className="about-section" id="about">
+        <div className="home-bg-slideshow scene-2" aria-hidden="true">
+  <img src="/images/AzureX_16.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_17.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="about-copy">
           <span className="eyebrow">MORE THAN A SERVER</span>
           <h2>
@@ -1059,6 +1088,10 @@ useEffect(() => {
 
       {/* COMMUNITY */}
       <section className="community-section home-reveal" id="community">
+        <div className="home-bg-slideshow scene-2" aria-hidden="true">
+  <img src="/images/AzureX_18.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_19.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <span className="eyebrow">YOUR ADVENTURE STARTS HERE</span>
 
         <h2>
