@@ -133,6 +133,29 @@ function PublicSite() {
   const [selectedAnnouncement, setSelectedAnnouncement] =
     useState<PublicAnnouncement | null>(null)
 
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>(
+      'main > section:not(.hero-section):not(.server-strip), .about-section, .community-section'
+    )
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach(target => target.classList.add('is-visible'))
+      return
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' })
+    targets.forEach(target => {
+      target.classList.add('home-reveal')
+      observer.observe(target)
+    })
+    return () => observer.disconnect()
+  }, [])
+
   const loadAnnouncements = useCallback(async () => {
     setAnnouncementsLoading(true)
     setAnnouncementsError('')
