@@ -352,9 +352,16 @@ export default function PlayerDashboard() {
             </div>
 
             {purchasesLoading ? (
-              <div className="player-membership-message">
-                <span className="player-dashboard-spinner" />
-                <p>LOADING YOUR PURCHASES...</p>
+              <div className="player-purchase-skeleton-list" role="status" aria-label="Loading purchase history">
+                {Array.from({ length: 2 }, (_, index) => (
+                  <div className="player-purchase-skeleton" key={index} aria-hidden="true">
+                    <div className="player-purchase-skeleton-heading">
+                      <span /><span />
+                    </div>
+                    <div className="player-purchase-skeleton-row"><span /><span /></div>
+                    <div className="player-purchase-skeleton-row"><span /><span /></div>
+                  </div>
+                ))}
               </div>
             ) : purchasesError ? (
               <div className="player-purchase-empty player-purchase-error">{purchasesError}</div>
