@@ -711,16 +711,6 @@ useEffect(() => {
             </button>
           </div>
 
-          <div className="live-address">
-            <span>JAVA SERVER ADDRESS</span>
-            <strong>{JAVA_CONNECT_ADDRESS}</strong>
-          </div>
-
-          <div className="live-address">
-            <span>BEDROCK SERVER ADDRESS</span>
-            <strong>{SERVER_ADDRESS}:{BEDROCK_PORT}</strong>
-          </div>
-
           <div className="live-status-grid">
             {/* JAVA EDITION */}
             <article className="live-status-card">
