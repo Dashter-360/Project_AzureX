@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-
 const PARTICLE_COUNT = 30
 
 export default function AzurexParticleField() {
@@ -12,19 +10,18 @@ export default function AzurexParticleField() {
         const duration = 13 + ((index * 7) % 12)
         const size = index % 6 === 0 ? 4 : index % 3 === 0 ? 3 : 2
 
-        const style = {
-          '--particle-x': `${x}%`,
-          '--particle-y': `${y}%`,
-          '--particle-delay': `${delay}s`,
-          '--particle-duration': `${duration}s`,
-          '--particle-size': `${size}px`,
-        } as CSSProperties
-
         return (
           <span
             className={index % 6 === 0 ? 'azurex-particle pixel' : 'azurex-particle'}
             key={index}
-            style={style}
+            style={{
+              left: `${x}%`,
+              top: `${y}%`,
+              width: `${size}px`,
+              height: `${size}px`,
+              animationDelay: `${delay}s`,
+              animationDuration: `${duration}s`,
+            }}
           />
         )
       })}
