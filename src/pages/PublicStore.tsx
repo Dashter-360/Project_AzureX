@@ -998,11 +998,19 @@ export default function PublicStore() {
           )}
 
         {loading ? (
-          <div
-            className="public-store-message"
-            role="status"
-          >
-            LOADING STORE...
+          <div className="public-store-skeleton-grid" role="status" aria-label="Loading store products">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div className="public-store-skeleton-card" key={index} aria-hidden="true">
+                <div className="public-store-skeleton-image" />
+                <div className="public-store-skeleton-content">
+                  <span className="public-store-skeleton-line is-title" />
+                  <span className="public-store-skeleton-line" />
+                  <span className="public-store-skeleton-line is-medium" />
+                  <div className="public-store-skeleton-prices"><span /><span /></div>
+                  <span className="public-store-skeleton-button" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : error ? (
           <div
