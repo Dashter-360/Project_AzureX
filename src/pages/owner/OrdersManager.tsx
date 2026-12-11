@@ -389,6 +389,9 @@ export default function OrdersManager() {
             ? {
                 payment_status: 'paid',
                 payment_verified_at: new Date().toISOString(),
+                order_status: selectedOrder.order_status === 'pending'
+                  ? 'processing'
+                  : selectedOrder.order_status,
               }
             : {
                 payment_status: 'failed',
