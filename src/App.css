@@ -6416,3 +6416,166 @@ button:disabled {
     gap: 15px;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — FOUNDATION
+   ========================================= */
+
+:root {
+  --azurex-motion-fast: 180ms;
+  --azurex-motion-normal: 360ms;
+  --azurex-motion-slow: 620ms;
+  --azurex-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --azurex-ease-soft: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.azurex-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(18, 91, 133, 0.28), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(13, 53, 80, 0.24), transparent 55%),
+    #050d16;
+  animation: azurexLoaderFadeOut 420ms ease 850ms both;
+}
+
+.azurex-loader::before,
+.azurex-loader::after {
+  content: "";
+  position: absolute;
+  width: min(72vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(125, 211, 252, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.azurex-loader::before {
+  animation: azurexLoaderOrbit 18s linear infinite;
+}
+
+.azurex-loader::after {
+  width: min(55vw, 470px);
+  border-color: rgba(56, 189, 248, 0.09);
+  animation: azurexLoaderOrbit 24s linear infinite reverse;
+}
+
+.azurex-loader-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(82vw, 360px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: azurexLoaderContentIn 650ms var(--azurex-ease) both;
+}
+
+.azurex-loader-content img {
+  display: block;
+  width: min(72vw, 270px);
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.18));
+}
+
+.azurex-loader-kicker {
+  margin-top: 12px;
+  color: #d8f3ff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.azurex-loader-track {
+  position: relative;
+  width: 190px;
+  height: 3px;
+  margin-top: 30px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(125, 211, 252, 0.15);
+}
+
+.azurex-loader-track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #c4f0ff);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+  animation: azurexLoaderProgress 1.05s ease-in-out infinite;
+}
+
+.azurex-loader-content small {
+  margin-top: 15px;
+  color: #7897ad;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.azurex-route-transition {
+  min-height: 100vh;
+  animation: azurexPageEnter 460ms var(--azurex-ease-soft) both;
+  transform-origin: top center;
+}
+
+@keyframes azurexLoaderContentIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes azurexLoaderProgress {
+  0% { transform: translateX(-115%); }
+  100% { transform: translateX(370%); }
+}
+
+@keyframes azurexLoaderOrbit {
+  from { transform: rotate(0deg) scaleX(1.08); }
+  to { transform: rotate(360deg) scaleX(1.08); }
+}
+
+@keyframes azurexLoaderFadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes azurexPageEnter {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Consistent press feedback without changing existing hover designs. */
+button:active:not(:disabled),
+.primary-button:active,
+.secondary-button:active,
+.nav-button:active,
+.connection-main-button:active,
+.smp-feature-link:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-loader {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .azurex-route-transition {
+    animation: none !important;
+  }
+
+  button:active:not(:disabled),
+  .primary-button:active,
+  .secondary-button:active,
+  .nav-button:active,
+  .connection-main-button:active,
+  .smp-feature-link:active {
+    transform: none !important;
+  }
+}
