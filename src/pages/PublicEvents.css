@@ -24,5 +24,5 @@
 .public-events-grid .public-event-card:nth-child(4){animation-delay:165ms}
 .public-events-grid .public-event-card:nth-child(5){animation-delay:220ms}
 .public-events-grid .public-event-card:nth-child(6){animation-delay:275ms}
-@keyframes azurexEventCardEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes azurexEventCardEnter{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.public-event-card{animation:none}}
