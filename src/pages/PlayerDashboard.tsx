@@ -453,11 +453,11 @@ export default function PlayerDashboard() {
                 <b>↗</b>
               </Link>
 
-              <Link to="/#game-modes">
-                <span className="player-dashboard-shortcut-icon">⚔</span>
+              <Link to="/#smp">
+                <span className="player-dashboard-shortcut-icon">⛏</span>
                 <span>
-                  <strong>GAME MODES</strong>
-                  <small>Discover what you can play</small>
+                  <strong>AZUREX SMP WORLD</strong>
+                  <small>Explore our current Survival Multiplayer world</small>
                 </span>
                 <b>↗</b>
               </Link>

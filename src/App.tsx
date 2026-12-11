@@ -8,12 +8,16 @@ import StoreManager from './pages/owner/StoreManager'
 import OrdersManager from './pages/owner/OrdersManager'
 import AnnouncementsManager from './pages/owner/AnnouncementsManager'
 import PublicStore from './pages/PublicStore'
+import PublicEvents from './pages/PublicEvents'
+import EventsManager from './pages/owner/EventsManager'
 import { supabase } from './lib/supabase'
 import PlayerAuth from './pages/PlayerAuth'
 import PlayerDashboard from './pages/PlayerDashboard'
 import PlayerProfile from './pages/PlayerProfile'
 import BankAccountsManager from './pages/owner/BankAccountsManager'
 import DiscountsManager from './pages/owner/DiscountsManager'
+import PlayersManager from './pages/owner/PlayersManager'
+import SettingsManager from './pages/owner/SettingsManager'
 
 const SERVER_ADDRESS = 'azurex.site'
 const JAVA_PORT = '4013'
@@ -128,6 +132,29 @@ function PublicSite() {
   const [announcementsError, setAnnouncementsError] = useState('')
   const [selectedAnnouncement, setSelectedAnnouncement] =
     useState<PublicAnnouncement | null>(null)
+
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>(
+      'main > section:not(.hero-section):not(.server-strip), .about-section, .community-section'
+    )
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach(target => target.classList.add('is-visible'))
+      return
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' })
+    targets.forEach(target => {
+      target.classList.add('home-reveal')
+      observer.observe(target)
+    })
+    return () => observer.disconnect()
+  }, [])
 
   const loadAnnouncements = useCallback(async () => {
     setAnnouncementsLoading(true)
@@ -392,9 +419,10 @@ useEffect(() => {
 
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
           <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#modes" onClick={closeMenu}>Game Modes</a>
+          <a href="#smp" onClick={closeMenu}>SMP World</a>
           <a href="#announcements" onClick={closeMenu}>News</a>
           <Link to="/store" onClick={closeMenu}>Store</Link>
+          <Link to="/events" onClick={closeMenu}>Events</Link>
           <a href="#connect" onClick={closeMenu}>Connect</a>
           <a href="#status" onClick={closeMenu}>Server Status</a>
           <a href="#about" onClick={closeMenu}>About</a>
@@ -420,24 +448,34 @@ useEffect(() => {
         <div className="hero-content">
           <div className="announcement">
             <span className="status-dot"></span>
-            THE NEXT GENERATION OF MINECRAFT
+            SRI LANKA'S COMMUNITY-DRIVEN SMP
           </div>
+          <a className="hero-ranking-pill" href="https://minecraft.buzz/country/lk" target="_blank" rel="noopener noreferrer">
+            <span className="hero-ranking-star">★</span>
+            <span><strong>#4 IN SRI LANKA</strong><small>RANKED ON MINECRAFT.BUZZ</small></span>
+            <span className="hero-ranking-arrow">↗</span>
+          </a>
 
           <h1>
-            ENTER THE
+            YOUR WORLD.
             <br />
-            <span>AZURE</span> REALM<span className="accent">.</span>
+            <span>YOUR LEGACY</span><span className="accent">.</span>
           </h1>
 
           <p className="hero-description">
-            Your adventure. Your legacy. Your world.
-            Discover a Minecraft network where endless
-            possibilities await.
+            Step into AzureX Paradise — a welcoming survival world where
+            you can build something lasting, explore with friends, trade,
+            grow your base and become part of a community that feels like home.
           </p>
+          <div className="hero-reasons">
+            <span><b>01</b> Build your own legacy</span>
+            <span><b>02</b> Play together on Java &amp; Bedrock</span>
+            <span><b>03</b> Join a growing Sri Lankan community</span>
+          </div>
 
           <div className="hero-actions">
-            <a href="#modes" className="primary-button">
-              EXPLORE AZUREX <span>→</span>
+            <a href="#smp" className="primary-button">
+              EXPLORE SMP <span>→</span>
             </a>
 
             <a href="#about" className="secondary-button">
@@ -498,8 +536,8 @@ useEffect(() => {
         </div>
 
         <div className="server-detail">
-          <strong>JAVA + BEDROCK</strong>
-          <small>CROSS-PLATFORM NETWORK</small>
+          <strong>ONE WORLD · SMP</strong>
+          <small>OUR CURRENT GAME MODE</small>
         </div>
 
         <div className="server-detail">
@@ -510,6 +548,11 @@ useEffect(() => {
 
       {/* PUBLIC ANNOUNCEMENTS */}
       <section className="public-announcements-section" id="announcements">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_04.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_05.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_06.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
           <span className="eyebrow">THE LATEST FROM AZUREX</span>
           <h2>NEWS &amp; <span>ANNOUNCEMENTS.</span></h2>
@@ -636,12 +679,17 @@ useEffect(() => {
 
       {/* LIVE SERVER STATUS */}
       <section className="live-status-section" id="status">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_07.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_08.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_09.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
           <span className="eyebrow">REAL-TIME NETWORK INFORMATION</span>
           <h2>AZUREX SERVER <span>STATUS.</span></h2>
           <p>
-            Check the current availability of the AzureX Java and
-            Bedrock connections.
+            Live connection information for the AzureX Paradise survival world.
+            Join from Java or Bedrock and start building your place in the community.
           </p>
         </div>
 
@@ -661,16 +709,6 @@ useEffect(() => {
             >
               {statusLoading ? '↻ CHECKING...' : '↻ REFRESH STATUS'}
             </button>
-          </div>
-
-          <div className="live-address">
-            <span>JAVA SERVER ADDRESS</span>
-            <strong>{JAVA_CONNECT_ADDRESS}</strong>
-          </div>
-
-          <div className="live-address">
-            <span>BEDROCK SERVER ADDRESS</span>
-            <strong>{SERVER_ADDRESS}:{BEDROCK_PORT}</strong>
           </div>
 
           <div className="live-status-grid">
@@ -774,12 +812,17 @@ useEffect(() => {
 
       {/* CONNECTION SECTION */}
       <section className="connect-section" id="connect">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_10.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_11.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_12.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
           <span className="eyebrow">YOUR JOURNEY STARTS HERE</span>
           <h2>CONNECT TO <span>AZUREX.</span></h2>
           <p>
-            Choose your Minecraft edition, copy the server
-            details and get ready to enter the AzureX realm.
+            Choose your Minecraft edition, copy the connection details,
+            and join the same shared SMP world with your friends.
           </p>
         </div>
 
@@ -968,112 +1011,72 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* GAME MODES */}
-      <section className="modes-section" id="modes">
+      {/* CURRENT GAME MODE */}
+      <section className="smp-section home-reveal" id="smp">
+        <div className="home-bg-slideshow scene-3" aria-hidden="true">
+  <img src="/images/AzureX_13.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_14.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_15.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <div className="section-heading">
-          <span className="eyebrow">DISCOVER YOUR WORLD</span>
-          <h2>CHOOSE YOUR <span>ADVENTURE.</span></h2>
+          <span className="eyebrow">ONE WORLD. ONE COMMUNITY.</span>
+          <h2>WELCOME TO <span>AZUREX SMP.</span></h2>
           <p>
-            From peaceful exploration to intense competition,
-            find your place in AzureX.
+            AzureX is currently focused on one experience: a shared Survival
+            Multiplayer world where every build, alliance and adventure adds
+            to the story of our community.
           </p>
         </div>
-
-        <div className="mode-grid">
-          <article className="mode-card survival">
-            <img
-              src="/images/azurex-survival.jpg"
-              alt="AzureX Survival"
-              className="mode-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="mode-overlay"></div>
-            <span className="mode-number">01</span>
-            <div className="mode-card-content">
-              <span className="mode-tag">BUILD • EXPLORE • SURVIVE</span>
-              <h3>SURVIVAL</h3>
-              <p>Create your world. Build your legacy.</p>
-            </div>
-            <span className="mode-arrow">↗</span>
-          </article>
-
-          <article className="mode-card pvp">
-            <img
-              src="/images/azurex-pvp.jpg"
-              alt="AzureX PvP"
-              className="mode-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="mode-overlay"></div>
-            <span className="mode-number">02</span>
-            <div className="mode-card-content">
-              <span className="mode-tag">SKILL • STRATEGY • POWER</span>
-              <h3>PVP</h3>
-              <p>Challenge yourself against other players.</p>
-            </div>
-            <span className="mode-arrow">↗</span>
-          </article>
-
-          <article className="mode-card skyblock">
-            <img
-              src="/images/azurex-skyblock.jpg"
-              alt="AzureX Skyblock"
-              className="mode-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="mode-overlay"></div>
-            <span className="mode-number">03</span>
-            <div className="mode-card-content">
-              <span className="mode-tag">CREATE • EXPAND • CONQUER</span>
-              <h3>SKYBLOCK</h3>
-              <p>Start small. Dream beyond the skies.</p>
-            </div>
-            <span className="mode-arrow">↗</span>
-          </article>
-
-          <article className="mode-card events">
-            <img
-              src="/images/azurex-events.jpg"
-              alt="AzureX Events"
-              className="mode-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="mode-overlay"></div>
-            <span className="mode-number">04</span>
-            <div className="mode-card-content">
-              <span className="mode-tag">COMPETE • CONNECT • WIN</span>
-              <h3>EVENTS</h3>
-              <p>Experience something different every time.</p>
-            </div>
-            <span className="mode-arrow">↗</span>
-          </article>
+        <div className="smp-feature-card">
+          <div className="smp-feature-content">
+            <span className="eyebrow">THE AZUREX EXPERIENCE</span>
+            <h3>SURVIVE. BUILD.<br /><span>BELONG.</span></h3>
+            <p>
+              Start with nothing and shape your own corner of the world.
+              Gather resources, create a home, explore new places, meet other
+              players and make memories that keep bringing you back.
+            </p>
+            <ul>
+              <li><span>✓</span> A shared SMP survival experience</li>
+              <li><span>✓</span> Java and Bedrock connection options</li>
+              <li><span>✓</span> Build, explore and grow with the community</li>
+            </ul>
+            <Link to="/events" className="smp-feature-link">SEE COMMUNITY EVENTS <b>↗</b></Link>
+          </div>
         </div>
       </section>
 
       {/* ABOUT */}
       <section className="about-section" id="about">
-        <span className="eyebrow">MORE THAN A SERVER</span>
-        <h2>
-          ONE NETWORK.
-          <br />
-          <span>INFINITE POSSIBILITIES.</span>
-        </h2>
-        <p>
-          AzureX brings players together through unique
-          adventures, competitive gameplay and a community
-          built around creativity and friendship.
-        </p>
+        <div className="home-bg-slideshow scene-2" aria-hidden="true">
+  <img src="/images/AzureX_16.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_17.webp" alt="" loading="lazy" decoding="async" />
+</div>
+        <div className="about-copy">
+          <span className="eyebrow">MORE THAN A SERVER</span>
+          <h2>
+            NOT JUST A WORLD.
+            <br />
+            <span>A PLACE TO BELONG.</span>
+          </h2>
+          <p>
+            AzureX Paradise is a community-first Minecraft SMP. Whether
+            you love building, exploring, collecting resources or simply
+            meeting new people, there is room for you here. Join in, make
+            friends and leave your mark on our shared world.
+          </p>
+        </div>
         <a href="#community" className="text-link">
           BECOME PART OF AZUREX ↗
         </a>
       </section>
 
       {/* COMMUNITY */}
-      <section className="community-section" id="community">
+      <section className="community-section home-reveal" id="community">
+        <div className="home-bg-slideshow scene-2" aria-hidden="true">
+  <img src="/images/AzureX_18.webp" alt="" loading="lazy" decoding="async" />
+  <img src="/images/AzureX_19.webp" alt="" loading="lazy" decoding="async" />
+</div>
         <span className="eyebrow">YOUR ADVENTURE STARTS HERE</span>
 
         <h2>
@@ -1081,8 +1084,8 @@ useEffect(() => {
         </h2>
 
         <p>
-          Meet fellow players, discover announcements
-          and become part of our growing community.
+          Meet fellow players, get updates, share your builds and become
+          part of the community behind AzureX Paradise.
         </p>
 
         {/* DISCORD COMMUNITY LINK */}
@@ -1202,11 +1205,15 @@ function App() {
         <Route path="/" element={<PublicSite />} />
         <Route path="/store" element={<PublicStore />} />
         <Route path="/cart" element={<PublicStore />} />
+        <Route path="/events" element={<PublicEvents />} />
 
         {/* OWNER ROUTES */}
         <Route path="/owner" element={<OwnerLogin />} />
         <Route path="/owner/store" element={<StoreManager />} />
         <Route path="/owner/orders" element={<OrdersManager />} />
+        <Route path="/owner/events" element={<EventsManager />} />
+        <Route path="/owner/players" element={<PlayersManager />} />
+        <Route path="/owner/settings" element={<SettingsManager />} />
         <Route
           path="/owner/bank-accounts"
           element={<BankAccountsManager />}
