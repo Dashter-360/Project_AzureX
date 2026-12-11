@@ -386,3 +386,17 @@
     font-size: 11px;
   }
 }
+
+/* AZUREX MOTION PHASE 2 — PURCHASE HISTORY SKELETONS */
+.player-purchase-skeleton-list{display:grid;gap:15px;margin-top:20px}
+.player-purchase-skeleton{padding:18px 19px;border:1px solid rgba(148,190,220,.13);border-radius:12px;background:rgba(4,15,27,.65)}
+.player-purchase-skeleton-heading,.player-purchase-skeleton-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.player-purchase-skeleton-heading{padding-bottom:16px;border-bottom:1px solid rgba(148,190,220,.1)}
+.player-purchase-skeleton-heading span,.player-purchase-skeleton-row span{display:block;height:11px;border-radius:5px;background:linear-gradient(100deg,#172b3e 20%,#29445b 38%,#172b3e 58%);background-size:220% 100%;animation:azurexPurchaseSkeletonShimmer 1.45s ease-in-out infinite}
+.player-purchase-skeleton-heading span:first-child{width:34%;height:14px}
+.player-purchase-skeleton-heading span:last-child{width:17%}
+.player-purchase-skeleton-row{padding-top:16px}
+.player-purchase-skeleton-row span:first-child{width:42%}
+.player-purchase-skeleton-row span:last-child{width:13%}
+@keyframes azurexPurchaseSkeletonShimmer{to{background-position-x:-220%}}
+@media(prefers-reduced-motion:reduce){.player-purchase-skeleton-heading span,.player-purchase-skeleton-row span{animation:none;background:#172b3e}}
