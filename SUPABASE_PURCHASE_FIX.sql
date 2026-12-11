@@ -79,7 +79,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF NEW.payment_status <> 'paid' OR NEW.customer_user_id IS NULL THEN
+  IF NEW.payment_status IS DISTINCT FROM 'paid' OR NEW.customer_user_id IS NULL THEN
     RETURN NEW;
   END IF;
 
