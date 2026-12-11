@@ -18,6 +18,7 @@ import BankAccountsManager from './pages/owner/BankAccountsManager'
 import DiscountsManager from './pages/owner/DiscountsManager'
 import PlayersManager from './pages/owner/PlayersManager'
 import SettingsManager from './pages/owner/SettingsManager'
+import AzurexParticleField from './components/AzurexParticleField'
 
 const SERVER_ADDRESS = 'azurex.site'
 const JAVA_PORT = '4013'
@@ -1244,6 +1245,10 @@ function AppExperience() {
 
   return (
     <>
+      {['/', '/events', '/store', '/cart'].includes(location.pathname) && (
+        <AzurexParticleField />
+      )}
+
       {showIntro && (
         <div className="azurex-loader" role="status" aria-label="Loading AzureX Paradise">
           <div className="azurex-loader-content">
