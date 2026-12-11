@@ -499,3 +499,20 @@
     height: 20px;
   }
 }
+
+
+/* AZUREX MOTION PHASE 2 — STORE LOADING SKELETONS */
+.public-store-skeleton-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.public-store-skeleton-card{overflow:hidden;border:1px solid #202d40;background:#101827}
+.public-store-skeleton-image{height:220px;background:linear-gradient(100deg,#151f30 20%,#23364c 38%,#151f30 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+.public-store-skeleton-content{display:grid;gap:13px;padding:23px}
+.public-store-skeleton-line{height:10px;width:100%;border-radius:5px;background:linear-gradient(100deg,#1a293c 20%,#2a4058 38%,#1a293c 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+.public-store-skeleton-line.is-title{width:66%;height:18px}
+.public-store-skeleton-line.is-medium{width:72%}
+.public-store-skeleton-prices{display:flex;gap:8px;margin:5px 0}
+.public-store-skeleton-prices span{width:72px;height:28px;border-radius:4px;background:linear-gradient(100deg,#19263a 20%,#2b425b 38%,#19263a 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+.public-store-skeleton-button{height:42px;border-radius:4px;background:linear-gradient(100deg,#17466a 20%,#236d9b 38%,#17466a 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+@keyframes azurexStoreSkeletonShimmer{to{background-position-x:-220%}}
+@media(max-width:850px){.public-store-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.public-store-skeleton-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.public-store-skeleton-image,.public-store-skeleton-line,.public-store-skeleton-prices span,.public-store-skeleton-button{animation:none;background:#1a293c}}
