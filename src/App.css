@@ -6329,61 +6329,27 @@ button:disabled {
 @media(max-width:650px){.home-bg-slideshow img{object-position:center 50%}.public-announcements-section::after,.live-status-section::after,.connect-section::after,.smp-section::after,.about-section::after,.community-section::after{background:linear-gradient(90deg,rgba(3,12,23,.28),rgba(3,12,23,.14)),linear-gradient(0deg,rgba(3,12,23,.28),rgba(3,12,23,.06))}.about-section{min-height:520px}.community-section{min-height:480px}}
 @media(prefers-reduced-motion:reduce){.home-bg-slideshow img{animation:none!important;opacity:0}.home-bg-slideshow img:first-child{opacity:1}}
 
-/* POLISHED HOMEPAGE TEXT PANELS — readable without heavy text shadows */
-.section-heading {
-  width: min(100% - 32px, 820px);
-  padding: clamp(20px, 3vw, 30px) clamp(18px, 3vw, 34px);
-  border: 1px solid rgba(148, 210, 240, 0.16);
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(4, 17, 30, 0.78), rgba(5, 20, 34, 0.58));
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(7px);
-}
-
-.section-heading h2,
-.about-copy h2,
-.community-section h2,
-.smp-feature-content h3 {
-  text-wrap: balance;
-  letter-spacing: -0.8px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
-}
-
-.section-heading p,
-.about-copy p,
-.community-section p,
-.smp-feature-content p,
-.smp-feature-content li,
-.hero-description {
-  color: #e0edf6;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
-}
-
+/* HERO ONLY — restore the original clear, unboxed text layout */
 .hero-content {
-  padding: 34px 38px 38px;
-  margin-left: max(5%, calc((100% - 1180px) / 2));
-  border: 1px solid rgba(148, 210, 240, 0.13);
-  border-radius: 18px;
-  background: linear-gradient(100deg, rgba(3, 14, 26, 0.66), rgba(3, 14, 26, 0.28) 78%, transparent);
-  backdrop-filter: blur(3px);
+  max-width: 790px;
+  margin-left: 10%;
+  padding: 95px 0 115px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
 }
 
-.about-copy,
-.community-section > .section-heading,
-.smp-feature-content {
+.hero-description {
+  color: #c2d0dd;
   text-shadow: none;
 }
 
 @media (max-width: 650px) {
   .hero-content {
-    width: 90%;
+    width: 86%;
     margin: 0 auto;
-    padding: 25px 20px 28px;
-    background: linear-gradient(110deg, rgba(3, 14, 26, 0.72), rgba(3, 14, 26, 0.42));
-  }
-
-  .section-heading {
-    width: calc(100% - 24px);
-    padding: 20px 16px;
+    padding: 75px 0 105px;
+    background: none;
   }
 }
