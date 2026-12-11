@@ -1202,6 +1202,36 @@ function AppExperience() {
   const location = useLocation()
   const [showIntro, setShowIntro] = useState(true)
 
+  // Make hash links work even when navigating from another React route.
+  useEffect(() => {
+    let attempts = 0
+    let timeout = 0
+
+    const scrollToDestination = () => {
+      if (!location.hash) {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        return
+      }
+
+      const targetId = decodeURIComponent(location.hash.slice(1))
+      const target = document.getElementById(targetId)
+
+      if (target) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+        return
+      }
+
+      if (attempts < 12) {
+        attempts += 1
+        timeout = window.setTimeout(scrollToDestination, 50)
+      }
+    }
+
+    timeout = window.setTimeout(scrollToDestination, 0)
+    return () => window.clearTimeout(timeout)
+  }, [location.pathname, location.hash])
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShowIntro(false)
