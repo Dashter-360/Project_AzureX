@@ -516,3 +516,13 @@
 @media(max-width:850px){.public-store-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.public-store-skeleton-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.public-store-skeleton-image,.public-store-skeleton-line,.public-store-skeleton-prices span,.public-store-skeleton-button{animation:none;background:#1a293c}}
+
+/* Staggered product-card entrance */
+.public-store-card{animation:azurexProductCardEnter .55s cubic-bezier(.22,1,.36,1) both}
+.public-store-grid .public-store-card:nth-child(2){animation-delay:55ms}
+.public-store-grid .public-store-card:nth-child(3){animation-delay:110ms}
+.public-store-grid .public-store-card:nth-child(4){animation-delay:165ms}
+.public-store-grid .public-store-card:nth-child(5){animation-delay:220ms}
+.public-store-grid .public-store-card:nth-child(6){animation-delay:275ms}
+@keyframes azurexProductCardEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.public-store-card{animation:none}}
