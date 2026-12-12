@@ -7684,3 +7684,55 @@ html.azurex-page-hidden *::after {
     animation: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.4
+   Subtle enchantment edge shimmer on cards
+   ========================================= */
+
+@keyframes azurexCardEnchantment {
+  0%, 100% {
+    outline-color: rgba(56, 189, 248, 0.08);
+  }
+  50% {
+    outline-color: rgba(125, 211, 252, 0.42);
+  }
+}
+
+.public-announcement-card:hover,
+.live-status-card:hover,
+.connection-card:hover,
+.guide-item:hover,
+.smp-feature-card:hover,
+.public-announcement-card:focus-visible,
+.live-status-card:focus-visible,
+.connection-card:focus-visible,
+.guide-item:focus-visible,
+.smp-feature-card:focus-visible {
+  outline: 1px solid rgba(56, 189, 248, 0.12);
+  outline-offset: -1px;
+  animation: azurexCardEnchantment 1.35s ease-in-out infinite;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .public-announcement-card:hover,
+  .live-status-card:hover,
+  .connection-card:hover,
+  .guide-item:hover,
+  .smp-feature-card:hover {
+    animation: none;
+    outline-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-announcement-card,
+  .live-status-card,
+  .connection-card,
+  .guide-item,
+  .smp-feature-card {
+    animation: none !important;
+    outline-color: transparent !important;
+  }
+}
