@@ -6953,3 +6953,66 @@ button:active:not(:disabled),
     will-change: auto !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 4.3
+   Pointer-reactive card lighting
+   ========================================= */
+
+.public-announcement-card,
+.live-status-card,
+.connection-card,
+.guide-item,
+.smp-feature-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.public-announcement-card::after,
+.live-status-card::after,
+.connection-card::after,
+.guide-item::after,
+.smp-feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    290px circle at var(--azurex-spotlight-x, 50%) var(--azurex-spotlight-y, 50%),
+    rgba(56, 189, 248, 0.15),
+    rgba(56, 189, 248, 0.045) 42%,
+    transparent 74%
+  );
+  transition: opacity 320ms ease;
+}
+
+.public-announcement-card.azurex-spotlight-active::after,
+.live-status-card.azurex-spotlight-active::after,
+.connection-card.azurex-spotlight-active::after,
+.guide-item.azurex-spotlight-active::after,
+.smp-feature-card.azurex-spotlight-active::after {
+  opacity: 1;
+}
+
+.public-announcement-card > *,
+.live-status-card > *,
+.connection-card > *,
+.guide-item > *,
+.smp-feature-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .public-announcement-card::after,
+  .live-status-card::after,
+  .connection-card::after,
+  .guide-item::after,
+  .smp-feature-card::after {
+    display: none;
+  }
+}
