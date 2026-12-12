@@ -7446,11 +7446,7 @@ button:active:not(:disabled),
   transition: opacity 220ms ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :where(button:not(:disabled), a[class*="button"], a[class*="link"]) {
-    will-change: transform;
-  }
-}
+/* Let the browser promote interactive controls only when needed. */
 
 @media (prefers-reduced-motion: reduce) {
   :where(button, a[class*="button"], a[class*="link"]) {
@@ -7899,7 +7895,6 @@ html.azurex-page-hidden *::after {
   background: linear-gradient(90deg, #2563eb 0%, #38bdf8 58%, #bae6fd 100%);
   box-shadow: 0 0 7px rgba(56, 189, 248, 0.55);
   transition: transform 90ms linear;
-  will-change: transform;
 }
 
 @media (max-width: 650px) {
