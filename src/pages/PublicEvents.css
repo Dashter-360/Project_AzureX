@@ -246,3 +246,39 @@
   }
 }
 
+
+
+/* AZUREX MOTION SYSTEM — PHASE 7.12 */
+/* Event cards respond as a single surface without competing with artwork zoom */
+.public-event-card {
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 360ms ease,
+    background-color 320ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-event-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.34);
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.2),
+      0 0 18px rgba(56, 189, 248, 0.055);
+  }
+}
+
+.public-event-card:focus-within {
+  border-color: rgba(125, 211, 252, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-event-card {
+    transition: none !important;
+  }
+
+  .public-event-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
