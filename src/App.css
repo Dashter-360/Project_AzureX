@@ -7919,17 +7919,15 @@ html.azurex-page-hidden *::after {
 
 /* =========================================
    AZUREX MOTION SYSTEM — PHASE 6.9
-   Gentle keyboard-focus enchantment
+   Smooth, restrained keyboard-focus glow
    ========================================= */
 
 @keyframes azurexFocusPulse {
   0%, 100% {
-    outline-offset: 3px;
-    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.08);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.04);
   }
   50% {
-    outline-offset: 5px;
-    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
   }
 }
 
@@ -7944,7 +7942,7 @@ html.azurex-page-hidden *::after {
 ):focus-visible {
   outline: 2px solid var(--light-blue, #7dd3fc);
   outline-offset: 3px;
-  animation: azurexFocusPulse 1.8s ease-in-out infinite;
+  animation: azurexFocusPulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
