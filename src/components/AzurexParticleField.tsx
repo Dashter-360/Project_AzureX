@@ -269,24 +269,34 @@ export default function AzurexParticleField() {
     const cleanups: Array<() => void> = []
 
     targets.forEach((target) => {
+      let stableRect: DOMRect | null = null
+
+      const handleEnter = () => {
+        // Keep the original hit area while the magnetic offset is moving.
+        stableRect = target.getBoundingClientRect()
+      }
+
       const handleMove = (event: PointerEvent) => {
-        const rect = target.getBoundingClientRect()
-        const offsetX = (event.clientX - (rect.left + rect.width / 2)) / Math.max(rect.width / 2, 1)
-        const offsetY = (event.clientY - (rect.top + rect.height / 2)) / Math.max(rect.height / 2, 1)
-        target.style.setProperty('--azurex-magnetic-x', `${Math.max(-1, Math.min(1, offsetX)) * 5}px`)
-        target.style.setProperty('--azurex-magnetic-y', `${Math.max(-1, Math.min(1, offsetY)) * 4}px`)
+        if (!stableRect) stableRect = target.getBoundingClientRect()
+        const offsetX = (event.clientX - (stableRect.left + stableRect.width / 2)) / Math.max(stableRect.width / 2, 1)
+        const offsetY = (event.clientY - (stableRect.top + stableRect.height / 2)) / Math.max(stableRect.height / 2, 1)
+        target.style.setProperty('--azurex-magnetic-x', `${Math.max(-1, Math.min(1, offsetX)) * 3}px`)
+        target.style.setProperty('--azurex-magnetic-y', `${Math.max(-1, Math.min(1, offsetY)) * 2}px`)
         target.classList.add('azurex-magnetic-active')
       }
 
       const handleLeave = () => {
+        stableRect = null
         target.classList.remove('azurex-magnetic-active')
         target.style.setProperty('--azurex-magnetic-x', '0px')
         target.style.setProperty('--azurex-magnetic-y', '0px')
       }
 
+      target.addEventListener('pointerenter', handleEnter, { passive: true })
       target.addEventListener('pointermove', handleMove, { passive: true })
       target.addEventListener('pointerleave', handleLeave, { passive: true })
       cleanups.push(() => {
+        target.removeEventListener('pointerenter', handleEnter)
         target.removeEventListener('pointermove', handleMove)
         target.removeEventListener('pointerleave', handleLeave)
         target.classList.remove('azurex-magnetic-active')
