@@ -18,3 +18,94 @@
 @media(max-width:1050px){.management-player-layout{grid-template-columns:1fr}.management-player-detail{max-height:none}}
 @media(max-width:760px){.management-page{display:block}.management-sidebar{width:auto;padding:15px;position:static}.management-sidebar nav{display:flex;overflow:auto}.management-sidebar nav a{white-space:nowrap}.management-back{display:none}.management-main{padding:28px 16px}.management-header{align-items:flex-start;flex-direction:column}.management-stat-grid{grid-template-columns:1fr}.management-toolbar{flex-direction:column}.management-toolbar select{min-height:44px}.management-footer{flex-direction:column}.management-footer span{text-align:left}}
 .management-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.management-settings-card{background:linear-gradient(145deg,#101e2e,#0b1624);border:1px solid #20394e;border-radius:13px;padding:24px;min-width:0}.management-settings-card h2{font-size:20px;margin:10px 0 20px}.management-setting-line{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0;border-top:1px solid #1d3042;font-size:12px}.management-setting-line span{color:#819caf}.management-setting-line strong{color:#d8f0ff;text-align:right;overflow-wrap:anywhere}.management-setting-line .management-good{color:#70dfac}.management-password-form{display:grid;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid #1d3042}.management-password-form h3{margin:0 0 3px;font-size:13px;color:#83d7ff}.management-password-form label{display:grid;gap:7px;color:#8da8ba;font-size:11px}.management-password-form input{width:100%;box-sizing:border-box;background:#081321;border:1px solid #294258;border-radius:7px;padding:12px;color:#eaf6ff;outline:none}.management-password-form input:focus{border-color:#53bff3}.management-password-form button,.management-danger-button{border:0;border-radius:7px;padding:13px 15px;background:#42b9ee;color:#06111c;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}.management-password-form button:disabled,.management-danger-button:disabled{opacity:.55;cursor:wait}.management-danger-button{margin-top:15px;background:rgba(220,83,91,.12);border:1px solid rgba(235,99,105,.4);color:#ff9b9f}.management-form-error,.management-form-success{font-size:11px;margin:0;color:#ff9b9f}.management-form-success{color:#78e0ad}.management-settings-note{font-size:10px;line-height:1.7;color:#718da2;margin:17px 0 0}.management-settings-links{display:grid}.management-settings-links a{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid #1d3042;color:#a9c2d3;text-decoration:none;font-size:12px}.management-settings-links a:hover{color:#7ed4ff}.management-settings-links b{color:#66caff}@media(max-width:850px){.management-settings-grid{grid-template-columns:1fr}}
+
+/* Mobile touch and overflow refinements for shared owner pages */
+@media (max-width: 760px) {
+  .management-sidebar {
+    gap: 12px;
+    padding: 13px 12px;
+  }
+
+  .management-sidebar nav {
+    gap: 7px;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .management-sidebar nav a {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 11px 13px;
+  }
+
+  .management-main {
+    min-width: 0;
+    padding: 24px 14px;
+  }
+
+  .management-toolbar {
+    gap: 10px;
+  }
+
+  .management-search {
+    min-height: 44px;
+  }
+
+  .management-toolbar select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .management-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .management-player-detail {
+    padding: 18px;
+  }
+
+  .management-detail-close,
+  .management-row-button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .management-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .management-settings-card {
+    padding: 19px;
+  }
+
+  .management-password-form button,
+  .management-danger-button,
+  .management-outline-button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .management-main {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .management-settings-card {
+    padding: 15px;
+  }
+
+  .management-setting-line {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .management-setting-line strong {
+    text-align: left;
+  }
+}
