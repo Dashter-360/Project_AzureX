@@ -80,7 +80,8 @@ export default function AzurexParticleField() {
       '.guide-item',
       '.smp-feature-card',
       '.about-copy',
-      '.community-section > *',
+      '.about-section > .text-link',
+      '.community-section > :not(.home-bg-slideshow)',
     ].join(','))
 
     if (!targets.length) return
