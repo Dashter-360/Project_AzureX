@@ -8402,3 +8402,27 @@ html.azurex-page-hidden *::after {
     transform: none;
   }
 }
+
+
+
+/* AZUREX UI SCALE CONSISTENCY — shared form-control safety */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select) {
+  min-height: 44px;
+}
+:where(button, input, select, textarea) {
+  max-width: 100%;
+}
+:where(.announcements-toolbar, .orders-toolbar, .events-toolbar, .management-toolbar, .public-events-toolbar, .public-store-toolbar) > * {
+  min-width: 0;
+}
+:where(.announcements-toolbar, .orders-toolbar, .events-toolbar, .management-toolbar, .public-events-toolbar, .public-store-toolbar) input:not([type="checkbox"]):not([type="radio"]),
+:where(.announcements-toolbar, .orders-toolbar, .events-toolbar, .management-toolbar, .public-events-toolbar, .public-store-toolbar) select {
+  width: 100%;
+  min-width: 0;
+}
+
