@@ -7960,3 +7960,17 @@ html.azurex-page-hidden *::after {
     box-shadow: none;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.10
+   Active homepage section indicator
+   ========================================= */
+
+.nav-links a.azurex-section-current {
+  color: #fff;
+}
+
+.nav-links a.azurex-section-current::after {
+  transform: scaleX(1);
+}
