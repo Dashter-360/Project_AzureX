@@ -308,6 +308,26 @@ export default function AzurexParticleField() {
     return () => cleanups.forEach((cleanup) => cleanup())
   }, [])
 
+  // Pause decorative CSS motion while this tab is in the background.
+  useEffect(() => {
+    const root = document.documentElement
+    const updateVisibility = () => {
+      root.classList.toggle(
+        'azurex-page-hidden',
+        document.visibilityState !== 'visible',
+      )
+    }
+
+    updateVisibility()
+    document.addEventListener('visibilitychange', updateVisibility)
+
+    return () => {
+      document.removeEventListener('visibilitychange', updateVisibility)
+      root.classList.remove('azurex-page-hidden')
+    }
+  }, [])
+
+
   return (
     <div ref={fieldRef} className="azurex-particle-field" aria-hidden="true">
       <span className="azurex-energy-trail" />
