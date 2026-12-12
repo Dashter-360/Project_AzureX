@@ -1,6 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import OwnerLogin from './pages/owner/OwnerLogin'
 import OwnerDashboard from './pages/owner/OwnerDashboard'
 import './App.css'
@@ -18,6 +18,7 @@ import BankAccountsManager from './pages/owner/BankAccountsManager'
 import DiscountsManager from './pages/owner/DiscountsManager'
 import PlayersManager from './pages/owner/PlayersManager'
 import SettingsManager from './pages/owner/SettingsManager'
+import AzurexParticleField from './components/AzurexParticleField'
 
 const SERVER_ADDRESS = 'azurex.site'
 const JAVA_PORT = '4013'
@@ -1198,10 +1199,71 @@ useEffect(() => {
   )
 }
 
-function App() {
+function AppExperience() {
+  const location = useLocation()
+  const [showIntro, setShowIntro] = useState(true)
+
+  // Make hash links work even when navigating from another React route.
+  useEffect(() => {
+    let attempts = 0
+    let timeout = 0
+
+    const scrollToDestination = () => {
+      if (!location.hash) {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        return
+      }
+
+      const targetId = decodeURIComponent(location.hash.slice(1))
+      const target = document.getElementById(targetId)
+
+      if (target) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+        return
+      }
+
+      if (attempts < 12) {
+        attempts += 1
+        timeout = window.setTimeout(scrollToDestination, 50)
+      }
+    }
+
+    timeout = window.setTimeout(scrollToDestination, 0)
+    return () => window.clearTimeout(timeout)
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShowIntro(false)
+      return
+    }
+
+    const timeout = window.setTimeout(() => setShowIntro(false), 1250)
+    return () => window.clearTimeout(timeout)
+  }, [])
+
   return (
-    <BrowserRouter>
-      <Routes>
+    <>
+      {['/', '/events', '/store', '/cart'].includes(location.pathname) && (
+        <AzurexParticleField />
+      )}
+
+      {showIntro && (
+        <div className="azurex-loader" role="status" aria-label="Loading AzureX Paradise">
+          <div className="azurex-loader-content">
+            <img src="/images/azurex-logo.png" alt="AzureX Paradise" />
+            <span className="azurex-loader-kicker">YOUR WORLD. YOUR LEGACY.</span>
+            <div className="azurex-loader-track" aria-hidden="true">
+              <span />
+            </div>
+            <small>PREPARING YOUR ADVENTURE</small>
+          </div>
+        </div>
+      )}
+
+      <div className="azurex-route-transition" key={location.pathname}>
+        <Routes>
         <Route path="/" element={<PublicSite />} />
         <Route path="/store" element={<PublicStore />} />
         <Route path="/cart" element={<PublicStore />} />
@@ -1232,7 +1294,16 @@ function App() {
         {/* FALLBACK */}
         <Route path="*" element={<Navigate to="/" replace />} />
         <Route path="/owner/discounts" element={<DiscountsManager />} />
-      </Routes>
+        </Routes>
+      </div>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppExperience />
     </BrowserRouter>
   )
 }

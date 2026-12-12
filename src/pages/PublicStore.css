@@ -499,3 +499,192 @@
     height: 20px;
   }
 }
+
+
+/* AZUREX MOTION PHASE 2 — STORE LOADING SKELETONS */
+.public-store-skeleton-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.public-store-skeleton-card{overflow:hidden;border:1px solid #202d40;background:#101827}
+.public-store-skeleton-image{height:220px;background:linear-gradient(100deg,#151f30 20%,#23364c 38%,#151f30 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+.public-store-skeleton-content{display:grid;gap:13px;padding:23px}
+.public-store-skeleton-line{height:10px;width:100%;border-radius:5px;background:linear-gradient(100deg,#1a293c 20%,#2a4058 38%,#1a293c 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+.public-store-skeleton-line.is-title{width:66%;height:18px}
+.public-store-skeleton-line.is-medium{width:72%}
+.public-store-skeleton-prices{display:flex;gap:8px;margin:5px 0}
+.public-store-skeleton-prices span{width:72px;height:28px;border-radius:4px;background:linear-gradient(100deg,#19263a 20%,#2b425b 38%,#19263a 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+.public-store-skeleton-button{height:42px;border-radius:4px;background:linear-gradient(100deg,#17466a 20%,#236d9b 38%,#17466a 58%);background-size:220% 100%;animation:azurexStoreSkeletonShimmer 1.45s ease-in-out infinite}
+@keyframes azurexStoreSkeletonShimmer{to{background-position-x:-220%}}
+@media(max-width:850px){.public-store-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.public-store-skeleton-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.public-store-skeleton-image,.public-store-skeleton-line,.public-store-skeleton-prices span,.public-store-skeleton-button{animation:none;background:#1a293c}}
+
+/* Staggered product-card entrance */
+.public-store-card{animation:azurexProductCardEnter .55s cubic-bezier(.22,1,.36,1) both}
+.public-store-grid .public-store-card:nth-child(2){animation-delay:55ms}
+.public-store-grid .public-store-card:nth-child(3){animation-delay:110ms}
+.public-store-grid .public-store-card:nth-child(4){animation-delay:165ms}
+.public-store-grid .public-store-card:nth-child(5){animation-delay:220ms}
+.public-store-grid .public-store-card:nth-child(6){animation-delay:275ms}
+@keyframes azurexProductCardEnter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.public-store-card{animation:none}}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.9
+   Store category and product action feedback
+   ========================================= */
+
+.public-store-categories button,
+.public-store-toolbar input,
+.public-store-product-button,
+.store-cart-nav {
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 280ms ease,
+    filter 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-store-categories button:hover:not(.active) {
+    transform: translateY(-2px);
+    border-color: #45baff;
+    box-shadow: 0 5px 16px rgba(69, 186, 255, 0.1);
+  }
+
+  .public-store-product-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 7px 20px rgba(22, 139, 208, 0.2);
+  }
+
+  .store-cart-nav:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.public-store-categories button:active,
+.public-store-product-button:not(:disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.public-store-toolbar input:focus-visible {
+  outline: 2px solid rgba(69, 186, 255, 0.75);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(69, 186, 255, 0.09);
+}
+
+.public-store-categories button:focus-visible,
+.public-store-product-button:focus-visible,
+.store-cart-nav:focus-visible {
+  outline: 2px solid rgba(69, 186, 255, 0.8);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-store-categories button,
+  .public-store-toolbar input,
+  .public-store-product-button,
+  .store-cart-nav {
+    transition: none !important;
+  }
+
+  .public-store-categories button:hover,
+  .public-store-product-button:not(:disabled):hover,
+  .public-store-categories button:active,
+  .public-store-product-button:not(:disabled):active,
+  .store-cart-nav:hover {
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.10
+   Cart quantity and removal feedback
+   ========================================= */
+
+.store-cart-quantity button,
+.store-cart-remove,
+.store-cart-shop-button,
+.store-checkout-button,
+.store-new-order-button {
+  transition:
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    box-shadow 260ms ease,
+    opacity 240ms ease,
+    filter 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .store-cart-quantity button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
+  }
+
+  .store-cart-remove:hover:not(:disabled) {
+    color: #fecaca;
+    border-color: rgba(248, 113, 113, 0.55);
+    background-color: rgba(248, 113, 113, 0.09);
+  }
+
+  .store-cart-shop-button:hover,
+  .store-checkout-button:not(:disabled):hover,
+  .store-new-order-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.14);
+  }
+}
+
+.store-cart-quantity button:active:not(:disabled),
+.store-cart-remove:active:not(:disabled),
+.store-cart-shop-button:active,
+.store-checkout-button:not(:disabled):active,
+.store-new-order-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.store-cart-quantity button:focus-visible,
+.store-cart-remove:focus-visible,
+.store-cart-shop-button:focus-visible,
+.store-checkout-button:focus-visible,
+.store-new-order-button:focus-visible {
+  outline: 2px solid rgba(125, 211, 252, 0.8);
+  outline-offset: 3px;
+}
+
+.store-cart-quantity button:disabled,
+.store-cart-remove:disabled,
+.store-checkout-button:disabled {
+  cursor: not-allowed;
+  filter: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-cart-quantity button,
+  .store-cart-remove,
+  .store-cart-shop-button,
+  .store-checkout-button,
+  .store-new-order-button {
+    transition: none !important;
+  }
+
+  .store-cart-quantity button:hover,
+  .store-cart-remove:hover,
+  .store-cart-shop-button:hover,
+  .store-checkout-button:hover,
+  .store-new-order-button:hover,
+  .store-cart-quantity button:active,
+  .store-cart-remove:active,
+  .store-cart-shop-button:active,
+  .store-checkout-button:active,
+  .store-new-order-button:active {
+    transform: none !important;
+  }
+}
+

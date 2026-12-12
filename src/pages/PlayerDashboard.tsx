@@ -136,8 +136,26 @@ export default function PlayerDashboard() {
 
     void loadMemberships()
 
+    const membershipChannel = supabase
+      .channel(`player-memberships-${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'player_memberships', filter: `user_id=eq.${user.id}` },
+        () => { void loadMemberships() },
+      )
+      .subscribe()
+
+    const refreshMemberships = () => {
+      if (document.visibilityState === 'visible') void loadMemberships()
+    }
+    window.addEventListener('focus', refreshMemberships)
+    document.addEventListener('visibilitychange', refreshMemberships)
+
     return () => {
       active = false
+      window.removeEventListener('focus', refreshMemberships)
+      document.removeEventListener('visibilitychange', refreshMemberships)
+      void supabase.removeChannel(membershipChannel)
     }
   }, [user?.id])
 
@@ -199,8 +217,26 @@ export default function PlayerDashboard() {
 
     void loadPurchaseHistory()
 
+    const purchaseChannel = supabase
+      .channel(`player-purchases-${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'store_orders', filter: `customer_user_id=eq.${user.id}` },
+        () => { void loadPurchaseHistory() },
+      )
+      .subscribe()
+
+    const refreshPurchases = () => {
+      if (document.visibilityState === 'visible') void loadPurchaseHistory()
+    }
+    window.addEventListener('focus', refreshPurchases)
+    document.addEventListener('visibilitychange', refreshPurchases)
+
     return () => {
       active = false
+      window.removeEventListener('focus', refreshPurchases)
+      document.removeEventListener('visibilitychange', refreshPurchases)
+      void supabase.removeChannel(purchaseChannel)
     }
   }, [user?.id])
 
@@ -352,9 +388,16 @@ export default function PlayerDashboard() {
             </div>
 
             {purchasesLoading ? (
-              <div className="player-membership-message">
-                <span className="player-dashboard-spinner" />
-                <p>LOADING YOUR PURCHASES...</p>
+              <div className="player-purchase-skeleton-list" role="status" aria-label="Loading purchase history">
+                {Array.from({ length: 2 }, (_, index) => (
+                  <div className="player-purchase-skeleton" key={index} aria-hidden="true">
+                    <div className="player-purchase-skeleton-heading">
+                      <span /><span />
+                    </div>
+                    <div className="player-purchase-skeleton-row"><span /><span /></div>
+                    <div className="player-purchase-skeleton-row"><span /><span /></div>
+                  </div>
+                ))}
               </div>
             ) : purchasesError ? (
               <div className="player-purchase-empty player-purchase-error">{purchasesError}</div>
@@ -378,10 +421,10 @@ export default function PlayerDashboard() {
                         <div>
                           <strong>ORDER #{purchase.order_number}</strong>
                           <span>{formatDate(purchase.created_at)}</span>
-                          <span>Order status: {purchase.order_status.replace(/_/g, ' ').toUpperCase()}</span>
+                          <span>FULFILMENT: {purchase.order_status.replace(/_/g, ' ').toUpperCase()}</span>
                         </div>
                         <span className={`player-purchase-status ${paymentStatus}`}>
-                          {purchase.payment_status.replace(/_/g, ' ').toUpperCase()}
+                          PAYMENT: {purchase.payment_status.replace(/_/g, ' ').toUpperCase()}
                         </span>
                       </div>
 

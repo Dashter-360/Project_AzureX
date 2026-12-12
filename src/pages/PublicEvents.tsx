@@ -292,7 +292,24 @@ export default function PublicEvents() {
           <div className="public-events-view-toggle"><button type="button" className={viewMode === 'grid' ? 'active' : ''} onClick={() => setViewMode('grid')} aria-label="Grid view">▦</button><button type="button" className={viewMode === 'list' ? 'active' : ''} onClick={() => setViewMode('list')} aria-label="List view">☷</button></div>
         </div>
 
-        {loading ? <div className="public-events-message">LOADING EVENTS...</div>
+        {loading ? (
+          <div className="public-events-skeleton-grid" role="status" aria-label="Loading events">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div className="public-event-skeleton" key={index} aria-hidden="true">
+                <div className="public-event-skeleton-image" />
+                <div className="public-event-skeleton-content">
+                  <span className="public-event-skeleton-line is-short" />
+                  <span className="public-event-skeleton-line is-title" />
+                  <span className="public-event-skeleton-line" />
+                  <span className="public-event-skeleton-line is-medium" />
+                  <div className="public-event-skeleton-footer">
+                    <span /><span />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )
           : error ? <div className="public-events-message">{error}<button type="button" onClick={() => void loadEvents()}>TRY AGAIN</button></div>
             : events.length === 0 ? <div className="public-events-message"><h3>Something exciting is coming.</h3><p>No events have been announced yet. Check back soon!</p></div>
               : filteredEvents.length === 0 ? <div className="public-events-message"><h3>No matching events</h3><p>Try changing your search or filters.</p><button type="button" onClick={() => { setSearchTerm(''); setTypeFilter('all'); setStatusFilter('all') }}>CLEAR FILTERS</button></div>
