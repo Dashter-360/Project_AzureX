@@ -6647,7 +6647,6 @@ button:active:not(:disabled),
   box-shadow: 0 0 7px rgba(56, 189, 248, 0.8), 0 0 15px rgba(56, 189, 248, 0.32);
   opacity: 0;
   animation: azurexParticleFloat 18s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .azurex-particle.pixel {
