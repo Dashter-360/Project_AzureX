@@ -7556,3 +7556,96 @@ html.azurex-page-hidden *::after {
     display: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.2
+   End-style portal navigation pulse
+   ========================================= */
+
+.azurex-portal-flash {
+  position: absolute;
+  z-index: 32;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: azurexPortalExpand 760ms cubic-bezier(0.16, 0.78, 0.24, 1) forwards;
+}
+
+.azurex-portal-flash::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    rgba(125, 211, 252, 0),
+    rgba(56, 189, 248, 0.95),
+    rgba(99, 102, 241, 0.72),
+    rgba(192, 132, 252, 0.82),
+    rgba(56, 189, 248, 0.9),
+    rgba(125, 211, 252, 0)
+  );
+  -webkit-mask: radial-gradient(circle, transparent 0 48%, #000 53% 70%, transparent 76%);
+  mask: radial-gradient(circle, transparent 0 48%, #000 53% 70%, transparent 76%);
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.8));
+}
+
+.azurex-portal-core {
+  position: absolute;
+  inset: 22%;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(192, 132, 252, 0.5),
+    rgba(56, 189, 248, 0.24) 48%,
+    transparent 76%
+  );
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  animation: azurexPortalCore 760ms ease-out forwards;
+}
+
+@keyframes azurexPortalExpand {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(-35deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(8.5) rotate(85deg);
+  }
+}
+
+@keyframes azurexPortalCore {
+  0% { opacity: 0; transform: scale(0.25); }
+  28% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+
+@media (max-width: 650px) {
+  .azurex-portal-flash {
+    animation-duration: 620ms;
+  }
+
+  .azurex-portal-core {
+    animation-duration: 620ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-portal-flash,
+  .azurex-portal-core {
+    display: none !important;
+    animation: none !important;
+  }
+}
