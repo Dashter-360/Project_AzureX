@@ -6928,7 +6928,6 @@ button:active:not(:disabled),
     opacity 680ms var(--azurex-ease),
     translate 680ms var(--azurex-ease);
   transition-delay: calc(var(--azurex-reveal-index, 0) * 85ms);
-  will-change: opacity, translate;
 }
 
 .azurex-scroll-reveal.is-visible {
@@ -7460,3 +7459,21 @@ button:active:not(:disabled),
     scroll-behavior: auto !important;
   }
 }
+
+
+/* =========================================
+   AZUREX FINAL POLISH — BACKGROUND TAB PAUSE
+   Stop decorative animation work when not visible
+   ========================================= */
+
+html.azurex-page-hidden *,
+html.azurex-page-hidden *::before,
+html.azurex-page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* Avoid reserving compositor layers for every revealed card. */
+.azurex-scroll-reveal {
+  will-change: auto;
+}
+
