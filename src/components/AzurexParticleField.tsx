@@ -1,8 +1,64 @@
+import { useEffect, useRef } from 'react'
+
 const PARTICLE_COUNT = 30
 
 export default function AzurexParticleField() {
+  const fieldRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const field = fieldRef.current
+    if (!field) return
+
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const pointerCapability = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (motionPreference.matches || !pointerCapability.matches) return
+
+    let frame = 0
+    let pointerX = 0
+    let pointerY = 0
+
+    const handlePointerMove = (event: PointerEvent) => {
+      pointerX = event.clientX
+      pointerY = event.clientY
+
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        field.style.setProperty('--pointer-x', `${pointerX}px`)
+        field.style.setProperty('--pointer-y', `${pointerY}px`)
+        field.classList.add('is-pointer-active')
+        frame = 0
+      })
+    }
+
+    const handlePointerLeave = () => {
+      field.classList.remove('is-pointer-active')
+    }
+
+    const hero = document.querySelector('.hero-section')
+    let observer: IntersectionObserver | undefined
+
+    if (hero && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => field.classList.toggle('is-hero-active', entry.isIntersecting),
+        { threshold: 0.15 },
+      )
+      observer.observe(hero)
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
+    window.addEventListener('pointerout', handlePointerLeave, { passive: true })
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerout', handlePointerLeave)
+      if (frame) window.cancelAnimationFrame(frame)
+      observer?.disconnect()
+      field.classList.remove('is-pointer-active', 'is-hero-active')
+    }
+  }, [])
+
   return (
-    <div className="azurex-particle-field" aria-hidden="true">
+    <div ref={fieldRef} className="azurex-particle-field" aria-hidden="true">
       {Array.from({ length: PARTICLE_COUNT }, (_, index) => {
         const x = (index * 37 + 11) % 100
         const y = (index * 53 + 7) % 100
