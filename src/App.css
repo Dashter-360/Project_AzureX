@@ -7016,3 +7016,105 @@ button:active:not(:disabled),
     display: none;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 5.1
+   Ambient environmental light behind sections
+   ========================================= */
+
+.public-announcements-section,
+.live-status-section,
+.connect-section,
+.smp-section,
+.about-section,
+.community-section {
+  --azurex-atmosphere-opacity: 0.72;
+}
+
+.public-announcements-section::before,
+.live-status-section::before,
+.connect-section::before,
+.smp-section::before,
+.about-section::before,
+.community-section::before {
+  content: "";
+  position: absolute;
+  inset: -18% -12%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--azurex-atmosphere-opacity);
+  background:
+    radial-gradient(ellipse at 14% 28%, rgba(27, 151, 211, 0.16), transparent 37%),
+    radial-gradient(ellipse at 83% 68%, rgba(25, 105, 173, 0.13), transparent 40%),
+    radial-gradient(ellipse at 52% 105%, rgba(56, 189, 248, 0.09), transparent 42%);
+  background-size: 125% 125%, 115% 115%, 110% 110%;
+  background-position: 0% 0%, 100% 100%, 50% 100%;
+  animation: azurexAtmosphereDrift 26s ease-in-out infinite alternate;
+  will-change: background-position, opacity;
+}
+
+.public-announcements-section::before {
+  animation-delay: -5s;
+}
+
+.live-status-section::before {
+  animation-delay: -11s;
+}
+
+.connect-section::before {
+  animation-delay: -17s;
+}
+
+.smp-section::before {
+  animation-delay: -8s;
+}
+
+.about-section::before {
+  animation-delay: -14s;
+}
+
+.community-section::before {
+  animation-delay: -20s;
+}
+
+@keyframes azurexAtmosphereDrift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 50% 100%;
+    opacity: 0.48;
+  }
+  50% {
+    background-position: 28% 22%, 72% 68%, 58% 82%;
+    opacity: 0.82;
+  }
+  100% {
+    background-position: 65% 8%, 28% 35%, 42% 58%;
+    opacity: 0.58;
+  }
+}
+
+@media (max-width: 650px) {
+  .public-announcements-section::before,
+  .live-status-section::before,
+  .connect-section::before,
+  .smp-section::before,
+  .about-section::before,
+  .community-section::before {
+    inset: -10% -24%;
+    opacity: 0.5;
+    animation-duration: 34s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-announcements-section::before,
+  .live-status-section::before,
+  .connect-section::before,
+  .smp-section::before,
+  .about-section::before,
+  .community-section::before {
+    animation: none !important;
+    opacity: 0.38;
+    will-change: auto;
+  }
+}
