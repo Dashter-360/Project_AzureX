@@ -282,3 +282,212 @@
     box-shadow: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOBILE OPTIMIZATION — EVENTS PASS
+   ========================================= */
+@media (max-width: 768px) {
+  .public-events-nav {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 18px;
+  }
+
+  .public-events-nav nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .public-events-nav a {
+    font-size: 11px;
+  }
+
+  .public-events-hero {
+    padding: 65px 18px 45px;
+  }
+
+  .public-events-featured {
+    margin: 28px 16px 0;
+  }
+
+  .public-events-featured-content {
+    padding: 24px;
+  }
+
+  .public-events-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .public-events-search {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+
+  .public-events-toolbar > select {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .public-events-tabs {
+    gap: 7px;
+  }
+
+  .public-events-tabs button,
+  .public-events-view-toggle button {
+    min-height: 42px;
+  }
+
+  .public-event-modal {
+    padding: 12px;
+  }
+
+  .public-event-modal > article {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .public-event-modal-content {
+    padding: 22px 18px;
+  }
+
+  .public-event-detail-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .public-events-nav {
+    justify-content: center;
+    padding: 12px 14px;
+  }
+
+  .public-events-brand {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .public-events-brand img {
+    width: 132px;
+  }
+
+  .public-events-nav nav {
+    width: 100%;
+    gap: 10px 15px;
+  }
+
+  .public-events-nav .public-events-join {
+    padding: 10px 13px;
+  }
+
+  .public-events-hero {
+    padding: 52px 15px 38px;
+  }
+
+  .public-events-featured {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 22px 12px 0;
+  }
+
+  .public-events-featured-image {
+    min-height: 190px;
+    height: 190px;
+  }
+
+  .public-events-featured-image img {
+    max-height: 190px;
+  }
+
+  .public-events-featured-content {
+    padding: 20px 17px;
+  }
+
+  .public-events-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .public-events-search {
+    grid-column: auto;
+  }
+
+  .public-events-toolbar > select {
+    min-height: 46px;
+  }
+
+  .public-events-view-toggle {
+    justify-content: flex-start;
+  }
+
+  .public-events-tabs button {
+    padding: 9px 11px;
+    font-size: 9px;
+  }
+
+  .public-event-image-button {
+    height: 190px;
+  }
+
+  .public-event-modal {
+    padding: 8px;
+  }
+
+  .public-event-modal > article {
+    max-height: calc(100dvh - 16px);
+    border-radius: 11px;
+  }
+
+  .public-event-modal-content {
+    padding: 19px 15px;
+  }
+
+  .public-event-detail-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .public-event-modal-actions {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .public-event-modal-actions > * {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .public-events-nav {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .public-events-nav nav {
+    gap: 9px 11px;
+  }
+
+  .public-events-hero {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .public-events-featured-content {
+    padding: 17px 14px;
+  }
+
+  .public-event-modal-content {
+    padding: 16px 12px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .public-event-card:hover,
+  .public-events-featured:hover {
+    transform: none;
+  }
+}
