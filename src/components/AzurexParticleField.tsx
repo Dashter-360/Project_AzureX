@@ -6,6 +6,71 @@ export default function AzurexParticleField() {
   const fieldRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
+    const hero = document.querySelector<HTMLElement>('.hero-section')
+    if (!hero) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches) return
+
+    let frame = 0
+    let pointerX = 0
+    let pointerY = 0
+    let scrollY = 0
+
+    const applyParallax = () => {
+      const rect = hero.getBoundingClientRect()
+      const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(rect.height, 1)))
+      hero.style.setProperty('--hero-scroll-y', `${progress * 22}px`)
+      if (finePointer.matches) {
+        hero.style.setProperty('--hero-pointer-x', `${pointerX * -10}px`)
+        hero.style.setProperty('--hero-pointer-y', `${pointerY * -8}px`)
+        hero.style.setProperty('--hero-content-x', `${pointerX * 4}px`)
+        hero.style.setProperty('--hero-content-y', `${pointerY * 3}px`)
+      }
+      frame = 0
+    }
+
+    const scheduleParallax = () => {
+      if (!frame) frame = window.requestAnimationFrame(applyParallax)
+    }
+
+    const handleHeroPointer = (event: PointerEvent) => {
+      const rect = hero.getBoundingClientRect()
+      pointerX = (event.clientX - rect.left) / rect.width - 0.5
+      pointerY = (event.clientY - rect.top) / rect.height - 0.5
+      scheduleParallax()
+    }
+
+    const resetPointer = () => {
+      pointerX = 0
+      pointerY = 0
+      scheduleParallax()
+    }
+
+    window.addEventListener('scroll', scheduleParallax, { passive: true })
+    window.addEventListener('resize', scheduleParallax, { passive: true })
+    if (finePointer.matches) {
+      hero.addEventListener('pointermove', handleHeroPointer, { passive: true })
+      hero.addEventListener('pointerleave', resetPointer, { passive: true })
+    }
+    scheduleParallax()
+
+    return () => {
+      window.removeEventListener('scroll', scheduleParallax)
+      window.removeEventListener('resize', scheduleParallax)
+      hero.removeEventListener('pointermove', handleHeroPointer)
+      hero.removeEventListener('pointerleave', resetPointer)
+      if (frame) window.cancelAnimationFrame(frame)
+      hero.style.removeProperty('--hero-scroll-y')
+      hero.style.removeProperty('--hero-pointer-x')
+      hero.style.removeProperty('--hero-pointer-y')
+      hero.style.removeProperty('--hero-content-x')
+      hero.style.removeProperty('--hero-content-y')
+    }
+  }, [])
+
+  useEffect(() => {
     const field = fieldRef.current
     if (!field) return
 
