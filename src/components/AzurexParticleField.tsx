@@ -121,6 +121,47 @@ export default function AzurexParticleField() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) return
+
+    const sections = document.querySelectorAll<HTMLElement>(
+      'main > section:not(.hero-section), main > .server-strip',
+    )
+    if (!sections.length) return
+
+    const flowElements: HTMLElement[] = []
+
+    sections.forEach((section) => {
+      const flow = document.createElement('span')
+      flow.className = 'azurex-section-flow'
+      flow.setAttribute('aria-hidden', 'true')
+      section.appendChild(flow)
+      section.classList.add('azurex-flow-host')
+      flowElements.push(flow)
+    })
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const section = entry.target as HTMLElement
+          section.classList.toggle('azurex-flow-active', entry.isIntersecting)
+        })
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+
+    return () => {
+      observer.disconnect()
+      sections.forEach((section) => {
+        section.classList.remove('azurex-flow-host', 'azurex-flow-active')
+      })
+      flowElements.forEach((flow) => flow.remove())
+    }
+  }, [])
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     if (reducedMotion.matches || !finePointer.matches) return
 
