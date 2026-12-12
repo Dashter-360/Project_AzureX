@@ -539,6 +539,61 @@ export default function AzurexParticleField() {
     return () => cleanups.forEach((cleanup) => cleanup())
   }, [])
 
+  // Tiny pixel sparks give buttons a restrained Minecraft-style hover response.
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches || !finePointer.matches) return
+
+    const controls = document.querySelectorAll<HTMLElement>([
+      'button:not(:disabled)',
+      '.primary-button',
+      '.secondary-button',
+      '.nav-button',
+      '.hero-ip-button',
+      '.connection-main-button',
+      '.smp-feature-link',
+    ].join(','))
+
+    const cleanups: Array<() => void> = []
+
+    controls.forEach((control) => {
+      const handleEnter = () => {
+        control.querySelectorAll('.azurex-button-spark').forEach((spark) => spark.remove())
+        const points = [
+          { left: '12%', top: '22%', delay: '0ms' },
+          { left: '88%', top: '28%', delay: '75ms' },
+          { left: '72%', top: '78%', delay: '135ms' },
+        ]
+
+        points.forEach((point) => {
+          const spark = document.createElement('span')
+          spark.className = 'azurex-button-spark'
+          spark.setAttribute('aria-hidden', 'true')
+          spark.style.left = point.left
+          spark.style.top = point.top
+          spark.style.animationDelay = point.delay
+          spark.addEventListener('animationend', () => spark.remove(), { once: true })
+          control.appendChild(spark)
+        })
+      }
+
+      const handleLeave = () => {
+        control.querySelectorAll('.azurex-button-spark').forEach((spark) => spark.remove())
+      }
+
+      control.addEventListener('pointerenter', handleEnter, { passive: true })
+      control.addEventListener('pointerleave', handleLeave, { passive: true })
+      cleanups.push(() => {
+        control.removeEventListener('pointerenter', handleEnter)
+        control.removeEventListener('pointerleave', handleLeave)
+        handleLeave()
+      })
+    })
+
+    return () => cleanups.forEach((cleanup) => cleanup())
+  }, [])
+
   // Pause decorative CSS motion while this tab is in the background.
   useEffect(() => {
     const root = document.documentElement
