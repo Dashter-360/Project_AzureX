@@ -7833,3 +7833,49 @@ html.azurex-page-hidden *::after {
     animation: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.7
+   Subtle pixel sparks on button hover
+   ========================================= */
+
+:where(button, .primary-button, .secondary-button, .nav-button, .hero-ip-button, .connection-main-button, .smp-feature-link) {
+  position: relative;
+}
+
+.azurex-button-spark {
+  position: absolute;
+  z-index: 6;
+  display: block;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  opacity: 0;
+  background: #bae6fd;
+  box-shadow: 0 0 5px rgba(125, 211, 252, 0.85), 0 0 9px rgba(56, 189, 248, 0.48);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: azurexButtonSpark 560ms ease-out forwards;
+}
+
+@keyframes azurexButtonSpark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  24% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 9px)) scale(0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-button-spark {
+    display: none !important;
+    animation: none !important;
+  }
+}
