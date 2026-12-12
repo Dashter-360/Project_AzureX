@@ -70,6 +70,55 @@ export default function AzurexParticleField() {
   }, [])
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const targets = document.querySelectorAll<HTMLElement>([
+      '.server-strip > *',
+      'main > section:not(.hero-section) .section-heading',
+      '.public-announcement-card',
+      '.live-status-card',
+      '.connection-card',
+      '.guide-item',
+      '.smp-feature-card',
+      '.about-copy',
+      '.community-section > *',
+    ].join(','))
+
+    if (!targets.length) return
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) return
+
+    const sectionIndexes = new Map<Element, number>()
+    targets.forEach((element) => {
+      const group = element.closest('section') ?? element.parentElement ?? document.body
+      const index = sectionIndexes.get(group) ?? 0
+      sectionIndexes.set(group, index + 1)
+      element.style.setProperty('--azurex-reveal-index', String(index))
+      element.classList.add('azurex-scroll-reveal')
+    })
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const element = entry.target as HTMLElement
+          element.classList.add('is-visible')
+          observer.unobserve(element)
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -45px 0px' },
+    )
+
+    targets.forEach((element) => observer.observe(element))
+
+    return () => {
+      observer.disconnect()
+      targets.forEach((element) => {
+        element.classList.remove('azurex-scroll-reveal', 'is-visible')
+        element.style.removeProperty('--azurex-reveal-index')
+      })
+    }
+  }, [])
+
+  useEffect(() => {
     const field = fieldRef.current
     if (!field) return
 
