@@ -251,6 +251,53 @@ export default function AzurexParticleField() {
     }
   }, [])
 
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches || !finePointer.matches) return
+
+    const targets = document.querySelectorAll<HTMLElement>([
+      '.primary-button',
+      '.secondary-button',
+      '.nav-button',
+      '.hero-ip-button',
+      '.connection-main-button',
+      '.smp-feature-link',
+    ].join(','))
+
+    const cleanups: Array<() => void> = []
+
+    targets.forEach((target) => {
+      const handleMove = (event: PointerEvent) => {
+        const rect = target.getBoundingClientRect()
+        const offsetX = (event.clientX - (rect.left + rect.width / 2)) / Math.max(rect.width / 2, 1)
+        const offsetY = (event.clientY - (rect.top + rect.height / 2)) / Math.max(rect.height / 2, 1)
+        target.style.setProperty('--azurex-magnetic-x', `${Math.max(-1, Math.min(1, offsetX)) * 5}px`)
+        target.style.setProperty('--azurex-magnetic-y', `${Math.max(-1, Math.min(1, offsetY)) * 4}px`)
+        target.classList.add('azurex-magnetic-active')
+      }
+
+      const handleLeave = () => {
+        target.classList.remove('azurex-magnetic-active')
+        target.style.setProperty('--azurex-magnetic-x', '0px')
+        target.style.setProperty('--azurex-magnetic-y', '0px')
+      }
+
+      target.addEventListener('pointermove', handleMove, { passive: true })
+      target.addEventListener('pointerleave', handleLeave, { passive: true })
+      cleanups.push(() => {
+        target.removeEventListener('pointermove', handleMove)
+        target.removeEventListener('pointerleave', handleLeave)
+        target.classList.remove('azurex-magnetic-active')
+        target.style.removeProperty('--azurex-magnetic-x')
+        target.style.removeProperty('--azurex-magnetic-y')
+      })
+    })
+
+    return () => cleanups.forEach((cleanup) => cleanup())
+  }, [])
+
   return (
     <div ref={fieldRef} className="azurex-particle-field" aria-hidden="true">
       <span className="azurex-energy-trail" />
