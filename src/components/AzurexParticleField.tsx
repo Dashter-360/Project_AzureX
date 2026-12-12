@@ -388,6 +388,55 @@ export default function AzurexParticleField() {
     return () => document.removeEventListener('click', handleNavigation, true)
   }, [])
 
+  // Small XP-orb trail that briefly follows deliberate pointer movement.
+  useEffect(() => {
+    const field = fieldRef.current
+    if (!field) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches || !finePointer.matches) return
+
+    let lastX = 0
+    let lastY = 0
+    let hasPosition = false
+    let lastSpawn = 0
+
+    const handlePointerMove = (event: PointerEvent) => {
+      const dx = event.clientX - lastX
+      const dy = event.clientY - lastY
+      if (hasPosition && dx * dx + dy * dy < 32 * 32) return
+
+      const now = performance.now()
+      if (now - lastSpawn < 55) return
+
+      lastX = event.clientX
+      lastY = event.clientY
+      hasPosition = true
+      lastSpawn = now
+
+      const orb = document.createElement('span')
+      orb.className = 'azurex-xp-orb'
+      orb.setAttribute('aria-hidden', 'true')
+      orb.style.left = `${event.clientX}px`
+      orb.style.top = `${event.clientY}px`
+      field.appendChild(orb)
+      orb.addEventListener('animationend', () => orb.remove(), { once: true })
+    }
+
+    const resetTrail = () => {
+      hasPosition = false
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
+    window.addEventListener('blur', resetTrail)
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('blur', resetTrail)
+      field.querySelectorAll('.azurex-xp-orb').forEach((orb) => orb.remove())
+    }
+  }, [])
+
   // Pause decorative CSS motion while this tab is in the background.
   useEffect(() => {
     const root = document.documentElement
