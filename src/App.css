@@ -6757,22 +6757,23 @@ button:active:not(:disabled),
 
 .azurex-energy-wave {
   position: absolute;
+  display: block;
   left: 50%;
   top: 50%;
   width: min(78vw, 900px);
   aspect-ratio: 1;
-  border: 1px solid rgba(56,189,248,.13);
+  border: 2px solid rgba(56,189,248,.25);
   border-radius: 50%;
   opacity: 0;
   transform: translate(-50%,-50%) scale(.48);
-  box-shadow: inset 0 0 70px rgba(56,189,248,.025), 0 0 55px rgba(56,189,248,.035);
+  box-shadow: inset 0 0 70px rgba(56,189,248,.06), 0 0 55px rgba(56,189,248,.1);
   animation: azurexEnergyWave 12s ease-out infinite;
 }
 
 .azurex-energy-wave-two {
   animation-delay: -6s;
   width: min(58vw, 680px);
-  border-color: rgba(125,211,252,.1);
+  border-color: rgba(125,211,252,.2);
 }
 
 .azurex-particle-field.is-hero-active {
@@ -6820,6 +6821,32 @@ button:active:not(:disabled),
   .azurex-energy-trail,
   .azurex-energy-wave {
     display: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* PHASE 3.2 VISIBILITY PATCH — make ambient motion clearly perceptible */
+.azurex-particle-field::after {
+  background: radial-gradient(ellipse at 50% 48%, rgba(56,189,248,.12), transparent 66%);
+  animation: azurexAmbientPulse 7s ease-in-out infinite !important;
+}
+
+.azurex-energy-wave {
+  animation: azurexEnergyWave 10s ease-out infinite !important;
+}
+
+.azurex-energy-wave-two {
+  animation-delay: -5s !important;
+}
+
+.azurex-particle {
+  box-shadow: 0 0 9px rgba(56,189,248,.95), 0 0 20px rgba(56,189,248,.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-particle-field::after,
+  .azurex-energy-wave {
     animation: none !important;
   }
 }
