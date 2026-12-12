@@ -7560,38 +7560,38 @@ html.azurex-page-hidden *::after {
 
 /* =========================================
    AZUREX MOTION SYSTEM — PHASE 6.2
-   End-style portal navigation pulse
+   Subtle, quick portal navigation pulse
    ========================================= */
 
 .azurex-portal-flash {
   position: absolute;
   z-index: 32;
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  animation: azurexPortalExpand 760ms cubic-bezier(0.16, 0.78, 0.24, 1) forwards;
+  animation: azurexPortalExpand 420ms ease-out forwards;
 }
 
 .azurex-portal-flash::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -1px;
   border-radius: 50%;
   background: conic-gradient(
     from 20deg,
     rgba(125, 211, 252, 0),
-    rgba(56, 189, 248, 0.95),
-    rgba(99, 102, 241, 0.72),
-    rgba(192, 132, 252, 0.82),
-    rgba(56, 189, 248, 0.9),
+    rgba(56, 189, 248, 0.48),
+    rgba(99, 102, 241, 0.34),
+    rgba(192, 132, 252, 0.38),
+    rgba(56, 189, 248, 0.44),
     rgba(125, 211, 252, 0)
   );
   -webkit-mask: radial-gradient(circle, transparent 0 48%, #000 53% 70%, transparent 76%);
   mask: radial-gradient(circle, transparent 0 48%, #000 53% 70%, transparent 76%);
-  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.8));
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.38));
 }
 
 .azurex-portal-core {
@@ -7601,12 +7601,12 @@ html.azurex-page-hidden *::after {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(192, 132, 252, 0.5),
-    rgba(56, 189, 248, 0.24) 48%,
+    rgba(192, 132, 252, 0.24),
+    rgba(56, 189, 248, 0.12) 48%,
     transparent 76%
   );
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-  animation: azurexPortalCore 760ms ease-out forwards;
+  box-shadow: 0 0 9px rgba(56, 189, 248, 0.2);
+  animation: azurexPortalCore 420ms ease-out forwards;
 }
 
 @keyframes azurexPortalExpand {
@@ -7614,31 +7614,25 @@ html.azurex-page-hidden *::after {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.2) rotate(-35deg);
   }
-  18% {
-    opacity: 1;
-  }
-  72% {
-    opacity: 0.82;
+  14% {
+    opacity: 0.58;
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(8.5) rotate(85deg);
+    transform: translate(-50%, -50%) scale(5.5) rotate(55deg);
   }
 }
 
 @keyframes azurexPortalCore {
   0% { opacity: 0; transform: scale(0.25); }
-  28% { opacity: 0.9; }
-  100% { opacity: 0; transform: scale(1.8); }
+  22% { opacity: 0.48; }
+  100% { opacity: 0; transform: scale(1.5); }
 }
 
 @media (max-width: 650px) {
-  .azurex-portal-flash {
-    animation-duration: 620ms;
-  }
-
+  .azurex-portal-flash,
   .azurex-portal-core {
-    animation-duration: 620ms;
+    animation-duration: 360ms;
   }
 }
 
