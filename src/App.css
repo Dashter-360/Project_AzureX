@@ -7730,30 +7730,30 @@ html.azurex-page-hidden *::after {
 
 /* =========================================
    AZUREX MOTION SYSTEM — PHASE 6.5
-   One-pass enchanted light sweep on card entry
+   Gentle, narrow enchantment glint sweep
    ========================================= */
 
 .azurex-card-glint {
   position: absolute;
   z-index: 4;
-  top: -35%;
-  bottom: -35%;
-  left: -65%;
-  width: 38%;
+  top: -18%;
+  bottom: -18%;
+  left: -45%;
+  width: 18%;
   display: block;
   pointer-events: none;
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(125, 211, 252, 0.04) 30%,
-    rgba(186, 230, 253, 0.34) 48%,
-    rgba(255, 255, 255, 0.62) 52%,
-    rgba(56, 189, 248, 0.18) 68%,
+    rgba(125, 211, 252, 0.025) 30%,
+    rgba(186, 230, 253, 0.16) 48%,
+    rgba(255, 255, 255, 0.28) 52%,
+    rgba(56, 189, 248, 0.08) 68%,
     transparent 100%
   );
-  filter: blur(1px);
+  filter: blur(1.5px);
   transform: translateX(-160%) skewX(-18deg);
-  animation: azurexCardGlintSweep 760ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation: azurexCardGlintSweep 1.45s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
 }
 
 @keyframes azurexCardGlintSweep {
@@ -7762,11 +7762,11 @@ html.azurex-page-hidden *::after {
     transform: translateX(-160%) skewX(-18deg);
   }
   18% {
-    opacity: 0.9;
+    opacity: 0.65;
   }
   100% {
     opacity: 0;
-    transform: translateX(560%) skewX(-18deg);
+    transform: translateX(850%) skewX(-18deg);
   }
 }
 
