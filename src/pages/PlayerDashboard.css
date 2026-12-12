@@ -670,3 +670,36 @@
     padding: 12px;
   }
 }
+
+
+
+/* AZUREX PLAYER DASHBOARD — card and form scale consistency */
+.player-dashboard-content,
+.player-dashboard-panel,
+.player-dashboard-purchases,
+.player-purchase-list,
+.player-purchase-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.player-purchase-list {
+  align-items: stretch;
+}
+.player-purchase-card {
+  box-sizing: border-box;
+}
+.player-purchase-header,
+.player-purchase-item,
+.player-purchase-footer {
+  min-width: 0;
+}
+.player-purchase-header > div,
+.player-purchase-item > div {
+  min-width: 0;
+}
+.player-purchase-header strong,
+.player-purchase-item strong,
+.player-purchase-item span {
+  overflow-wrap: anywhere;
+}
+
