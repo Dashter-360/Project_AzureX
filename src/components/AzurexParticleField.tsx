@@ -353,6 +353,41 @@ export default function AzurexParticleField() {
     return () => document.removeEventListener('click', handleAction, true)
   }, [])
 
+  // Brief End-style portal pulse for navigation links.
+  useEffect(() => {
+    const field = fieldRef.current
+    if (!field) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reducedMotion.matches) return
+
+    const handleNavigation = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+
+      const link = target.closest<HTMLAnchorElement>('a[href]')
+      if (!link || link.target === '_blank' || event.defaultPrevented) return
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (link.hasAttribute('download') || link.getAttribute('aria-disabled') === 'true') return
+
+      const portal = document.createElement('span')
+      portal.className = 'azurex-portal-flash'
+      portal.setAttribute('aria-hidden', 'true')
+      portal.style.left = `${event.clientX}px`
+      portal.style.top = `${event.clientY}px`
+
+      const core = document.createElement('span')
+      core.className = 'azurex-portal-core'
+      portal.appendChild(core)
+      field.appendChild(portal)
+
+      portal.addEventListener('animationend', () => portal.remove(), { once: true })
+    }
+
+    document.addEventListener('click', handleNavigation, true)
+    return () => document.removeEventListener('click', handleNavigation, true)
+  }, [])
+
   // Pause decorative CSS motion while this tab is in the background.
   useEffect(() => {
     const root = document.documentElement
