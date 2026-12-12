@@ -7643,3 +7643,44 @@ html.azurex-page-hidden *::after {
     animation: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.3
+   Subtle Minecraft-style XP orb pointer trail
+   ========================================= */
+
+.azurex-xp-orb {
+  position: absolute;
+  z-index: 31;
+  display: block;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(219, 255, 250, 0.9) 0 22%, rgba(45, 212, 191, 0.72) 55%, rgba(34, 211, 238, 0.12) 100%);
+  box-shadow: 0 0 5px rgba(45, 212, 191, 0.38);
+  animation: azurexXpOrbFade 360ms ease-out forwards;
+}
+
+@keyframes azurexXpOrbFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0) scale(0.55);
+  }
+  24% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -9px, 0) scale(0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-xp-orb {
+    display: none !important;
+    animation: none !important;
+  }
+}
