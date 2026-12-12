@@ -510,3 +510,163 @@
     box-shadow: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOBILE OPTIMIZATION — PLAYER AREA
+   ========================================= */
+@media (max-width: 760px) {
+  .player-dashboard-page {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .player-dashboard-header {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 12px 16px;
+  }
+
+  .player-dashboard-logo {
+    flex: 0 0 auto;
+  }
+
+  .player-dashboard-nav {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .player-dashboard-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .player-dashboard-nav a,
+  .player-dashboard-nav button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .player-dashboard-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .player-dashboard-panel,
+  .player-dashboard-purchases,
+  .player-dashboard-memberships {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .player-purchase-card {
+    min-width: 0;
+  }
+
+  .player-purchase-header,
+  .player-purchase-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .player-purchase-items {
+    min-width: 0;
+  }
+
+  .player-purchase-item {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 7px 12px;
+  }
+
+  .player-purchase-item strong,
+  .player-purchase-item span {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 460px) {
+  .player-dashboard-header {
+    padding: 10px 12px;
+  }
+
+  .player-dashboard-logo img {
+    width: 104px;
+  }
+
+  .player-dashboard-nav {
+    width: 100%;
+    order: 3;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 2px 0 4px;
+  }
+
+  .player-dashboard-nav a,
+  .player-dashboard-nav button {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .player-dashboard-content {
+    padding: 30px 12px 50px;
+  }
+
+  .player-dashboard-welcome {
+    gap: 12px;
+  }
+
+  .player-dashboard-welcome h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    overflow-wrap: anywhere;
+  }
+
+  .player-dashboard-panel {
+    padding: 16px;
+  }
+
+  .player-purchase-card {
+    padding: 15px;
+  }
+
+  .player-purchase-header {
+    align-items: flex-start;
+  }
+
+  .player-purchase-footer {
+    align-items: flex-start;
+  }
+
+  .player-purchase-status {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .player-dashboard-shortcut-list a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  .player-dashboard-content {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .player-dashboard-panel {
+    padding: 13px;
+  }
+
+  .player-purchase-card {
+    padding: 12px;
+  }
+}
