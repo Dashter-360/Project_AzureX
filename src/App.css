@@ -7020,7 +7020,7 @@ button:active:not(:disabled),
 
 /* =========================================
    AZUREX MOTION SYSTEM — PHASE 5.1
-   Ambient environmental light behind sections
+   Visible ambient section lighting
    ========================================= */
 
 .public-announcements-section,
@@ -7029,9 +7029,10 @@ button:active:not(:disabled),
 .smp-section,
 .about-section,
 .community-section {
-  --azurex-atmosphere-opacity: 0.72;
+  --azurex-atmosphere-opacity: 1;
 }
 
+/* Keep the glow above the dark photo overlay, but below all content. */
 .public-announcements-section::before,
 .live-status-section::before,
 .connect-section::before,
@@ -7040,56 +7041,52 @@ button:active:not(:disabled),
 .community-section::before {
   content: "";
   position: absolute;
-  inset: -18% -12%;
-  z-index: 1;
+  inset: -22% -14%;
+  z-index: 2;
+  display: block;
   pointer-events: none;
   opacity: var(--azurex-atmosphere-opacity);
+  mix-blend-mode: screen;
   background:
-    radial-gradient(ellipse at 14% 28%, rgba(27, 151, 211, 0.16), transparent 37%),
-    radial-gradient(ellipse at 83% 68%, rgba(25, 105, 173, 0.13), transparent 40%),
-    radial-gradient(ellipse at 52% 105%, rgba(56, 189, 248, 0.09), transparent 42%);
-  background-size: 125% 125%, 115% 115%, 110% 110%;
+    radial-gradient(ellipse at 12% 30%, rgba(25, 174, 244, 0.38), transparent 43%),
+    radial-gradient(ellipse at 86% 65%, rgba(25, 119, 220, 0.32), transparent 46%),
+    radial-gradient(ellipse at 50% 105%, rgba(56, 189, 248, 0.24), transparent 48%);
+  background-size: 135% 135%, 125% 125%, 120% 120%;
   background-position: 0% 0%, 100% 100%, 50% 100%;
-  animation: azurexAtmosphereDrift 26s ease-in-out infinite alternate;
+  animation: azurexAtmosphereDrift 20s ease-in-out infinite alternate;
   will-change: background-position, opacity;
 }
 
-.public-announcements-section::before {
-  animation-delay: -5s;
+/* Explicit content layer prevents the lighting from tinting text or controls. */
+.public-announcements-section > :not(.home-bg-slideshow),
+.live-status-section > :not(.home-bg-slideshow),
+.connect-section > :not(.home-bg-slideshow),
+.smp-section > :not(.home-bg-slideshow),
+.about-section > :not(.home-bg-slideshow),
+.community-section > :not(.home-bg-slideshow) {
+  position: relative;
+  z-index: 3;
 }
 
-.live-status-section::before {
-  animation-delay: -11s;
-}
-
-.connect-section::before {
-  animation-delay: -17s;
-}
-
-.smp-section::before {
-  animation-delay: -8s;
-}
-
-.about-section::before {
-  animation-delay: -14s;
-}
-
-.community-section::before {
-  animation-delay: -20s;
-}
+.public-announcements-section::before { animation-delay: -5s; }
+.live-status-section::before { animation-delay: -11s; }
+.connect-section::before { animation-delay: -17s; }
+.smp-section::before { animation-delay: -8s; }
+.about-section::before { animation-delay: -14s; }
+.community-section::before { animation-delay: -20s; }
 
 @keyframes azurexAtmosphereDrift {
   0% {
     background-position: 0% 0%, 100% 100%, 50% 100%;
-    opacity: 0.48;
+    opacity: 0.72;
   }
   50% {
-    background-position: 28% 22%, 72% 68%, 58% 82%;
-    opacity: 0.82;
+    background-position: 30% 24%, 70% 66%, 58% 80%;
+    opacity: 1;
   }
   100% {
-    background-position: 65% 8%, 28% 35%, 42% 58%;
-    opacity: 0.58;
+    background-position: 68% 10%, 25% 32%, 42% 55%;
+    opacity: 0.82;
   }
 }
 
@@ -7100,9 +7097,8 @@ button:active:not(:disabled),
   .smp-section::before,
   .about-section::before,
   .community-section::before {
-    inset: -10% -24%;
-    opacity: 0.5;
-    animation-duration: 34s;
+    inset: -12% -24%;
+    animation-duration: 28s;
   }
 }
 
@@ -7114,7 +7110,7 @@ button:active:not(:disabled),
   .about-section::before,
   .community-section::before {
     animation: none !important;
-    opacity: 0.38;
+    opacity: 0.82;
     will-change: auto;
   }
 }
