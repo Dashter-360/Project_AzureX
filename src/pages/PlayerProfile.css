@@ -89,3 +89,22 @@
     padding: 15px 12px;
   }
 }
+
+
+
+/* AZUREX PLAYER PROFILE — prevent form and panel scale overflow */
+.player-profile-content,
+.player-profile-grid,
+.player-profile-panel,
+.player-profile-form {
+  min-width: 0;
+  max-width: 100%;
+}
+.player-profile-form label,
+.player-profile-form input,
+.player-profile-form button {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
