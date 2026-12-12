@@ -485,6 +485,60 @@ export default function AzurexParticleField() {
     return () => cleanups.forEach((cleanup) => cleanup())
   }, [])
 
+  // Brief rune sparks around cards when the pointer enters them.
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches || !finePointer.matches) return
+
+    const cards = document.querySelectorAll<HTMLElement>([
+      '.public-announcement-card',
+      '.live-status-card',
+      '.connection-card',
+      '.guide-item',
+      '.smp-feature-card',
+    ].join(','))
+
+    const cleanups: Array<() => void> = []
+
+    cards.forEach((card) => {
+      const positions = [
+        { left: '14%', top: '24%', delay: '0ms' },
+        { left: '84%', top: '30%', delay: '90ms' },
+        { left: '24%', top: '78%', delay: '160ms' },
+        { left: '76%', top: '74%', delay: '50ms' },
+      ]
+
+      const handleEnter = () => {
+        card.querySelectorAll('.azurex-rune-spark').forEach((spark) => spark.remove())
+        positions.forEach((position) => {
+          const spark = document.createElement('span')
+          spark.className = 'azurex-rune-spark'
+          spark.setAttribute('aria-hidden', 'true')
+          spark.style.left = position.left
+          spark.style.top = position.top
+          spark.style.animationDelay = position.delay
+          spark.addEventListener('animationend', () => spark.remove(), { once: true })
+          card.appendChild(spark)
+        })
+      }
+
+      const handleLeave = () => {
+        card.querySelectorAll('.azurex-rune-spark').forEach((spark) => spark.remove())
+      }
+
+      card.addEventListener('pointerenter', handleEnter, { passive: true })
+      card.addEventListener('pointerleave', handleLeave, { passive: true })
+      cleanups.push(() => {
+        card.removeEventListener('pointerenter', handleEnter)
+        card.removeEventListener('pointerleave', handleLeave)
+        handleLeave()
+      })
+    })
+
+    return () => cleanups.forEach((cleanup) => cleanup())
+  }, [])
+
   // Pause decorative CSS motion while this tab is in the background.
   useEffect(() => {
     const root = document.documentElement
