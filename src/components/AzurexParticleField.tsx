@@ -30,8 +30,8 @@ export default function AzurexParticleField() {
       })
     }
 
-    const handlePointerLeave = () => {
-      field.classList.remove('is-pointer-active')
+    const handlePointerLeave = (event: PointerEvent) => {
+      if (!event.relatedTarget) field.classList.remove('is-pointer-active')
     }
 
     const hero = document.querySelector('.hero-section')
