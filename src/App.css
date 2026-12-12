@@ -7052,7 +7052,6 @@ button:active:not(:disabled),
   background-size: 135% 135%, 125% 125%, 120% 120%;
   background-position: 0% 0%, 100% 100%, 50% 100%;
   animation: azurexAtmosphereDrift 20s ease-in-out infinite alternate;
-  will-change: background-position, opacity;
 }
 
 /* Explicit content layer prevents the lighting from tinting text or controls. */
@@ -7203,7 +7202,6 @@ button:active:not(:disabled),
     transparent 100%
   );
   filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.8));
-  will-change: transform, opacity;
 }
 
 .azurex-flow-active .azurex-section-flow {
