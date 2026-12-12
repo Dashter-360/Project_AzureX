@@ -437,6 +437,54 @@ export default function AzurexParticleField() {
     }
   }, [])
 
+  // One-pass enchantment glint that sweeps across cards when they are entered.
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches || !finePointer.matches) return
+
+    const cards = document.querySelectorAll<HTMLElement>([
+      '.public-announcement-card',
+      '.live-status-card',
+      '.connection-card',
+      '.guide-item',
+      '.smp-feature-card',
+    ].join(','))
+
+    const cleanups: Array<() => void> = []
+
+    cards.forEach((card) => {
+      const originalPosition = card.style.position
+      if (window.getComputedStyle(card).position === 'static') {
+        card.style.position = 'relative'
+      }
+
+      const handleEnter = () => {
+        card.querySelector('.azurex-card-glint')?.remove()
+        const glint = document.createElement('span')
+        glint.className = 'azurex-card-glint'
+        glint.setAttribute('aria-hidden', 'true')
+        glint.addEventListener('animationend', () => glint.remove(), { once: true })
+        card.appendChild(glint)
+      }
+
+      const handleLeave = () => {
+        card.querySelector('.azurex-card-glint')?.remove()
+      }
+
+      card.addEventListener('pointerenter', handleEnter, { passive: true })
+      card.addEventListener('pointerleave', handleLeave, { passive: true })
+      cleanups.push(() => {
+        card.removeEventListener('pointerenter', handleEnter)
+        card.removeEventListener('pointerleave', handleLeave)
+        card.querySelector('.azurex-card-glint')?.remove()
+        card.style.position = originalPosition
+      })
+    })
+
+    return () => cleanups.forEach((cleanup) => cleanup())
+  }, [])
+
   // Pause decorative CSS motion while this tab is in the background.
   useEffect(() => {
     const root = document.documentElement
