@@ -4677,3 +4677,149 @@
 @media(max-width:900px){.events-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.events-editor,.events-list-section{padding:17px}.events-form-grid{grid-template-columns:1fr}.events-form-full{grid-column:auto}.events-toolbar{grid-template-columns:1fr}.events-item{grid-template-columns:1fr}.events-item>img,.events-item-placeholder{width:100%;height:165px}.events-section-heading{align-items:flex-start;flex-direction:column}.events-item-title-row{flex-direction:column}}
 @media(max-width:420px){.events-stats-grid{gap:8px}.events-stats-grid article{padding:14px}.events-stats-grid strong{font-size:23px}}
+
+
+/* =========================================
+   AZUREX MOBILE OPTIMIZATION — OWNER AREA
+   ========================================= */
+@media (max-width: 760px) {
+  .owner-dashboard {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .owner-sidebar {
+    padding: 18px 16px;
+  }
+
+  .owner-sidebar-brand {
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+
+  .owner-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .owner-nav-link {
+    min-width: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 11px 10px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .owner-dashboard-content {
+    min-width: 0;
+    padding: 24px 16px;
+  }
+
+  .owner-dashboard-header {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .owner-secure-label {
+    white-space: normal;
+  }
+
+  .store-editor,
+  .store-products-section,
+  .orders-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .orders-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .orders-table-wrap table {
+    min-width: 680px;
+  }
+}
+
+@media (max-width: 480px) {
+  .owner-sidebar {
+    padding: 16px 12px;
+  }
+
+  .owner-sidebar-label {
+    margin: 16px 0 10px;
+  }
+
+  .owner-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .owner-nav-link {
+    min-height: 44px;
+    justify-content: center;
+    padding: 10px 7px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .owner-sidebar-bottom {
+    gap: 10px;
+  }
+
+  .owner-sidebar-bottom button,
+  .owner-sidebar-bottom a {
+    min-height: 42px;
+  }
+
+  .owner-dashboard-content {
+    padding: 20px 12px;
+  }
+
+  .owner-dashboard-header h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .owner-welcome-card {
+    padding: 19px 16px;
+  }
+
+  .store-editor,
+  .store-products-section,
+  .orders-panel {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .store-price-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .orders-table-wrap table {
+    min-width: 620px;
+  }
+
+  .orders-refresh-button,
+  .store-save-button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  .owner-dashboard-content {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .owner-nav-link {
+    font-size: 10px;
+  }
+
+  .store-price-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
