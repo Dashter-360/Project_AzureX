@@ -443,3 +443,70 @@
   }
 }
 
+
+
+/* AZUREX MOTION SYSTEM — PHASE 7.11 */
+/* Dashboard shortcuts, membership cards, and server address action */
+.player-dashboard-shortcut-list a {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    background-color 280ms ease,
+    box-shadow 320ms ease;
+}
+
+.player-membership-card {
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    background-color 320ms ease,
+    box-shadow 360ms ease;
+}
+
+.player-dashboard-server-address button {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 240ms ease,
+    box-shadow 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .player-dashboard-shortcut-list a:hover {
+    transform: translateX(3px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.14);
+  }
+
+  .player-membership-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.38);
+    background-color: rgba(8, 27, 44, 0.92);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18),
+      0 0 16px rgba(56, 189, 248, 0.055);
+  }
+
+  .player-dashboard-server-address button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 5px 16px rgba(56, 189, 248, 0.18);
+  }
+}
+
+.player-dashboard-server-address button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-dashboard-shortcut-list a,
+  .player-membership-card,
+  .player-dashboard-server-address button {
+    transition: none !important;
+  }
+
+  .player-dashboard-shortcut-list a:hover,
+  .player-membership-card:hover,
+  .player-dashboard-server-address button:hover,
+  .player-dashboard-server-address button:active {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
