@@ -7127,6 +7127,8 @@ button:active:not(:disabled),
 .guide-item,
 .smp-feature-card {
   transition:
+    opacity 680ms var(--azurex-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    translate 680ms var(--azurex-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
     transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 360ms ease,
     box-shadow 460ms ease,
