@@ -7418,3 +7418,45 @@ button:active:not(:disabled),
     transform: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — GLOBAL ACTION POLISH
+   Smooth, consistent feedback across every route
+   ========================================= */
+
+:where(button, a[class*="button"], a[class*="link"]) {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 320ms ease,
+    background 320ms ease,
+    border-color 320ms ease,
+    color 260ms ease,
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 260ms ease,
+    opacity 260ms ease;
+}
+
+:where(button:not(:disabled), a[class*="button"], a[class*="link"]):active {
+  filter: brightness(0.94);
+  transition-duration: 120ms;
+}
+
+:where(button:disabled) {
+  transition: opacity 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(button:not(:disabled), a[class*="button"], a[class*="link"]) {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a[class*="button"], a[class*="link"]) {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
