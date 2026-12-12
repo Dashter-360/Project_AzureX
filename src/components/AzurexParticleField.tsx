@@ -308,6 +308,51 @@ export default function AzurexParticleField() {
     return () => cleanups.forEach((cleanup) => cleanup())
   }, [])
 
+  // Minecraft-inspired voxel bursts on interactive actions.
+  useEffect(() => {
+    const field = fieldRef.current
+    if (!field) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reducedMotion.matches) return
+
+    const handleAction = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+
+      const control = target.closest<HTMLElement>('a, button, [role="button"]')
+      if (!control || control.matches(':disabled, [aria-disabled="true"]')) return
+      if (control.closest('[data-no-voxel]')) return
+
+      const burst = document.createElement('span')
+      burst.className = 'azurex-voxel-burst'
+      burst.setAttribute('aria-hidden', 'true')
+      burst.style.left = `${event.clientX}px`
+      burst.style.top = `${event.clientY}px`
+
+      const shades = ['blue', 'ice', 'deep']
+      for (let index = 0; index < 8; index += 1) {
+        const voxel = document.createElement('span')
+        const angle = (Math.PI * 2 * index) / 8 + (index % 2 ? 0.18 : 0)
+        const distance = 22 + ((index * 13) % 19)
+        voxel.className = `azurex-voxel azurex-voxel-${shades[index % shades.length]}`
+        voxel.style.setProperty('--voxel-x', `${Math.cos(angle) * distance}px`)
+        voxel.style.setProperty('--voxel-y', `${Math.sin(angle) * distance - 8}px`)
+        voxel.style.setProperty('--voxel-spin', `${index % 2 ? 135 : -135}deg`)
+        voxel.addEventListener('animationend', () => {
+          voxel.remove()
+          if (!burst.childElementCount) burst.remove()
+        }, { once: true })
+        burst.appendChild(voxel)
+      }
+
+      field.appendChild(burst)
+    }
+
+    document.addEventListener('click', handleAction, true)
+    return () => document.removeEventListener('click', handleAction, true)
+  }, [])
+
   // Pause decorative CSS motion while this tab is in the background.
   useEffect(() => {
     const root = document.documentElement
