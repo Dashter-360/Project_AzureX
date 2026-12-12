@@ -6699,3 +6699,28 @@ button:active:not(:disabled),
     display: none !important;
   }
 }
+
+
+/* HERO HEADING — prevent the blue legacy line from clipping or looking shaded */
+.hero-content h1 {
+  line-height: 1;
+  text-shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+}
+
+.hero-content h1 > span:first-of-type {
+  display: inline-block;
+  padding: 0.035em 0 0.085em;
+  margin-bottom: -0.085em;
+  line-height: 1.04;
+  vertical-align: baseline;
+  background: linear-gradient(180deg, #79d8ff 0%, #38bdf8 55%, #20a8e8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.14));
+}
+
+.hero-content h1 .accent {
+  text-shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+}
