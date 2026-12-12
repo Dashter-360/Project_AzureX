@@ -7263,7 +7263,7 @@ button:active:not(:disabled),
   --azurex-magnetic-y: 0px;
   translate: var(--azurex-magnetic-x) var(--azurex-magnetic-y);
   transition:
-    translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
     background-color 300ms ease,
     border-color 300ms ease,
@@ -7273,7 +7273,7 @@ button:active:not(:disabled),
 
 .azurex-magnetic-active {
   transition:
-    translate 90ms ease-out,
+    translate 180ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
     background-color 300ms ease,
     border-color 300ms ease,
