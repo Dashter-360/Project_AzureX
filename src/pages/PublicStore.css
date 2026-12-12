@@ -857,3 +857,53 @@
     padding-left: 11px;
   }
 }
+
+
+
+/* AZUREX STORE — consistent filter/search sizing and card alignment */
+.public-store-toolbar,
+.public-store-categories {
+  min-width: 0;
+}
+.public-store-toolbar > *,
+.public-store-toolbar input,
+.public-store-toolbar select,
+.public-store-toolbar button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.public-store-toolbar input,
+.public-store-toolbar select {
+  min-height: 44px;
+}
+.public-store-grid {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+.public-store-grid > *,
+.public-store-card {
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+}
+.public-store-card-content {
+  min-width: 0;
+}
+.public-store-card-content h3,
+.public-store-card-content p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .public-store-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .public-store-toolbar input,
+  .public-store-toolbar select,
+  .public-store-toolbar button {
+    width: 100%;
+  }
+}
+
