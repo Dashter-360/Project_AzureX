@@ -7974,3 +7974,39 @@ html.azurex-page-hidden *::after {
 .nav-links a.azurex-section-current::after {
   transform: scaleX(1);
 }
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.1
+   Restrained announcement reader entrance
+   ========================================= */
+
+@keyframes azurexAnnouncementBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes azurexAnnouncementCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.public-announcement-modal {
+  animation: azurexAnnouncementBackdropIn 160ms ease-out both;
+}
+
+.public-announcement-modal-card {
+  animation: azurexAnnouncementCardIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-announcement-modal,
+  .public-announcement-modal-card {
+    animation: none !important;
+  }
+}
