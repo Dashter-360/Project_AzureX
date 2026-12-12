@@ -120,6 +120,45 @@ export default function AzurexParticleField() {
   }, [])
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    if (reducedMotion.matches || !finePointer.matches) return
+
+    const cards = document.querySelectorAll<HTMLElement>([
+      '.public-announcement-card',
+      '.live-status-card',
+      '.connection-card',
+      '.guide-item',
+      '.smp-feature-card',
+    ].join(','))
+
+    const cleanups: Array<() => void> = []
+
+    cards.forEach((card) => {
+      const handleMove = (event: PointerEvent) => {
+        const rect = card.getBoundingClientRect()
+        card.style.setProperty('--azurex-spotlight-x', `${event.clientX - rect.left}px`)
+        card.style.setProperty('--azurex-spotlight-y', `${event.clientY - rect.top}px`)
+        card.classList.add('azurex-spotlight-active')
+      }
+
+      const handleLeave = () => card.classList.remove('azurex-spotlight-active')
+
+      card.addEventListener('pointermove', handleMove, { passive: true })
+      card.addEventListener('pointerleave', handleLeave, { passive: true })
+      cleanups.push(() => {
+        card.removeEventListener('pointermove', handleMove)
+        card.removeEventListener('pointerleave', handleLeave)
+        card.classList.remove('azurex-spotlight-active')
+        card.style.removeProperty('--azurex-spotlight-x')
+        card.style.removeProperty('--azurex-spotlight-y')
+      })
+    })
+
+    return () => cleanups.forEach((cleanup) => cleanup())
+  }, [])
+
+  useEffect(() => {
     const field = fieldRef.current
     if (!field) return
 
