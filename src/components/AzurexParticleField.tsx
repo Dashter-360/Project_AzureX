@@ -644,6 +644,57 @@ export default function AzurexParticleField() {
   }, [])
 
 
+  // Keep the homepage section link in sync with the section currently being read.
+  useEffect(() => {
+    const nav = document.querySelector<HTMLElement>('.nav-links')
+    if (!nav || !('IntersectionObserver' in window)) return
+
+    const sectionIds = ['home', 'smp', 'announcements', 'connect', 'status', 'about', 'community']
+    const links = new Map<string, HTMLAnchorElement>()
+
+    sectionIds.forEach((id) => {
+      const link = nav.querySelector<HTMLAnchorElement>(`a[href="#${id}"]`)
+      const section = document.getElementById(id)
+      if (link && section) links.set(id, link)
+    })
+
+    if (!links.size) return
+
+    const clearActiveLink = () => {
+      links.forEach((link) => {
+        link.classList.remove('azurex-section-current')
+        link.removeAttribute('aria-current')
+      })
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (!visibleSections.length) return
+
+        clearActiveLink()
+        const activeId = (visibleSections[0].target as HTMLElement).id
+        const activeLink = links.get(activeId)
+        activeLink?.classList.add('azurex-section-current')
+        activeLink?.setAttribute('aria-current', 'location')
+      },
+      { threshold: [0.1, 0.25, 0.5], rootMargin: '-28% 0px -58% 0px' },
+    )
+
+    links.forEach((_, id) => {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    })
+
+    return () => {
+      observer.disconnect()
+      clearActiveLink()
+    }
+  }, [])
+
   return (
     <div ref={fieldRef} className="azurex-particle-field" aria-hidden="true">
       <span className="azurex-scroll-progress" />
