@@ -7174,3 +7174,73 @@ button:active:not(:disabled),
     transform: none !important;
   }
 }
+
+/* =========================================
+   AZUREX MOTION SYSTEM — SECTION FLOW
+   Subtle moving light at section boundaries
+   ========================================= */
+
+.azurex-flow-host {
+  position: relative;
+}
+
+.azurex-section-flow {
+  position: absolute;
+  z-index: 4;
+  left: -42%;
+  bottom: 0;
+  display: block;
+  width: 42%;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.18) 22%,
+    rgba(125, 211, 252, 0.95) 50%,
+    rgba(37, 99, 235, 0.5) 76%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.8));
+  will-change: transform, opacity;
+}
+
+.azurex-flow-active .azurex-section-flow {
+  opacity: 0.9;
+  animation: azurexSectionFlow 5.8s linear infinite;
+}
+
+.azurex-flow-host:nth-of-type(odd) .azurex-section-flow {
+  animation-delay: -2.9s;
+}
+
+@keyframes azurexSectionFlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(340%, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .azurex-section-flow {
+    width: 58%;
+    left: -58%;
+    height: 1.5px;
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.65));
+  }
+
+  .azurex-flow-active .azurex-section-flow {
+    animation-duration: 8s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-section-flow {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
