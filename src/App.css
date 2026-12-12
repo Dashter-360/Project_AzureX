@@ -7246,3 +7246,54 @@ button:active:not(:disabled),
   }
 }
 
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 5.3
+   Subtle magnetic response for primary actions
+   ========================================= */
+
+.primary-button,
+.secondary-button,
+.nav-button,
+.hero-ip-button,
+.connection-main-button,
+.smp-feature-link {
+  --azurex-magnetic-x: 0px;
+  --azurex-magnetic-y: 0px;
+  translate: var(--azurex-magnetic-x) var(--azurex-magnetic-y);
+  transition:
+    translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.azurex-magnetic-active {
+  transition: translate 90ms ease-out;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .primary-button,
+  .secondary-button,
+  .nav-button,
+  .hero-ip-button,
+  .connection-main-button,
+  .smp-feature-link {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button,
+  .secondary-button,
+  .nav-button,
+  .hero-ip-button,
+  .connection-main-button,
+  .smp-feature-link,
+  .azurex-magnetic-active {
+    translate: none !important;
+    transition: none !important;
+  }
+}
