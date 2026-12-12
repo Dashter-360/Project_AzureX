@@ -16,7 +16,6 @@ export default function AzurexParticleField() {
     let frame = 0
     let pointerX = 0
     let pointerY = 0
-    let scrollY = 0
 
     const applyParallax = () => {
       const rect = hero.getBoundingClientRect()
