@@ -59,6 +59,9 @@ export default function AzurexParticleField() {
 
   return (
     <div ref={fieldRef} className="azurex-particle-field" aria-hidden="true">
+      <span className="azurex-energy-trail" />
+      <span className="azurex-energy-wave azurex-energy-wave-one" />
+      <span className="azurex-energy-wave azurex-energy-wave-two" />
       {Array.from({ length: PARTICLE_COUNT }, (_, index) => {
         const x = (index * 37 + 11) % 100
         const y = (index * 53 + 7) % 100
