@@ -6582,7 +6582,7 @@ button:active:not(:disabled),
 
 
 /* =========================================
-   AZUREX MOTION SYSTEM — PHASE 3 PARTICLES
+   AZUREX MOTION SYSTEM — PHASE 3.2 ENERGY
    ========================================= */
 
 .azurex-particle-field {
@@ -6593,6 +6593,47 @@ button:active:not(:disabled),
   pointer-events: none;
   contain: strict;
   opacity: 0.58;
+  --pointer-x: -500px;
+  --pointer-y: -500px;
+  transition: opacity 450ms ease;
+}
+
+.azurex-particle-field::before,
+.azurex-particle-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.azurex-particle-field::before {
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--pointer-x) var(--pointer-y),
+    rgba(56, 189, 248, 0.16),
+    rgba(56, 189, 248, 0.055) 38%,
+    transparent 72%
+  );
+  transition: opacity 350ms ease;
+}
+
+.azurex-particle-field.is-pointer-active::before {
+  opacity: 1;
+}
+
+.azurex-particle-field::after {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(56, 189, 248, 0.075),
+    transparent 62%
+  );
+  animation: azurexAmbientPulse 9s ease-in-out infinite;
+}
+
+.azurex-particle-field.is-hero-active::after {
+  animation-duration: 6.5s;
+  opacity: 0.9;
 }
 
 .azurex-particle {
@@ -6632,12 +6673,23 @@ button:active:not(:disabled),
   }
 }
 
+@keyframes azurexAmbientPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.18; }
+  50% { transform: scale(1.08); opacity: 0.82; }
+}
+
 @media (max-width: 650px) {
   .azurex-particle-field {
     opacity: 0.38;
   }
 
   .azurex-particle:nth-child(3n) {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .azurex-particle-field::before {
     display: none;
   }
 }
