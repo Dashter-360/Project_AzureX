@@ -163,3 +163,86 @@
   }
 }
 
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.8
+   Event action button feedback
+   ========================================= */
+
+.public-events-featured-content > button,
+.public-event-card-actions button,
+.public-event-message button,
+.public-events-message button,
+.public-events-community > a,
+.public-event-modal-actions button,
+.public-event-modal-actions a,
+.public-event-modal-close {
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    box-shadow 280ms ease,
+    filter 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-events-featured-content > button:hover,
+  .public-events-community > a:hover,
+  .public-event-modal-actions a:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 7px 20px rgba(56, 189, 248, 0.16);
+  }
+
+  .public-event-card-actions button:hover,
+  .public-event-modal-actions button:hover {
+    color: #e2f7ff;
+    border-color: rgba(125, 211, 252, 0.58);
+    background-color: rgba(56, 189, 248, 0.1);
+  }
+
+  .public-event-modal-close:hover {
+    transform: rotate(90deg);
+    border-color: rgba(125, 211, 252, 0.65);
+    background: #123047;
+    color: #7dd3fc;
+  }
+}
+
+.public-events-featured-content > button:active,
+.public-event-card-actions button:active,
+.public-events-community > a:active,
+.public-event-modal-actions button:active,
+.public-event-modal-actions a:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.public-event-modal-close:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-events-featured-content > button,
+  .public-event-card-actions button,
+  .public-events-message button,
+  .public-events-community > a,
+  .public-event-modal-actions button,
+  .public-event-modal-actions a,
+  .public-event-modal-close {
+    transition: none !important;
+  }
+
+  .public-events-featured-content > button:hover,
+  .public-events-community > a:hover,
+  .public-event-modal-actions a:hover,
+  .public-event-modal-close:hover,
+  .public-events-featured-content > button:active,
+  .public-event-card-actions button:active,
+  .public-events-community > a:active,
+  .public-event-modal-actions button:active,
+  .public-event-modal-actions a:active,
+  .public-event-modal-close:active {
+    transform: none !important;
+  }
+}
+
