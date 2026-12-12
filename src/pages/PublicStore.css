@@ -688,3 +688,172 @@
   }
 }
 
+
+
+/* =========================================
+   AZUREX MOBILE OPTIMIZATION — STORE PASS
+   ========================================= */
+@media (max-width: 768px) {
+  .public-store-content {
+    width: 100%;
+    padding: 48px 18px 72px;
+  }
+
+  .public-store-toolbar {
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .public-store-toolbar h2 {
+    font-size: clamp(21px, 4vw, 25px);
+  }
+
+  .public-store-toolbar input {
+    min-height: 46px;
+  }
+
+  .public-store-categories {
+    gap: 8px;
+    margin-bottom: 25px;
+  }
+
+  .public-store-categories button {
+    min-height: 42px;
+    padding: 10px 13px;
+  }
+
+  .public-store-grid,
+  .public-store-skeleton-grid {
+    gap: 16px;
+  }
+
+  .public-store-card-content {
+    padding: 18px;
+  }
+
+  .public-store-page.is-cart-page .public-store-content {
+    width: calc(100% - 28px);
+    margin: 22px auto 55px;
+    padding: 0;
+  }
+
+  .public-store-page.is-cart-page .store-cart-section {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .public-store-header {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .public-store-brand img {
+    width: 120px;
+    max-height: 46px;
+  }
+
+  .public-store-header nav {
+    order: 3;
+    justify-content: center;
+    gap: 12px 18px;
+    padding: 8px 0 2px;
+  }
+
+  .public-store-header nav a {
+    font-size: 11px;
+  }
+
+  .public-store-join {
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .public-store-hero {
+    padding: 65px 18px 55px;
+  }
+
+  .public-store-hero h1 {
+    font-size: clamp(36px, 10vw, 52px);
+    letter-spacing: -1.2px;
+  }
+
+  .public-store-hero p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .public-store-content {
+    padding: 38px 14px 58px;
+  }
+
+  .public-store-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 22px;
+  }
+
+  .public-store-toolbar input {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+  }
+
+  .public-store-grid,
+  .public-store-skeleton-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .public-store-image {
+    height: 205px;
+  }
+
+  .public-store-card-content {
+    padding: 17px;
+  }
+
+  .public-store-product-button {
+    min-height: 44px;
+  }
+
+  .public-store-page.is-cart-page .public-store-content {
+    width: calc(100% - 22px);
+    margin: 16px auto 40px;
+  }
+
+  .public-store-page.is-cart-page .store-cart-section {
+    padding: 19px 14px;
+    border-radius: 12px;
+  }
+
+  .public-store-page.is-cart-page .store-cart-heading {
+    padding-bottom: 16px;
+  }
+
+  .public-store-page.is-cart-page .store-cart-item {
+    padding: 17px 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .public-store-header {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .public-store-brand img {
+    width: 105px;
+  }
+
+  .public-store-hero {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .public-store-content {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+}
