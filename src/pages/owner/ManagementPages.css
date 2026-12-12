@@ -109,3 +109,47 @@
     text-align: left;
   }
 }
+
+
+
+/* AZUREX MANAGEMENT — consistent search/filter control dimensions */
+.management-toolbar {
+  min-width: 0;
+  align-items: stretch;
+}
+.management-search,
+.management-toolbar select {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+.management-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+}
+.management-toolbar select {
+  width: min(100%, 240px);
+}
+.management-player-layout,
+.management-settings-grid {
+  min-width: 0;
+}
+.management-settings-grid > *,
+.management-settings-card,
+.management-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .management-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .management-toolbar select {
+    width: 100%;
+  }
+}
+
