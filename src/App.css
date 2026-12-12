@@ -6850,3 +6850,67 @@ button:active:not(:disabled),
     animation: none !important;
   }
 }
+
+
+/* PHASE 4.1 — layered hero parallax */
+.hero-section::before {
+  transform: translate3d(
+    var(--hero-pointer-x, 0px),
+    calc(var(--hero-pointer-y, 0px) + var(--hero-scroll-y, 0px)),
+    0
+  ) scale(1.08);
+  animation: azurexHeroParallaxDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes azurexHeroParallaxDrift {
+  0% {
+    transform: translate3d(
+      var(--hero-pointer-x, 0px),
+      calc(var(--hero-pointer-y, 0px) + var(--hero-scroll-y, 0px)),
+      0
+    ) scale(1.045);
+  }
+  100% {
+    transform: translate3d(
+      calc(var(--hero-pointer-x, 0px) - 10px),
+      calc(var(--hero-pointer-y, 0px) + var(--hero-scroll-y, 0px) + 7px),
+      0
+    ) scale(1.09);
+  }
+}
+
+.hero-grid {
+  transform: translate3d(
+    calc(var(--hero-pointer-x, 0px) * -.28),
+    calc(var(--hero-pointer-y, 0px) * -.28),
+    0
+  );
+  transition: transform 450ms ease-out;
+}
+
+.hero-content {
+  translate: var(--hero-content-x, 0px) var(--hero-content-y, 0px);
+  transition: translate 450ms ease-out;
+}
+
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .hero-section::before {
+    transform: translate3d(0, var(--hero-scroll-y, 0px), 0) scale(1.06);
+  }
+
+  .hero-content {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::before,
+  .hero-grid,
+  .hero-content {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    transform: none !important;
+  }
+}
