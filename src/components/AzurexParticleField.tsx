@@ -405,10 +405,10 @@ export default function AzurexParticleField() {
     const handlePointerMove = (event: PointerEvent) => {
       const dx = event.clientX - lastX
       const dy = event.clientY - lastY
-      if (hasPosition && dx * dx + dy * dy < 32 * 32) return
+      if (hasPosition && dx * dx + dy * dy < 16 * 16) return
 
       const now = performance.now()
-      if (now - lastSpawn < 55) return
+      if (now - lastSpawn < 32) return
 
       lastX = event.clientX
       lastY = event.clientY
