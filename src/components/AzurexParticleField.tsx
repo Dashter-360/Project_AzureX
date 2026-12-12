@@ -594,6 +594,36 @@ export default function AzurexParticleField() {
     return () => cleanups.forEach((cleanup) => cleanup())
   }, [])
 
+  // Global reading progress line tracks how far the visitor has scrolled.
+  useEffect(() => {
+    const field = fieldRef.current
+    if (!field) return
+
+    let frame = 0
+    const updateProgress = () => {
+      const root = document.documentElement
+      const scrollableHeight = Math.max(root.scrollHeight - window.innerHeight, 0)
+      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
+      field.style.setProperty('--azurex-scroll-progress', String(Math.max(0, Math.min(1, progress))))
+      frame = 0
+    }
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateProgress)
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate, { passive: true })
+    updateProgress()
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      if (frame) window.cancelAnimationFrame(frame)
+      field.style.removeProperty('--azurex-scroll-progress')
+    }
+  }, [])
+
   // Pause decorative CSS motion while this tab is in the background.
   useEffect(() => {
     const root = document.documentElement
@@ -616,6 +646,7 @@ export default function AzurexParticleField() {
 
   return (
     <div ref={fieldRef} className="azurex-particle-field" aria-hidden="true">
+      <span className="azurex-scroll-progress" />
       <span className="azurex-energy-trail" />
       <span className="azurex-energy-wave azurex-energy-wave-one" />
       <span className="azurex-energy-wave azurex-energy-wave-two" />
