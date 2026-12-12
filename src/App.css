@@ -6914,3 +6914,42 @@ button:active:not(:disabled),
     transform: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 4.2
+   Homepage scroll reveals and staggered content
+   ========================================= */
+
+.azurex-scroll-reveal {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 680ms var(--azurex-ease),
+    translate 680ms var(--azurex-ease);
+  transition-delay: calc(var(--azurex-reveal-index, 0) * 85ms);
+  will-change: opacity, translate;
+}
+
+.azurex-scroll-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 650px) {
+  .azurex-scroll-reveal {
+    translate: 0 18px;
+    transition-duration: 560ms;
+    transition-delay: calc(var(--azurex-reveal-index, 0) * 55ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-scroll-reveal,
+  .azurex-scroll-reveal.is-visible {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
