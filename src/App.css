@@ -7879,3 +7879,39 @@ html.azurex-page-hidden *::after {
     animation: none !important;
   }
 }
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.8
+   Slim global scroll progress indicator
+   ========================================= */
+
+.azurex-scroll-progress {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(var(--azurex-scroll-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 58%, #bae6fd 100%);
+  box-shadow: 0 0 7px rgba(56, 189, 248, 0.55);
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+
+@media (max-width: 650px) {
+  .azurex-scroll-progress {
+    height: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-scroll-progress {
+    transition: none;
+    box-shadow: none;
+  }
+}
