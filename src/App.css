@@ -8136,3 +8136,42 @@ html.azurex-page-hidden *::after {
     transform: none !important;
   }
 }
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.14
+   Smooth, consistent form-control feedback
+   ========================================= */
+
+:where(input, select, textarea) {
+  transition:
+    border-color 260ms ease,
+    background-color 260ms ease,
+    color 220ms ease,
+    box-shadow 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    outline-color 220ms ease;
+}
+
+:where(input, select, textarea):focus {
+  outline-color: rgba(125, 211, 252, 0.72);
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  transition: accent-color 220ms ease, filter 220ms ease;
+}
+
+:where(input[type="checkbox"], input[type="radio"]):active {
+  filter: brightness(1.2);
+}
+
+:where(select):disabled,
+:where(input, textarea):disabled {
+  transition: opacity 220ms ease, border-color 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(input, select, textarea),
+  :where(input[type="checkbox"], input[type="radio"]) {
+    transition: none !important;
+  }
+}
+
