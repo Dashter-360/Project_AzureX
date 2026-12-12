@@ -8175,3 +8175,33 @@ html.azurex-page-hidden *::after {
   }
 }
 
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.15
+   Restrained data-table row feedback
+   ========================================= */
+
+:where(table) tbody tr {
+  transition: background-color 220ms ease;
+}
+
+:where(table) tbody tr > td {
+  transition: border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(table) tbody tr:hover {
+    background-color: rgba(56, 189, 248, 0.045);
+  }
+}
+
+:where(table) tbody tr:focus-within {
+  background-color: rgba(56, 189, 248, 0.055);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(table) tbody tr,
+  :where(table) tbody tr > td {
+    transition: none !important;
+  }
+}
+
