@@ -8426,3 +8426,4 @@ html.azurex-page-hidden *::after {
   min-width: 0;
 }
 
+\n.public-announcement-excerpt.rich-content { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }\n
