@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { supabase } from '../../lib/supabase'
+import RichTextEditor from '../../components/RichTextEditor'
+import RichContent from '../../components/RichContent'
 import './Owner.css'
 
 type Announcement = {
@@ -444,15 +446,12 @@ const confirmDelete = async () => {
           </select>
 
           <label htmlFor="announcement-content">Content</label>
-          <textarea
-            id="announcement-content"
+          <RichTextEditor
             value={form.content}
-            onChange={(event) =>
-              setForm({ ...form, content: event.target.value })
-            }
+            onChange={(value) => setForm((current) => ({ ...current, content: value }))}
+            bucket={BUCKET}
+            minHeight={240}
             placeholder="Write your announcement..."
-            rows={6}
-            required
           />
 
           <div className="announcements-image-field">
@@ -597,9 +596,7 @@ const confirmDelete = async () => {
                       </span>
                     </div>
 
-                    <p className="announcements-content">
-                      {announcement.content}
-                    </p>
+                    <RichContent html={announcement.content} className="announcements-content" />
 
                     <div className="announcements-item-footer">
                       <small>
