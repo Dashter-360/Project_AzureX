@@ -83,7 +83,7 @@ export default function RichTextEditor({
     setError('')
     try {
       const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]/g, '-')
-      const path = `rich-content/${crypto.randomUUID()}-${safeName}`
+      const path = `${crypto.randomUUID()}-${safeName}`
       const { error: uploadError } = await supabase.storage.from(bucket).upload(path, file, {
         cacheControl: '3600',
         upsert: false,
@@ -104,7 +104,7 @@ export default function RichTextEditor({
 
   return (
     <div className={`rich-editor ${disabled ? 'rich-editor-disabled' : ''}`}>
-      <div className="rich-editor-toolbar" role="toolbar" aria-label="Text formatting">
+      <div className="rich-editor-toolbar" role="toolbar" aria-label="Text formatting" onMouseDown={(event) => { if ((event.target as HTMLElement).closest("button")) event.preventDefault() }}>
         <button type="button" onClick={() => runCommand('bold')} disabled={disabled} aria-label="Bold"><strong>B</strong></button>
         <button type="button" onClick={() => runCommand('italic')} disabled={disabled} aria-label="Italic"><em>I</em></button>
         <button type="button" onClick={() => runCommand('underline')} disabled={disabled} aria-label="Underline"><u>U</u></button>
