@@ -19,6 +19,7 @@ import DiscountsManager from './pages/owner/DiscountsManager'
 import PlayersManager from './pages/owner/PlayersManager'
 import SettingsManager from './pages/owner/SettingsManager'
 import AzurexParticleField from './components/AzurexParticleField'
+import RichContent from './components/RichContent'
 
 const SERVER_ADDRESS = 'azurex.site'
 const JAVA_PORT = '4013'
@@ -606,11 +607,7 @@ useEffect(() => {
                   </div>
 
                   <h3>{announcement.title}</h3>
-                  <p>
-                    {announcement.content.length > 150
-                      ? `${announcement.content.slice(0, 150).trim()}…`
-                      : announcement.content}
-                  </p>
+                  <RichContent html={announcement.content} className="public-announcement-excerpt" />
 
                   <button
                     type="button"
