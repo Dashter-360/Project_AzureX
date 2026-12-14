@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import RichTextEditor from '../../components/RichTextEditor'
 import RichContent from '../../components/RichContent'
+import { richTextToPlainText } from '../../lib/richContent'
 import './Owner.css'
 
 type EventRecord = {
