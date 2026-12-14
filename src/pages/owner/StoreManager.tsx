@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
+import RichTextEditor from '../../components/RichTextEditor'
+import RichContent from '../../components/RichContent'
 import './Owner.css'
 
 type Currency = 'LKR' | 'USD' | 'EUR' | 'GBP' | 'INR' | 'AUD' | 'CAD'
@@ -1061,12 +1063,11 @@ Membership benefits are activated after payment verification by the AzureX team.
 
             <label>
               Description
-              <textarea
+              <RichTextEditor
                 value={form.description}
-                onChange={(event) =>
-                  updateField('description', event.target.value)
-                }
-                rows={20}
+                onChange={(value) => updateField('description', value)}
+                bucket="store-products"
+                minHeight={260}
                 placeholder="Describe what the player receives..."
               />
             </label>
@@ -1194,9 +1195,11 @@ Membership benefits are activated after payment verification by the AzureX team.
                       </div>
 
                       <p>{product.category}</p>
-                      <p className="store-product-description">
-                        {product.description || 'No description provided.'}
-                      </p>
+                      <div className="store-product-description">
+                        {product.description
+                          ? <RichContent html={product.description} />
+                          : 'No description provided.'}
+                      </div>
 
                       <p className="store-product-stock">
                         {product.is_unlimited_stock
