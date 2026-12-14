@@ -1086,3 +1086,125 @@
     height: 105px !important;
   }
 }
+
+
+/* MOBILE MEMBERSHIPS — three compact columns without breaking words.
+   Scoped only to the membership showcase; regular store products are untouched. */
+@media (max-width: 600px) {
+  .public-store-memberships .public-store-membership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    align-items: stretch;
+  }
+
+  .public-store-memberships .public-store-membership-card {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .public-store-memberships .public-store-membership-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 7px;
+    font-size: 7px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .public-store-memberships .public-store-membership-card img,
+  .public-store-memberships .public-store-membership-placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .public-store-memberships .public-store-membership-card-content {
+    min-width: 0;
+    padding: 8px;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .public-store-memberships .public-store-membership-card-content h3 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.25;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .public-store-memberships .public-store-membership-card-content p {
+    font-size: 9px;
+    line-height: 1.4;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .public-store-memberships .public-store-membership-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 5px;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .public-store-memberships .public-store-membership-price strong {
+    font-size: 10px;
+  }
+
+  .public-store-memberships .public-store-membership-card-content ul {
+    padding-left: 13px;
+    font-size: 8px;
+    line-height: 1.4;
+  }
+
+  .public-store-memberships .public-store-membership-card-content li {
+    margin: 3px 0;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .public-store-memberships .store-add-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 7px 4px;
+    font-size: 8px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .public-store-memberships .public-store-membership-grid {
+    gap: 6px;
+  }
+
+  .public-store-memberships .public-store-membership-card-content {
+    padding: 6px;
+  }
+
+  .public-store-memberships .public-store-membership-card-content h3 {
+    font-size: 11px;
+  }
+
+  .public-store-memberships .public-store-membership-card-content p {
+    font-size: 8px;
+  }
+}
