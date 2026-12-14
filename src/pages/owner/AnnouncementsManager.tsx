@@ -201,7 +201,7 @@ export default function AnnouncementsManager() {
       updated_at: new Date().toISOString(),
     }
 
-    if (!values.title || !values.content) {
+    if (!values.title || !richTextToPlainText(values.content)) {
       setError('Please enter both a title and announcement content.')
       setSaving(false)
       return
