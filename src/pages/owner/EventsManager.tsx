@@ -210,7 +210,7 @@ export default function EventsManager() {
 
     const title = form.title.trim()
     const description = form.description.trim()
-    if (!title || !description || !form.start_at) {
+    if (!title || !richTextToPlainText(description) || !form.start_at) {
       setError('Enter an event title, description and start date/time.')
       setSaving(false)
       return
