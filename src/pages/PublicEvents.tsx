@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import RichContent from '../components/RichContent'
 import './PublicEvents.css'
 
 type PublicEvent = {
@@ -124,7 +125,7 @@ export default function PublicEvents() {
     const search = searchTerm.trim().toLowerCase()
     const filtered = activeEvents.filter((event) => {
       const matchesSearch = !search || [event.title, event.description, event.location || '', event.event_type]
-        .some((value) => value.toLowerCase().includes(search))
+        .some((value) => value.replace(/<[^>]*>/g, ' ').toLowerCase().includes(search))
       const matchesType = typeFilter === 'all' || event.event_type === typeFilter
       const status = getStatus(event, now)
       const matchesStatus = statusFilter === 'all' || status.toLowerCase() === statusFilter
@@ -177,7 +178,7 @@ export default function PublicEvents() {
   function addToCalendar(event: PublicEvent) {
     const start = calendarDate(event.start_at)
     const end = calendarDate(event.end_at || new Date(new Date(event.start_at).getTime() + 60 * 60 * 1000).toISOString())
-    const description = escapeCalendarText(event.description)
+    const description = escapeCalendarText(event.description.replace(/<[^>]*>/g, ' '))
     const location = escapeCalendarText(event.location || 'AzureX Minecraft Server')
     const title = escapeCalendarText(event.title)
     const calendar = [
@@ -223,7 +224,7 @@ export default function PublicEvents() {
         <div className="public-event-card-content">
           <span className="public-event-type">{event.event_type.replace(/_/g, ' ')}</span>
           <h3>{event.title}</h3>
-          <p>{event.description.length > 180 ? `${event.description.slice(0, 180).trim()}…` : event.description}</p>
+          <RichContent html={event.description} className="public-event-card-description" />
           <div className="public-event-meta">
             <span>◷ {formatDate(event.start_at, 'short')}</span>
             {event.location && <span>⌖ {event.location}</span>}
@@ -265,7 +266,7 @@ export default function PublicEvents() {
             <span className="public-event-featured-label">{getStatus(featuredEvent, now) === 'LIVE' ? 'HAPPENING NOW' : 'DON’T MISS OUT'}</span>
             <span className="public-event-type">{featuredEvent.event_type.replace(/_/g, ' ')}</span>
             <h2>{featuredEvent.title}</h2>
-            <p>{featuredEvent.description.length > 230 ? `${featuredEvent.description.slice(0, 230).trim()}…` : featuredEvent.description}</p>
+            <RichContent html={featuredEvent.description} className="public-event-featured-description" />
             <div className="public-event-meta"><span>◷ {formatDate(featuredEvent.start_at, 'short')}</span>{featuredEvent.location && <span>⌖ {featuredEvent.location}</span>}</div>
             <button type="button" onClick={() => openEvent(featuredEvent)}>EXPLORE EVENT ↗</button>
           </div>
@@ -336,7 +337,7 @@ export default function PublicEvents() {
             <h2 id="public-event-title">{selectedEvent.title}</h2>
             <div className="public-event-detail-meta"><div><small>STARTS</small><strong>{formatDate(selectedEvent.start_at)}</strong></div>{selectedEvent.end_at && <div><small>ENDS</small><strong>{formatDate(selectedEvent.end_at)}</strong></div>}<div><small>LOCATION / MODE</small><strong>{selectedEvent.location || 'AzureX Minecraft Server'}</strong></div></div>
             {getStatus(selectedEvent, now) === 'UPCOMING' && <div className="public-event-modal-countdown"><span>EVENT STARTS IN</span><div>{(() => { const countdown = getCountdown(selectedEvent.start_at, now); return <><strong>{countdown.days}<small> DAYS</small></strong><strong>{String(countdown.hours).padStart(2, '0')}<small> HRS</small></strong><strong>{String(countdown.minutes).padStart(2, '0')}<small> MIN</small></strong><strong>{String(countdown.seconds).padStart(2, '0')}<small> SEC</small></strong></> })()}</div></div>}
-            <div className="public-event-description"><h3>ABOUT THIS EVENT</h3><p>{selectedEvent.description}</p></div>
+            <div className="public-event-description"><h3>ABOUT THIS EVENT</h3><RichContent html={selectedEvent.description} /></div>
             <div className="public-event-modal-actions"><button type="button" onClick={() => addToCalendar(selectedEvent)}>＋ ADD TO CALENDAR</button><button type="button" onClick={() => void shareEvent(selectedEvent)}>↗ SHARE EVENT</button><a href="https://discord.gg/x9XwUvFMkd" target="_blank" rel="noreferrer">JOIN DISCORD ↗</a></div>
           </div>
         </article>
