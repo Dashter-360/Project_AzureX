@@ -2,6 +2,9 @@
 import { useEffect, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { supabase } from '../../lib/supabase'
+import RichTextEditor from '../../components/RichTextEditor'
+import RichContent from '../../components/RichContent'
+import { richTextToPlainText } from '../../lib/richContent'
 import './Owner.css'
 
 type Announcement = {
@@ -199,7 +202,7 @@ export default function AnnouncementsManager() {
       updated_at: new Date().toISOString(),
     }
 
-    if (!values.title || !values.content) {
+    if (!values.title || !richTextToPlainText(values.content)) {
       setError('Please enter both a title and announcement content.')
       setSaving(false)
       return
@@ -444,15 +447,12 @@ const confirmDelete = async () => {
           </select>
 
           <label htmlFor="announcement-content">Content</label>
-          <textarea
-            id="announcement-content"
+          <RichTextEditor
             value={form.content}
-            onChange={(event) =>
-              setForm({ ...form, content: event.target.value })
-            }
+            onChange={(value) => setForm((current) => ({ ...current, content: value }))}
+            bucket={BUCKET}
+            minHeight={240}
             placeholder="Write your announcement..."
-            rows={6}
-            required
           />
 
           <div className="announcements-image-field">
@@ -597,9 +597,7 @@ const confirmDelete = async () => {
                       </span>
                     </div>
 
-                    <p className="announcements-content">
-                      {announcement.content}
-                    </p>
+                    <RichContent html={announcement.content} className="announcements-content" />
 
                     <div className="announcements-item-footer">
                       <small>

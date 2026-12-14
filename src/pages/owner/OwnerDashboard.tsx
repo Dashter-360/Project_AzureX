@@ -124,8 +124,8 @@ export default function OwnerDashboard() {
           <p className="owner-dashboard-eyebrow">MANAGEMENT PANEL</p>
           <h2>Your AzureX dashboard is ready.</h2>
           <p>
-            Use the navigation menu to manage your store, announcements,
-            events, and players. We'll activate each section step by step.
+            Your management workspace is ready. Monitor store activity, organize events,
+            publish updates, review player activity, and configure your owner account.
           </p>
         </div>
 
@@ -138,34 +138,46 @@ export default function OwnerDashboard() {
             <p>Manage products, prices, stock, and orders.</p>
           </Link>
 
-          <Link to="/owner/announcements" className="owner-management-card">
+          <Link to="/owner/orders" className="owner-management-card">
             <span>02</span>
+            <h3>Orders</h3>
+            <p>Review payments, receipts, and customer purchases.</p>
+          </Link>
+
+          <Link to="/owner/announcements" className="owner-management-card">
+            <span>03</span>
             <h3>Announcements</h3>
             <p>Create and manage website announcements.</p>
           </Link>
 
           <Link to="/owner/events" className="owner-management-card">
-            <span>03</span>
+            <span>04</span>
             <h3>Events</h3>
             <p>Organize and publish server events.</p>
           </Link>
 
           <Link to="/owner/players" className="owner-management-card">
-            <span>04</span>
+            <span>05</span>
             <h3>Players</h3>
             <p>View and manage player information.</p>
           </Link>
 
           <Link to="/owner/settings" className="owner-management-card">
-            <span>05</span>
+            <span>06</span>
             <h3>Settings</h3>
             <p>Configure your management area.</p>
           </Link>
 
           <Link to="/owner/bank-accounts" className="owner-management-card">
-            <span>06</span>
+            <span>07</span>
             <h3>Bank Accounts</h3>
             <p>Manage bank details and logos displayed during checkout.</p>
+          </Link>
+
+          <Link to="/owner/discounts" className="owner-management-card">
+            <span>08</span>
+            <h3>Discounts</h3>
+            <p>Manage promotional codes and automatic discounts.</p>
           </Link>
         </div>
       </section>

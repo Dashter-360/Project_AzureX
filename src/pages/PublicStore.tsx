@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import RichContent from '../components/RichContent'
+import './PublicStore.css'
 
 type StorePrice = {
   id: string
@@ -874,7 +876,7 @@ export default function PublicStore() {
                     )}
                     <div className="public-store-membership-card-content">
                       <h3>{product.name}</h3>
-                      {product.description && <p>{product.description}</p>}
+                      {product.description && <RichContent html={product.description} className="public-store-product-rich-description" />}
                       <div className="public-store-membership-price">
                         {selectedPrice && discountedPrice !== null ? (
                           <>
@@ -998,11 +1000,19 @@ export default function PublicStore() {
           )}
 
         {loading ? (
-          <div
-            className="public-store-message"
-            role="status"
-          >
-            LOADING STORE...
+          <div className="public-store-skeleton-grid" role="status" aria-label="Loading store products">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div className="public-store-skeleton-card" key={index} aria-hidden="true">
+                <div className="public-store-skeleton-image" />
+                <div className="public-store-skeleton-content">
+                  <span className="public-store-skeleton-line is-title" />
+                  <span className="public-store-skeleton-line" />
+                  <span className="public-store-skeleton-line is-medium" />
+                  <div className="public-store-skeleton-prices"><span /><span /></div>
+                  <span className="public-store-skeleton-button" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : error ? (
           <div
@@ -1083,7 +1093,7 @@ export default function PublicStore() {
                     <h3>{product.name}</h3>
 
                     {product.description && (
-                      <p>{product.description}</p>
+                      <RichContent html={product.description} className="public-store-product-rich-description" />
                     )}
 
                     <div className="public-store-prices">
@@ -1231,7 +1241,7 @@ export default function PublicStore() {
                             <div className="store-cart-product-info">
                               <span className="store-cart-product-category">{currentProduct.category || 'AZUREX STORE'}</span>
                               <strong>{currentProduct.name}</strong>
-                              {currentProduct.description && <p>{currentProduct.description}</p>}
+                              {currentProduct.description && <RichContent html={currentProduct.description} className="store-cart-rich-description" />}
                               <button
                                 type="button"
                                 className="store-cart-remove"

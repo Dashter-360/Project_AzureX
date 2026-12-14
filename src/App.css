@@ -118,7 +118,7 @@ button:disabled {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-image: url('/images/azurex-hero.webp?v=3');
+  background-image: none;
   background-position: center 55%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -6206,3 +6206,2225 @@ button:disabled {
   flex: 1;
   min-width: 220px;
 }
+
+
+/* =========================================
+   AZUREX HOMEPAGE — SMP ERA VISUAL UPGRADE
+   ========================================= */
+.hero-section{min-height:760px;background-position:center 52%;isolation:isolate}
+.hero-section::before{content:"";position:absolute;inset:-3%;z-index:0;background:url('/images/azurex-hero.webp') center 52%/cover no-repeat;animation:azurexHeroDrift 24s ease-in-out infinite alternate;will-change:transform}
+.hero-section .hero-overlay{background:linear-gradient(90deg,rgba(3,11,22,.76) 0%,rgba(3,11,22,.48) 43%,rgba(3,11,22,.12) 100%),linear-gradient(0deg,rgba(3,11,22,.48),transparent 55%)}
+.hero-content{max-width:790px;padding:95px 0 115px}
+.hero-content h1{font-size:clamp(58px,8.1vw,112px);line-height:.91;letter-spacing:-3px;text-shadow:0 10px 45px rgba(0,0,0,.35)}
+.hero-description{max-width:610px;font-size:clamp(15px,1.35vw,18px);line-height:1.9}
+.hero-ranking-pill{display:inline-flex;align-items:center;gap:12px;margin:23px 0 0;padding:11px 15px;border:1px solid rgba(125,211,252,.45);border-radius:10px;background:linear-gradient(110deg,rgba(9,36,57,.88),rgba(5,18,31,.78));box-shadow:0 10px 35px rgba(0,0,0,.22);backdrop-filter:blur(12px);transition:transform .3s,border-color .3s}
+.hero-ranking-pill:hover{transform:translateY(-4px);border-color:#7dd3fc}
+.hero-ranking-star{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#f7d77a,#c18a2c);color:#172033;font-size:19px}
+.hero-ranking-pill>span:nth-child(2){display:grid;gap:4px}
+.hero-ranking-pill strong{color:#eaf8ff;font-size:11px;letter-spacing:1.4px}
+.hero-ranking-pill small{color:#8fb0c8;font-size:8px;letter-spacing:1.5px}
+.hero-ranking-arrow{color:#7dd3fc;font-size:18px}
+.hero-reasons{display:flex;flex-wrap:wrap;gap:10px 18px;margin:22px 0 4px}
+.hero-reasons span{display:inline-flex;align-items:center;gap:8px;color:#c0d6e7;font-size:10px;font-weight:700;letter-spacing:.2px}
+.hero-reasons b{color:#5ecbff;font-size:9px;letter-spacing:1px}
+.hero-actions{margin-top:25px}
+.server-strip{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:23px 8%;background:linear-gradient(100deg,#0c2031,#102a40 50%,#0a1b2b);border-top:1px solid rgba(125,211,252,.14);border-bottom:1px solid rgba(125,211,252,.14)}
+.server-strip>div{justify-content:center;padding:4px 18px;border-right:1px solid rgba(125,211,252,.13)}
+.server-strip>div:last-child{border:0}
+.home-reveal{opacity:0;transform:translateY(42px) scale(.99);transition:opacity .85s cubic-bezier(.2,.75,.2,1),transform .85s cubic-bezier(.2,.75,.2,1)}
+.home-reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.section-heading{max-width:780px;margin:0 auto 42px}
+.section-heading h2{letter-spacing:-1.5px}
+.section-heading p{max-width:650px;margin:14px auto 0;line-height:1.9}
+.home-section-visual{position:relative;max-width:1100px;height:clamp(190px,27vw,330px);margin:0 auto 38px;overflow:hidden;border:1px solid rgba(125,211,252,.22);border-radius:18px;background:#071522;box-shadow:0 22px 60px rgba(0,0,0,.28)}
+.home-section-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,13,24,.84),rgba(3,13,24,.18) 75%),linear-gradient(0deg,rgba(3,13,24,.58),transparent 65%)}
+.home-section-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s}
+.home-section-visual:hover img{transform:scale(1.055);filter:saturate(1.15)}
+.home-section-visual>div{position:absolute;z-index:1;left:clamp(20px,5vw,55px);bottom:clamp(20px,4vw,42px);display:grid;gap:9px}
+.home-section-visual>div span{color:#81d9ff;font-size:9px;font-weight:900;letter-spacing:2px}
+.home-section-visual>div strong{max-width:560px;color:#fff;font-size:clamp(20px,3.5vw,37px);font-weight:950;letter-spacing:-.8px}
+.status-visual{height:230px}
+.connect-visual{height:260px}
+.live-status-section,.connect-section,.public-announcements-section,.smp-section{position:relative;isolation:isolate}
+.live-status-panel{position:relative;z-index:1;border-radius:16px;backdrop-filter:blur(12px)}
+.connection-card{border-radius:15px}
+
+.connection-card>*{position:relative;z-index:1}
+.smp-section{padding:110px 9%;background:radial-gradient(ellipse at 15% 30%,rgba(14,100,145,.2),transparent 45%),linear-gradient(180deg,#07111d,#0a1b2a);border-top:1px solid rgba(125,211,252,.08);border-bottom:1px solid rgba(125,211,252,.08)}
+.smp-feature-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);max-width:1180px;margin:0 auto;overflow:hidden;border:1px solid rgba(125,211,252,.25);border-radius:20px;background:linear-gradient(135deg,#102a40,#091725);box-shadow:0 25px 80px rgba(0,0,0,.32)}
+.smp-feature-image{position:relative;min-height:440px;overflow:hidden}
+.smp-feature-image::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,13,24,.7),transparent 50%),linear-gradient(90deg,transparent 70%,rgba(7,17,29,.28))}
+.smp-feature-image img{width:100%;height:100%;min-height:440px;position:absolute;inset:0;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.smp-feature-card:hover .smp-feature-image img{transform:scale(1.06)}
+.smp-image-label{position:absolute;z-index:1;left:22px;top:22px;display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid rgba(134,239,172,.32);border-radius:50px;background:rgba(4,24,25,.76);color:#b8f5cf;font-size:9px;font-weight:900;letter-spacing:1px;backdrop-filter:blur(8px)}
+.smp-image-label i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 14px #4ade80}
+.smp-feature-content{padding:clamp(28px,4vw,55px);align-self:center}
+.smp-feature-content h3{margin:17px 0;color:#fff;font-size:clamp(35px,4.5vw,58px);font-weight:950;line-height:.98;letter-spacing:-1.8px}
+.smp-feature-content h3 span{color:#5ecbff}
+.smp-feature-content p{color:#a9bfd0;font-size:13px;line-height:1.95}
+.smp-feature-content ul{display:grid;gap:13px;margin:25px 0;padding:0;list-style:none}
+.smp-feature-content li{display:flex;align-items:center;gap:11px;color:#d4e8f6;font-size:12px}
+.smp-feature-content li span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:rgba(74,222,128,.12);color:#75e6a0;font-weight:900}
+.smp-feature-link{display:inline-flex;align-items:center;gap:22px;margin-top:6px;padding:14px 17px;border-radius:7px;background:#38bdf8;color:#061421;font-size:10px;font-weight:950;letter-spacing:.8px;transition:transform .25s,background .25s}
+.smp-feature-link:hover{transform:translateY(-3px);background:#b9eaff}
+.about-section{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(30px,6vw,80px);padding:110px 10%;background:#07111d;text-align:left}
+.about-visual{position:relative;height:clamp(280px,38vw,470px);overflow:hidden;border:1px solid rgba(125,211,252,.25);border-radius:18px;box-shadow:0 25px 70px rgba(0,0,0,.35)}
+.about-visual::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(3,13,24,.85),transparent)}
+.about-visual img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.about-section:hover .about-visual img{transform:scale(1.05)}
+.about-visual span{position:absolute;z-index:1;bottom:22px;left:22px;color:#a8e4ff;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.about-copy .eyebrow{display:inline-block}
+.about-copy h2{margin:18px 0;font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:-1.5px}
+.about-copy h2 span{color:#38bdf8}
+.about-copy p{max-width:570px;color:#a6b5c5;font-size:14px;line-height:2}
+.about-copy .text-link{display:inline-flex;margin-top:25px}
+.community-section{position:relative;overflow:hidden;padding:100px 9%;background:radial-gradient(ellipse at 50% 0%,rgba(14,100,145,.24),transparent 60%),#091725}
+.community-visual{position:relative;width:min(100%,980px);height:clamp(180px,24vw,270px);margin:0 auto 45px;overflow:hidden;border:1px solid rgba(125,211,252,.25);border-radius:17px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.community-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,13,24,.2),rgba(3,13,24,.04)),linear-gradient(0deg,rgba(3,13,24,.4),transparent)}
+.community-visual img{width:100%;height:100%;object-fit:cover;object-position:center 48%;transition:transform 1.2s}
+.community-section:hover .community-visual img{transform:scale(1.04)}
+.hero-ip-button,.primary-button,.secondary-button,.nav-button{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background .28s}
+.hero-ip-button:hover,.primary-button:hover,.secondary-button:hover{transform:translateY(-4px)}
+.public-announcement-card{border-radius:14px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.public-announcement-card:hover{transform:translateY(-9px);box-shadow:0 22px 55px rgba(0,0,0,.28)}
+/* Hover cards rely on transitions; no permanent compositor layer is needed. */
+@keyframes azurexHeroDrift{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.1) translate3d(-1.2%,1%,0)}}
+@media(max-width:900px){.smp-feature-card{grid-template-columns:1fr}.smp-feature-image,.smp-feature-image img{min-height:330px}.about-section{grid-template-columns:1fr;padding:80px 7%}.about-visual{height:320px}.hero-content{margin-left:7%}}
+@media(max-width:650px){.hero-section{min-height:760px}.hero-content{width:86%;margin:0 auto;padding:75px 0 105px}.hero-content h1{font-size:clamp(52px,13vw,78px);letter-spacing:-2px}.hero-reasons{display:grid;gap:9px}.hero-reasons span{font-size:9px}.hero-ranking-pill{margin-top:18px}.server-strip{grid-template-columns:1fr;padding:10px 7%}.server-strip>div{justify-content:flex-start;padding:14px 4px;border-right:0;border-bottom:1px solid rgba(125,211,252,.13)}.server-strip>div:last-child{border-bottom:0}.home-section-visual{height:205px;margin:0 16px 28px;border-radius:12px}.status-visual,.connect-visual{height:190px}.smp-section{padding:75px 16px}.smp-feature-image,.smp-feature-image img{min-height:250px}.smp-feature-content{padding:26px 21px}.smp-feature-content h3{font-size:42px}.about-section{padding:75px 20px;gap:28px}.about-visual{height:245px}.about-copy h2{font-size:37px}.community-section{padding:75px 17px}.community-visual{height:185px;margin-bottom:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.home-reveal{opacity:1;transform:none}}
+
+
+/* FULL-BLEED AZUREX SCREENSHOT BACKGROUNDS */
+.hero-background{z-index:0;overflow:hidden}
+.hero-background .hero-overlay{z-index:1}
+.hero-background .hero-grid{z-index:2}
+.hero-content{z-index:3}
+.home-bg-slideshow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#07111d}
+.home-bg-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;opacity:0;animation:azurexSceneFade 24s infinite;will-change:opacity,transform}
+.home-bg-slideshow.scene-3 img:nth-child(1){animation-delay:0s}
+.home-bg-slideshow.scene-3 img:nth-child(2){animation-delay:-8s}
+.home-bg-slideshow.scene-3 img:nth-child(3){animation-delay:-16s}
+.home-bg-slideshow.scene-2 img{animation-duration:16s}
+.home-bg-slideshow.scene-2 img:nth-child(1){animation-delay:0s}
+.home-bg-slideshow.scene-2 img:nth-child(2){animation-delay:-8s}
+@keyframes azurexSceneFade{0%,29%{opacity:1;transform:scale(1.015)}36%,94%{opacity:0;transform:scale(1.065)}100%{opacity:1;transform:scale(1.015)}}
+.public-announcements-section,.live-status-section,.connect-section,.smp-section,.about-section,.community-section{position:relative;isolation:isolate;overflow:hidden;background:transparent!important}
+.public-announcements-section::after,.live-status-section::after,.connect-section::after,.smp-section::after,.about-section::after,.community-section::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,12,23,.30),rgba(3,12,23,.12) 52%,rgba(3,12,23,.24)),linear-gradient(0deg,rgba(3,12,23,.28),rgba(3,12,23,.04) 55%,rgba(3,12,23,.20))}
+.public-announcements-section>:not(.home-bg-slideshow),.live-status-section>:not(.home-bg-slideshow),.connect-section>:not(.home-bg-slideshow),.smp-section>:not(.home-bg-slideshow),.about-section>:not(.home-bg-slideshow),.community-section>:not(.home-bg-slideshow){position:relative;z-index:2}
+.public-announcements-section .public-announcements-grid,.public-announcements-section .announcements-grid{position:relative;z-index:2}
+.public-announcements-section .public-announcement-card{background:rgba(6,20,34,.72);backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.2)}
+.live-status-panel{background:rgba(7,22,37,.72);backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.24)}
+.connection-card{background:rgba(8,25,41,.72);backdrop-filter:blur(12px)}
+.connection-card::before{display:none!important}
+.smp-feature-card{display:block;max-width:1000px;background:rgba(7,22,37,.68);backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.28)}
+.smp-feature-content{max-width:780px;margin:0 auto;padding:clamp(35px,6vw,76px)}
+.about-section{grid-template-columns:minmax(0,1fr);text-align:center;min-height:510px;align-content:center}
+.about-copy{max-width:820px;margin:0 auto}
+.about-copy p{margin:0 auto}
+.about-section>.text-link{justify-self:center}
+.community-section{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.community-section>p{max-width:650px}
+.home-section-visual,.about-visual,.community-visual,.smp-feature-image{display:none!important}
+@media(max-width:900px){.about-section{grid-template-columns:1fr;min-height:460px}.about-section>.text-link{justify-self:center}}
+@media(max-width:650px){.home-bg-slideshow img{object-position:center 50%}.public-announcements-section::after,.live-status-section::after,.connect-section::after,.smp-section::after,.about-section::after,.community-section::after{background:linear-gradient(90deg,rgba(3,12,23,.28),rgba(3,12,23,.14)),linear-gradient(0deg,rgba(3,12,23,.28),rgba(3,12,23,.06))}.about-section{min-height:520px}.community-section{min-height:480px}}
+@media(prefers-reduced-motion:reduce){.home-bg-slideshow img{animation:none!important;opacity:0}.home-bg-slideshow img:first-child{opacity:1}}
+
+/* HERO ONLY — restore the original clear, unboxed text layout */
+.hero-content {
+  max-width: 790px;
+  margin-left: 10%;
+  padding: 95px 0 115px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.hero-description {
+  color: #c2d0dd;
+  text-shadow: none;
+}
+
+@media (max-width: 650px) {
+  .hero-content {
+    width: 86%;
+    margin: 0 auto;
+    padding: 75px 0 105px;
+    background: none;
+  }
+}
+
+
+/* HOW TO JOIN — make each instruction step clearly visible */
+.guide-grid {
+  gap: 20px;
+}
+
+.guide-item {
+  position: relative;
+  min-height: 132px;
+  padding: 27px;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(12, 39, 59, 0.94), rgba(7, 24, 39, 0.94));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.guide-item:hover {
+  border-color: rgba(56, 189, 248, 0.78);
+  background: linear-gradient(135deg, rgba(15, 51, 75, 0.98), rgba(8, 31, 49, 0.98));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(56, 189, 248, 0.12);
+  transform: translateY(-3px);
+}
+
+.guide-number {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.13);
+  color: #7dd3fc;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.guide-item h4 {
+  color: #f2f9ff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.guide-item p {
+  color: #b7cbdc;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+@media (max-width: 650px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .guide-item {
+    min-height: 0;
+    padding: 21px;
+    gap: 15px;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — FOUNDATION
+   ========================================= */
+
+:root {
+  --azurex-motion-fast: 180ms;
+  --azurex-motion-normal: 360ms;
+  --azurex-motion-slow: 620ms;
+  --azurex-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --azurex-ease-soft: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.azurex-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(18, 91, 133, 0.28), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(13, 53, 80, 0.24), transparent 55%),
+    #050d16;
+  animation: azurexLoaderFadeOut 420ms ease 850ms both;
+}
+
+.azurex-loader::before,
+.azurex-loader::after {
+  content: "";
+  position: absolute;
+  width: min(72vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(125, 211, 252, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.azurex-loader::before {
+  animation: azurexLoaderOrbit 18s linear infinite;
+}
+
+.azurex-loader::after {
+  width: min(55vw, 470px);
+  border-color: rgba(56, 189, 248, 0.09);
+  animation: azurexLoaderOrbit 24s linear infinite reverse;
+}
+
+.azurex-loader-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(82vw, 360px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: azurexLoaderContentIn 650ms var(--azurex-ease) both;
+}
+
+.azurex-loader-content img {
+  display: block;
+  width: min(72vw, 270px);
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.18));
+}
+
+.azurex-loader-kicker {
+  margin-top: 12px;
+  color: #d8f3ff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.azurex-loader-track {
+  position: relative;
+  width: 190px;
+  height: 3px;
+  margin-top: 30px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(125, 211, 252, 0.15);
+}
+
+.azurex-loader-track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #c4f0ff);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+  animation: azurexLoaderProgress 1.05s ease-in-out infinite;
+}
+
+.azurex-loader-content small {
+  margin-top: 15px;
+  color: #7897ad;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.azurex-route-transition {
+  min-height: 100vh;
+  animation: azurexPageEnter 460ms var(--azurex-ease-soft) both;
+  transform-origin: top center;
+}
+
+@keyframes azurexLoaderContentIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes azurexLoaderProgress {
+  0% { transform: translateX(-115%); }
+  100% { transform: translateX(370%); }
+}
+
+@keyframes azurexLoaderOrbit {
+  from { transform: rotate(0deg) scaleX(1.08); }
+  to { transform: rotate(360deg) scaleX(1.08); }
+}
+
+@keyframes azurexLoaderFadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes azurexPageEnter {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+/* Consistent press feedback without changing existing hover designs. */
+button:active:not(:disabled),
+.primary-button:active,
+.secondary-button:active,
+.nav-button:active,
+.connection-main-button:active,
+.smp-feature-link:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-loader {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .azurex-route-transition {
+    animation: none !important;
+  }
+
+  button:active:not(:disabled),
+  .primary-button:active,
+  .secondary-button:active,
+  .nav-button:active,
+  .connection-main-button:active,
+  .smp-feature-link:active {
+    transform: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 3.2 ENERGY
+   ========================================= */
+
+.azurex-particle-field {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  opacity: 0.58;
+  --pointer-x: -500px;
+  --pointer-y: -500px;
+  transition: opacity 450ms ease;
+}
+
+.azurex-particle-field::before,
+.azurex-particle-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.azurex-particle-field::before {
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--pointer-x) var(--pointer-y),
+    rgba(56, 189, 248, 0.16),
+    rgba(56, 189, 248, 0.055) 38%,
+    transparent 72%
+  );
+  transition: opacity 350ms ease;
+}
+
+.azurex-particle-field.is-pointer-active::before {
+  opacity: 1;
+}
+
+.azurex-particle-field::after {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(56, 189, 248, 0.075),
+    transparent 62%
+  );
+  animation: azurexAmbientPulse 9s ease-in-out infinite;
+}
+
+.azurex-particle-field.is-hero-active::after {
+  animation-duration: 6.5s;
+  opacity: 0.9;
+}
+
+.azurex-particle {
+  position: absolute;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow: 0 0 7px rgba(56, 189, 248, 0.8), 0 0 15px rgba(56, 189, 248, 0.32);
+  opacity: 0;
+  animation: azurexParticleFloat 18s ease-in-out infinite;
+}
+
+.azurex-particle.pixel {
+  border-radius: 1px;
+  background: #b9ecff;
+  box-shadow: 0 0 8px rgba(125, 211, 252, 0.9), 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+@keyframes azurexParticleFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.65);
+  }
+  18% {
+    opacity: 0.72;
+  }
+  72% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -115px, 0) scale(1.15);
+  }
+}
+
+@keyframes azurexAmbientPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.18; }
+  50% { transform: scale(1.08); opacity: 0.82; }
+}
+
+@media (max-width: 650px) {
+  .azurex-particle-field {
+    opacity: 0.38;
+  }
+
+  .azurex-particle:nth-child(3n) {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .azurex-particle-field::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-particle-field {
+    display: none !important;
+  }
+}
+
+
+/* HERO HEADING — prevent the blue legacy line from clipping or looking shaded */
+.hero-content h1 {
+  line-height: 1;
+  text-shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+}
+
+.hero-content h1 > span:first-of-type {
+  display: inline-block;
+  padding: 0.035em 0 0.085em;
+  margin-bottom: -0.085em;
+  line-height: 1.04;
+  vertical-align: baseline;
+  background: linear-gradient(180deg, #79d8ff 0%, #38bdf8 55%, #20a8e8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.14));
+}
+
+.hero-content h1 .accent {
+  text-shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+}
+
+
+/* PHASE 3.2 — visible energy trail, ambient waves and hero intensity */
+.azurex-energy-trail {
+  position: absolute;
+  left: var(--pointer-x);
+  top: var(--pointer-y);
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.72);
+  background: radial-gradient(circle, rgba(56,189,248,.12) 0%, rgba(56,189,248,.045) 34%, transparent 70%);
+  filter: blur(5px);
+  transition: opacity 300ms ease, left 110ms ease-out, top 110ms ease-out, transform 500ms ease;
+}
+
+.azurex-particle-field.is-pointer-active .azurex-energy-trail {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.azurex-energy-trail::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border: 1px solid rgba(125,211,252,.14);
+  border-radius: 50%;
+  animation: azurexTrailRipple 3.2s ease-out infinite;
+}
+
+.azurex-energy-wave {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: 50%;
+  width: min(78vw, 900px);
+  aspect-ratio: 1;
+  border: 2px solid rgba(56,189,248,.25);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.48);
+  box-shadow: inset 0 0 70px rgba(56,189,248,.06), 0 0 55px rgba(56,189,248,.1);
+  animation: azurexEnergyWave 12s ease-out infinite;
+}
+
+.azurex-energy-wave-two {
+  animation-delay: -6s;
+  width: min(58vw, 680px);
+  border-color: rgba(125,211,252,.2);
+}
+
+.azurex-particle-field.is-hero-active {
+  opacity: .82;
+}
+
+.azurex-particle-field.is-hero-active .azurex-particle {
+  filter: brightness(1.25);
+}
+
+.azurex-particle-field.is-hero-active .azurex-energy-wave {
+  border-color: rgba(56,189,248,.2);
+  animation-duration: 8s;
+}
+
+.azurex-particle-field:not(.is-hero-active) .azurex-energy-wave {
+  border-color: rgba(56,189,248,.075);
+}
+
+@keyframes azurexTrailRipple {
+  0% { transform: scale(.55); opacity: .65; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes azurexEnergyWave {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.48); }
+  18% { opacity: .42; }
+  75% { opacity: .13; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.12); }
+}
+
+@media (max-width: 650px), (hover: none), (pointer: coarse) {
+  .azurex-energy-trail,
+  .azurex-energy-trail::after {
+    display: none;
+  }
+
+  .azurex-energy-wave {
+    width: 92vw;
+    animation-duration: 18s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-energy-trail,
+  .azurex-energy-wave {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* PHASE 3.2 VISIBILITY PATCH — make ambient motion clearly perceptible */
+.azurex-particle-field::after {
+  background: radial-gradient(ellipse at 50% 48%, rgba(56,189,248,.12), transparent 66%);
+  animation: azurexAmbientPulse 7s ease-in-out infinite !important;
+}
+
+.azurex-energy-wave {
+  animation: azurexEnergyWave 10s ease-out infinite !important;
+}
+
+.azurex-energy-wave-two {
+  animation-delay: -5s !important;
+}
+
+.azurex-particle {
+  box-shadow: 0 0 9px rgba(56,189,248,.95), 0 0 20px rgba(56,189,248,.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-particle-field::after,
+  .azurex-energy-wave {
+    animation: none !important;
+  }
+}
+
+
+/* PHASE 4.1 — layered hero parallax */
+.hero-section::before {
+  transform: translate3d(
+    var(--hero-pointer-x, 0px),
+    calc(var(--hero-pointer-y, 0px) + var(--hero-scroll-y, 0px)),
+    0
+  ) scale(1.08);
+  animation: azurexHeroParallaxDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes azurexHeroParallaxDrift {
+  0% {
+    transform: translate3d(
+      var(--hero-pointer-x, 0px),
+      calc(var(--hero-pointer-y, 0px) + var(--hero-scroll-y, 0px)),
+      0
+    ) scale(1.045);
+  }
+  100% {
+    transform: translate3d(
+      calc(var(--hero-pointer-x, 0px) - 10px),
+      calc(var(--hero-pointer-y, 0px) + var(--hero-scroll-y, 0px) + 7px),
+      0
+    ) scale(1.09);
+  }
+}
+
+.hero-grid {
+  transform: translate3d(
+    calc(var(--hero-pointer-x, 0px) * -.28),
+    calc(var(--hero-pointer-y, 0px) * -.28),
+    0
+  );
+  transition: transform 450ms ease-out;
+}
+
+.hero-content {
+  translate: var(--hero-content-x, 0px) var(--hero-content-y, 0px);
+  transition: translate 450ms ease-out;
+}
+
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .hero-section::before {
+    transform: translate3d(0, var(--hero-scroll-y, 0px), 0) scale(1.06);
+  }
+
+  .hero-content {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::before,
+  .hero-grid,
+  .hero-content {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 4.2
+   Homepage scroll reveals and staggered content
+   ========================================= */
+
+.azurex-scroll-reveal {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 680ms var(--azurex-ease),
+    translate 680ms var(--azurex-ease);
+  transition-delay: calc(var(--azurex-reveal-index, 0) * 85ms);
+}
+
+.azurex-scroll-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 650px) {
+  .azurex-scroll-reveal {
+    translate: 0 18px;
+    transition-duration: 560ms;
+    transition-delay: calc(var(--azurex-reveal-index, 0) * 55ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-scroll-reveal,
+  .azurex-scroll-reveal.is-visible {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 4.3
+   Pointer-reactive card lighting
+   ========================================= */
+
+.public-announcement-card,
+.live-status-card,
+.connection-card,
+.guide-item,
+.smp-feature-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.public-announcement-card::after,
+.live-status-card::after,
+.connection-card::after,
+.guide-item::after,
+.smp-feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    290px circle at var(--azurex-spotlight-x, 50%) var(--azurex-spotlight-y, 50%),
+    rgba(56, 189, 248, 0.15),
+    rgba(56, 189, 248, 0.045) 42%,
+    transparent 74%
+  );
+  transition: opacity 320ms ease;
+}
+
+.public-announcement-card.azurex-spotlight-active::after,
+.live-status-card.azurex-spotlight-active::after,
+.connection-card.azurex-spotlight-active::after,
+.guide-item.azurex-spotlight-active::after,
+.smp-feature-card.azurex-spotlight-active::after {
+  opacity: 1;
+}
+
+.public-announcement-card > *,
+.live-status-card > *,
+.connection-card > *,
+.guide-item > *,
+.smp-feature-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .public-announcement-card::after,
+  .live-status-card::after,
+  .connection-card::after,
+  .guide-item::after,
+  .smp-feature-card::after {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 5.1
+   Visible ambient section lighting
+   ========================================= */
+
+.public-announcements-section,
+.live-status-section,
+.connect-section,
+.smp-section,
+.about-section,
+.community-section {
+  --azurex-atmosphere-opacity: 1;
+}
+
+/* Keep the glow above the dark photo overlay, but below all content. */
+.public-announcements-section::before,
+.live-status-section::before,
+.connect-section::before,
+.smp-section::before,
+.about-section::before,
+.community-section::before {
+  content: "";
+  position: absolute;
+  inset: -22% -14%;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  opacity: var(--azurex-atmosphere-opacity);
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse at 12% 30%, rgba(25, 174, 244, 0.38), transparent 43%),
+    radial-gradient(ellipse at 86% 65%, rgba(25, 119, 220, 0.32), transparent 46%),
+    radial-gradient(ellipse at 50% 105%, rgba(56, 189, 248, 0.24), transparent 48%);
+  background-size: 135% 135%, 125% 125%, 120% 120%;
+  background-position: 0% 0%, 100% 100%, 50% 100%;
+  animation: azurexAtmosphereDrift 20s ease-in-out infinite alternate;
+}
+
+/* Explicit content layer prevents the lighting from tinting text or controls. */
+.public-announcements-section > :not(.home-bg-slideshow),
+.live-status-section > :not(.home-bg-slideshow),
+.connect-section > :not(.home-bg-slideshow),
+.smp-section > :not(.home-bg-slideshow),
+.about-section > :not(.home-bg-slideshow),
+.community-section > :not(.home-bg-slideshow) {
+  position: relative;
+  z-index: 3;
+}
+
+.public-announcements-section::before { animation-delay: -5s; }
+.live-status-section::before { animation-delay: -11s; }
+.connect-section::before { animation-delay: -17s; }
+.smp-section::before { animation-delay: -8s; }
+.about-section::before { animation-delay: -14s; }
+.community-section::before { animation-delay: -20s; }
+
+@keyframes azurexAtmosphereDrift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 50% 100%;
+    opacity: 0.72;
+  }
+  50% {
+    background-position: 30% 24%, 70% 66%, 58% 80%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 68% 10%, 25% 32%, 42% 55%;
+    opacity: 0.82;
+  }
+}
+
+@media (max-width: 650px) {
+  .public-announcements-section::before,
+  .live-status-section::before,
+  .connect-section::before,
+  .smp-section::before,
+  .about-section::before,
+  .community-section::before {
+    inset: -12% -24%;
+    animation-duration: 28s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-announcements-section::before,
+  .live-status-section::before,
+  .connect-section::before,
+  .smp-section::before,
+  .about-section::before,
+  .community-section::before {
+    animation: none !important;
+    opacity: 0.82;
+    will-change: auto;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — HOVER FEEDBACK RESTORE
+   Keep card lift and smooth hover transitions
+   ========================================= */
+
+.public-announcement-card,
+.live-status-card,
+.connection-card,
+.guide-item,
+.smp-feature-card {
+  transition:
+    opacity 680ms var(--azurex-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    translate 680ms var(--azurex-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 360ms ease,
+    box-shadow 460ms ease,
+    background-color 360ms ease;
+  transform: translate3d(0, 0, 0);
+}
+
+.public-announcement-card:hover,
+.live-status-card:hover,
+.connection-card:hover,
+.guide-item:hover,
+.smp-feature-card:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.24),
+    0 0 22px rgba(56, 189, 248, 0.08);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .public-announcement-card:hover,
+  .live-status-card:hover,
+  .connection-card:hover,
+  .guide-item:hover,
+  .smp-feature-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-announcement-card,
+  .live-status-card,
+  .connection-card,
+  .guide-item,
+  .smp-feature-card {
+    transition: none !important;
+  }
+
+  .public-announcement-card:hover,
+  .live-status-card:hover,
+  .connection-card:hover,
+  .guide-item:hover,
+  .smp-feature-card:hover {
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — SECTION FLOW
+   Subtle moving light at section boundaries
+   ========================================= */
+
+.azurex-flow-host {
+  position: relative;
+}
+
+.azurex-section-flow {
+  position: absolute;
+  z-index: 4;
+  left: -42%;
+  bottom: 0;
+  display: block;
+  width: 42%;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.18) 22%,
+    rgba(125, 211, 252, 0.95) 50%,
+    rgba(37, 99, 235, 0.5) 76%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.8));
+}
+
+.azurex-flow-active .azurex-section-flow {
+  opacity: 0.9;
+  animation: azurexSectionFlow 5.8s linear infinite;
+}
+
+.azurex-flow-host:nth-of-type(odd) .azurex-section-flow {
+  animation-delay: -2.9s;
+}
+
+@keyframes azurexSectionFlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(340%, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .azurex-section-flow {
+    width: 58%;
+    left: -58%;
+    height: 1.5px;
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.65));
+  }
+
+  .azurex-flow-active .azurex-section-flow {
+    animation-duration: 8s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-section-flow {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 5.3
+   Subtle magnetic response for primary actions
+   ========================================= */
+
+.primary-button,
+.secondary-button,
+.nav-button,
+.hero-ip-button,
+.connection-main-button,
+.smp-feature-link {
+  --azurex-magnetic-x: 0px;
+  --azurex-magnetic-y: 0px;
+  translate: var(--azurex-magnetic-x) var(--azurex-magnetic-y);
+  transition:
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.azurex-magnetic-active {
+  transition:
+    translate 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .primary-button,
+  .secondary-button,
+  .nav-button,
+  .hero-ip-button,
+  .connection-main-button,
+  .smp-feature-link {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button,
+  .secondary-button,
+  .nav-button,
+  .hero-ip-button,
+  .connection-main-button,
+  .smp-feature-link,
+  .azurex-magnetic-active {
+    translate: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6
+   Navigation and action micro-interactions
+   ========================================= */
+
+/* Animated underline gives navigation links a clear, responsive target. */
+.nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  transition: color 260ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--light-blue));
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Small directional feedback makes action controls feel responsive. */
+.nav-button span,
+.primary-button span,
+.connection-main-button span,
+.mode-arrow,
+.scroll-indicator span {
+  display: inline-block;
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-button:hover span,
+.primary-button:hover span,
+.connection-main-button:hover span {
+  transform: translate(3px, -2px);
+}
+
+.scroll-indicator span {
+  animation: azurexScrollNudge 1.8s ease-in-out infinite;
+}
+
+@keyframes azurexScrollNudge {
+  0%, 100% { transform: translateY(0); opacity: .75; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+
+/* Consistent tactile press feedback without changing button geometry. */
+.primary-button:active,
+.secondary-button:active,
+.nav-button:active,
+.hero-ip-button:active,
+.connection-main-button:active,
+.connection-copy:active,
+.refresh-button:active,
+.menu-toggle:active {
+  filter: brightness(.92);
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.nav-button:focus-visible,
+.hero-ip-button:focus-visible,
+.connection-main-button:focus-visible,
+.connection-copy:focus-visible,
+.refresh-button:focus-visible,
+.nav-links a:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--light-blue);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .nav-links a {
+    min-height: 42px;
+  }
+
+  .nav-links a::after {
+    bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a,
+  .nav-links a::after,
+  .nav-button span,
+  .primary-button span,
+  .connection-main-button span,
+  .mode-arrow,
+  .scroll-indicator span {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — GLOBAL ACTION POLISH
+   Smooth, consistent feedback across every route
+   ========================================= */
+
+:where(button, a[class*="button"], a[class*="link"]) {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 320ms ease,
+    background 320ms ease,
+    border-color 320ms ease,
+    color 260ms ease,
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 260ms ease,
+    opacity 260ms ease;
+}
+
+:where(button:not(:disabled), a[class*="button"], a[class*="link"]):active {
+  filter: brightness(0.94);
+  transition-duration: 120ms;
+}
+
+:where(button:disabled) {
+  transition: opacity 220ms ease;
+}
+
+/* Let the browser promote interactive controls only when needed. */
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a[class*="button"], a[class*="link"]) {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX FINAL POLISH — BACKGROUND TAB PAUSE
+   Stop decorative animation work when not visible
+   ========================================= */
+
+html.azurex-page-hidden *,
+html.azurex-page-hidden *::before,
+html.azurex-page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* Avoid reserving compositor layers for every revealed card. */
+.azurex-scroll-reveal {
+  will-change: auto;
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.1
+   Minecraft-inspired voxel action particles
+   ========================================= */
+
+.azurex-voxel-burst {
+  position: absolute;
+  z-index: 30;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.azurex-voxel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  animation: azurexVoxelScatter 680ms cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.48),
+    inset -2px -2px 0 rgba(0, 35, 75, 0.38),
+    0 0 10px currentColor;
+}
+
+.azurex-voxel-blue {
+  color: #38bdf8;
+  background: #38bdf8;
+}
+
+.azurex-voxel-ice {
+  color: #bae6fd;
+  background: #bae6fd;
+}
+
+.azurex-voxel-deep {
+  color: #2563eb;
+  background: #2563eb;
+}
+
+@keyframes azurexVoxelScatter {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.65);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(
+      calc(var(--voxel-x) * 0.38),
+      calc(var(--voxel-y) * 0.38),
+      0
+    ) rotate(calc(var(--voxel-spin) * 0.35)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--voxel-x), var(--voxel-y), 0)
+      rotate(var(--voxel-spin)) scale(0.35);
+  }
+}
+
+@media (max-width: 650px) {
+  .azurex-voxel {
+    width: 6px;
+    height: 6px;
+    animation-duration: 560ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-voxel-burst {
+    display: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.2
+   Subtle, quick portal navigation pulse
+   ========================================= */
+
+.azurex-portal-flash {
+  position: absolute;
+  z-index: 32;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: azurexPortalExpand 420ms ease-out forwards;
+}
+
+.azurex-portal-flash::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    rgba(125, 211, 252, 0),
+    rgba(56, 189, 248, 0.48),
+    rgba(99, 102, 241, 0.34),
+    rgba(192, 132, 252, 0.38),
+    rgba(56, 189, 248, 0.44),
+    rgba(125, 211, 252, 0)
+  );
+  -webkit-mask: radial-gradient(circle, transparent 0 48%, #000 53% 70%, transparent 76%);
+  mask: radial-gradient(circle, transparent 0 48%, #000 53% 70%, transparent 76%);
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.38));
+}
+
+.azurex-portal-core {
+  position: absolute;
+  inset: 22%;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(192, 132, 252, 0.24),
+    rgba(56, 189, 248, 0.12) 48%,
+    transparent 76%
+  );
+  box-shadow: 0 0 9px rgba(56, 189, 248, 0.2);
+  animation: azurexPortalCore 420ms ease-out forwards;
+}
+
+@keyframes azurexPortalExpand {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(-35deg);
+  }
+  14% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(5.5) rotate(55deg);
+  }
+}
+
+@keyframes azurexPortalCore {
+  0% { opacity: 0; transform: scale(0.25); }
+  22% { opacity: 0.48; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+@media (max-width: 650px) {
+  .azurex-portal-flash,
+  .azurex-portal-core {
+    animation-duration: 360ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-portal-flash,
+  .azurex-portal-core {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.3
+   Subtle Minecraft-style XP orb pointer trail
+   ========================================= */
+
+.azurex-xp-orb {
+  position: absolute;
+  z-index: 31;
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #eaffff 0 18%, rgba(153, 246, 228, 0.98) 36%, rgba(45, 212, 191, 0.82) 68%, rgba(34, 211, 238, 0.18) 100%);
+  box-shadow: 0 0 5px rgba(153, 246, 228, 0.85), 0 0 11px rgba(45, 212, 191, 0.62);
+  animation: azurexXpOrbFade 480ms ease-out forwards;
+}
+
+@keyframes azurexXpOrbFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0) scale(0.55);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-xp-orb {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.4
+   Visible enchantment edge shimmer on cards
+   ========================================= */
+
+@keyframes azurexCardEnchantment {
+  0%, 100% {
+    border-color: rgba(56, 189, 248, 0.22);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.08), 0 0 8px rgba(56, 189, 248, 0.06);
+  }
+  50% {
+    border-color: rgba(125, 211, 252, 0.9);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.38), 0 0 22px rgba(56, 189, 248, 0.28), inset 0 0 14px rgba(56, 189, 248, 0.09);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-announcement-card:hover,
+  .live-status-card:hover,
+  .connection-card:hover,
+  .guide-item:hover,
+  .smp-feature-card:hover,
+  .public-announcement-card:focus-visible,
+  .live-status-card:focus-visible,
+  .connection-card:focus-visible,
+  .guide-item:focus-visible,
+  .smp-feature-card:focus-visible {
+    animation: azurexCardEnchantment 1.15s ease-in-out infinite !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-announcement-card,
+  .live-status-card,
+  .connection-card,
+  .guide-item,
+  .smp-feature-card {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.5
+   Gentle, narrow enchantment glint sweep
+   ========================================= */
+
+.azurex-card-glint {
+  position: absolute;
+  z-index: 4;
+  top: -18%;
+  bottom: -18%;
+  left: -45%;
+  width: 18%;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(125, 211, 252, 0.025) 30%,
+    rgba(186, 230, 253, 0.16) 48%,
+    rgba(255, 255, 255, 0.28) 52%,
+    rgba(56, 189, 248, 0.08) 68%,
+    transparent 100%
+  );
+  filter: blur(1.5px);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: azurexCardGlintSweep 1.45s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+@keyframes azurexCardGlintSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  18% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(850%) skewX(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-card-glint {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.6
+   Small Minecraft-style rune sparks on card entry
+   ========================================= */
+
+.azurex-rune-spark {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  opacity: 0;
+  border: 1px solid rgba(186, 230, 253, 0.9);
+  background: rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 0 5px rgba(125, 211, 252, 0.72),
+    0 0 11px rgba(56, 189, 248, 0.38);
+  transform: rotate(45deg) scale(0.35);
+  animation: azurexRuneSpark 760ms cubic-bezier(0.2, 0.7, 0.25, 1) forwards;
+}
+
+.azurex-rune-spark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 1px;
+  height: 10px;
+  background: rgba(224, 242, 254, 0.72);
+  box-shadow: 0 0 5px rgba(56, 189, 248, 0.65);
+  transform: translateX(-50%);
+}
+
+@keyframes azurexRuneSpark {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0) rotate(45deg) scale(0.35);
+  }
+  28% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) rotate(45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -13px, 0) rotate(135deg) scale(0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-rune-spark {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.7
+   Subtle pixel sparks on button hover
+   ========================================= */
+
+:where(button, .primary-button, .secondary-button, .nav-button, .hero-ip-button, .connection-main-button, .smp-feature-link) {
+  position: relative;
+}
+
+.azurex-button-spark {
+  position: absolute;
+  z-index: 6;
+  display: block;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  opacity: 0;
+  background: #bae6fd;
+  box-shadow: 0 0 5px rgba(125, 211, 252, 0.85), 0 0 9px rgba(56, 189, 248, 0.48);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: azurexButtonSpark 560ms ease-out forwards;
+}
+
+@keyframes azurexButtonSpark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  24% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 9px)) scale(0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-button-spark {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.8
+   Slim global scroll progress indicator
+   ========================================= */
+
+.azurex-scroll-progress {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(var(--azurex-scroll-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 58%, #bae6fd 100%);
+  box-shadow: 0 0 7px rgba(56, 189, 248, 0.55);
+  transition: transform 90ms linear;
+}
+
+@media (max-width: 650px) {
+  .azurex-scroll-progress {
+    height: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azurex-scroll-progress {
+    transition: none;
+    box-shadow: none;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.9
+   Smooth, restrained keyboard-focus glow
+   ========================================= */
+
+@keyframes azurexFocusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.04);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+  }
+}
+
+:where(
+  button,
+  a[href],
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--light-blue, #7dd3fc);
+  outline-offset: 3px;
+  animation: azurexFocusPulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    button,
+    a[href],
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    animation: none !important;
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+}
+
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 6.10
+   Active homepage section indicator
+   ========================================= */
+
+.nav-links a.azurex-section-current {
+  color: #fff;
+}
+
+.nav-links a.azurex-section-current::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.1
+   Restrained announcement reader entrance
+   ========================================= */
+
+@keyframes azurexAnnouncementBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes azurexAnnouncementCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.public-announcement-modal {
+  animation: azurexAnnouncementBackdropIn 160ms ease-out both;
+}
+
+.public-announcement-modal-card {
+  animation: azurexAnnouncementCardIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-announcement-modal,
+  .public-announcement-modal-card {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.2
+   Subtle staggered shopping-cart item entrance
+   ========================================= */
+
+@keyframes azurexCartItemEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.store-cart-product-card {
+  animation: azurexCartItemEnter 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.store-cart-product-card:nth-child(1) { animation-delay: 80ms; }
+.store-cart-product-card:nth-child(2) { animation-delay: 170ms; }
+.store-cart-product-card:nth-child(3) { animation-delay: 260ms; }
+.store-cart-product-card:nth-child(4) { animation-delay: 350ms; }
+.store-cart-product-card:nth-child(5) { animation-delay: 440ms; }
+.store-cart-product-card:nth-child(6) { animation-delay: 530ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .store-cart-product-card {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.3
+   Gentle product artwork hover response
+   ========================================= */
+
+.public-store-image img,
+.public-store-membership-card > img {
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 450ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-store-card:hover .public-store-image img,
+  .public-store-membership-card:hover > img {
+    transform: scale(1.045);
+    filter: brightness(1.06) saturate(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-store-image img,
+  .public-store-membership-card > img {
+    transition: none !important;
+  }
+
+  .public-store-card:hover .public-store-image img,
+  .public-store-membership-card:hover > img {
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+
+
+/* AZUREX MOTION SYSTEM — PHASE 7.13 */
+/* Mobile navigation opens cleanly without changing its layout */
+@keyframes azurexMobileMenuEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -7px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links.open {
+    animation: azurexMobileMenuEnter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .nav-links.open a {
+    animation: azurexMobileMenuEnter 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .nav-links.open a:nth-child(2) { animation-delay: 18ms; }
+  .nav-links.open a:nth-child(3) { animation-delay: 36ms; }
+  .nav-links.open a:nth-child(4) { animation-delay: 54ms; }
+  .nav-links.open a:nth-child(5) { animation-delay: 72ms; }
+  .nav-links.open a:nth-child(6) { animation-delay: 90ms; }
+  .nav-links.open a:nth-child(7) { animation-delay: 108ms; }
+  .nav-links.open a:nth-child(8) { animation-delay: 126ms; }
+  .nav-links.open a:nth-child(9) { animation-delay: 144ms; }
+
+  .menu-toggle {
+    transition: color 200ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .menu-toggle:active {
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links.open,
+  .nav-links.open a,
+  .menu-toggle {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .menu-toggle:active {
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.14
+   Smooth, consistent form-control feedback
+   ========================================= */
+
+:where(input, select, textarea) {
+  transition:
+    border-color 260ms ease,
+    background-color 260ms ease,
+    color 220ms ease,
+    box-shadow 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    outline-color 220ms ease;
+}
+
+:where(input, select, textarea):focus {
+  outline-color: rgba(125, 211, 252, 0.72);
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  transition: accent-color 220ms ease, filter 220ms ease;
+}
+
+:where(input[type="checkbox"], input[type="radio"]):active {
+  filter: brightness(1.2);
+}
+
+:where(select):disabled,
+:where(input, textarea):disabled {
+  transition: opacity 220ms ease, border-color 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(input, select, textarea),
+  :where(input[type="checkbox"], input[type="radio"]) {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 7.15
+   Restrained data-table row feedback
+   ========================================= */
+
+:where(table) tbody tr {
+  transition: background-color 220ms ease;
+}
+
+:where(table) tbody tr > td {
+  transition: border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(table) tbody tr:hover {
+    background-color: rgba(56, 189, 248, 0.045);
+  }
+}
+
+:where(table) tbody tr:focus-within {
+  background-color: rgba(56, 189, 248, 0.055);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(table) tbody tr,
+  :where(table) tbody tr > td {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   AZUREX MOTION SYSTEM — PHASE 8.1
+   Global reduced-motion accessibility safety net
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html:focus-within {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* =========================================
+   AZUREX MOBILE OPTIMIZATION — PASS 1
+   Safe responsive refinements for public pages
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .public-announcements-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .public-announcements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .smp-section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  .public-announcements-section {
+    padding: 72px 5%;
+  }
+
+  .public-announcements-grid {
+    margin-top: 34px;
+    gap: 16px;
+  }
+
+  .public-announcement-image-wrap,
+  .public-announcement-image-placeholder {
+    height: clamp(145px, 28vw, 205px);
+  }
+
+  .public-announcement-content {
+    padding: 19px;
+  }
+
+  .home-section-visual {
+    height: clamp(190px, 38vw, 280px);
+    margin-bottom: 28px;
+  }
+
+  .home-section-visual > div {
+    right: 18px;
+    left: 22px;
+    bottom: 20px;
+  }
+
+  .home-section-visual > div strong {
+    font-size: clamp(20px, 4.5vw, 30px);
+    line-height: 1.2;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(27px, 5vw, 38px);
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 600px) {
+  .public-announcements-section {
+    padding: 58px 16px;
+  }
+
+  .public-announcements-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .public-announcement-image-wrap,
+  .public-announcement-image-placeholder {
+    height: 190px;
+  }
+
+  .public-announcement-content {
+    padding: 18px;
+  }
+
+  .public-announcement-meta {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .home-section-visual {
+    height: 205px;
+    border-radius: 13px;
+  }
+
+  .home-section-visual > div {
+    gap: 7px;
+    right: 15px;
+    left: 17px;
+    bottom: 17px;
+  }
+
+  .home-section-visual > div span {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .home-section-visual > div strong {
+    font-size: clamp(19px, 6vw, 26px);
+  }
+
+  .status-visual,
+  .connect-visual {
+    height: 205px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .section-heading h2 {
+    letter-spacing: -0.8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .public-announcements-section {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .public-announcement-content {
+    padding: 15px;
+  }
+
+  .home-section-visual {
+    height: 185px;
+  }
+
+  .home-section-visual > div {
+    left: 14px;
+    right: 12px;
+    bottom: 14px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .public-announcement-card:hover {
+    transform: none;
+  }
+
+  .public-announcement-card:hover .public-announcement-image {
+    transform: none;
+  }
+}
+
+
+
+/* AZUREX UI SCALE CONSISTENCY — shared form-control safety */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select) {
+  min-height: 44px;
+}
+:where(button, input, select, textarea) {
+  max-width: 100%;
+}
+:where(.announcements-toolbar, .orders-toolbar, .events-toolbar, .management-toolbar, .public-events-toolbar, .public-store-toolbar) > * {
+  min-width: 0;
+}
+:where(.announcements-toolbar, .orders-toolbar, .events-toolbar, .management-toolbar, .public-events-toolbar, .public-store-toolbar) input:not([type="checkbox"]):not([type="radio"]),
+:where(.announcements-toolbar, .orders-toolbar, .events-toolbar, .management-toolbar, .public-events-toolbar, .public-store-toolbar) select {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.public-announcement-excerpt.rich-content { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
