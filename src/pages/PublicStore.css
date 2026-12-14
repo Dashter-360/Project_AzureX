@@ -1086,4 +1086,6 @@
     height: 105px !important;
   }
 }
-\n.public-store-product-rich-description { color: #aebed0; line-height: 1.65; overflow-wrap: anywhere; }\n.store-cart-rich-description { font-size: 12px; line-height: 1.55; }\n
+
+.public-store-product-rich-description { color: #aebed0; line-height: 1.65; overflow-wrap: anywhere; }
+.store-cart-rich-description { font-size: 12px; line-height: 1.55; }
