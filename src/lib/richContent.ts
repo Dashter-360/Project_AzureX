@@ -12,7 +12,7 @@ function safeUrl(value: string, image = false) {
   }
 }
 
-export function sanitizeRichHtml(input: string) {
+export function richTextToPlainText(input: string) {\n  if (typeof window === 'undefined') return input.replace(/<[^>]*>/g, ' ').trim()\n  const parser = new DOMParser()\n  return (parser.parseFromString(input, 'text/html').body.textContent ?? '').replace(/\\s+/g, ' ').trim()\n}\n\nexport function sanitizeRichHtml(input: string) {
   if (typeof window === 'undefined') return ''
   const parser = new DOMParser()
   const source = parser.parseFromString(input, 'text/html')
