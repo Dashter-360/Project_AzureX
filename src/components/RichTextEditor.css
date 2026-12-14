@@ -1,0 +1,56 @@
+.rich-editor {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #30445c;
+  border-radius: 10px;
+  background: #0a1422;
+  color: #e8f1fa;
+}
+.rich-editor:focus-within { border-color: #55c7ff; box-shadow: 0 0 0 2px rgba(85,199,255,.12); }
+.rich-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border-bottom: 1px solid #26384d;
+  background: #101e2e;
+}
+.rich-editor-toolbar button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid #30445c;
+  border-radius: 6px;
+  background: #15263a;
+  color: #dce8f5;
+  font-size: 12px;
+}
+.rich-editor-toolbar button:hover:not(:disabled) { border-color: #55c7ff; color: #7dd3fc; }
+.rich-editor-toolbar button:disabled { opacity: .5; cursor: not-allowed; }
+.rich-editor-divider { width: 1px; height: 22px; margin: 0 3px; background: #30445c; }
+.rich-editor-spacer { flex: 1; }
+.rich-editor-content {
+  padding: 14px;
+  outline: none;
+  color: #e8f1fa;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.rich-editor-content:empty::before { content: attr(data-placeholder); color: #71849a; pointer-events: none; }
+.rich-editor-content h2, .rich-editor-content h3 { margin: 12px 0 7px; color: #fff; }
+.rich-editor-content ul, .rich-editor-content ol { padding-left: 25px; }
+.rich-editor-content blockquote { margin: 10px 0; padding: 8px 12px; border-left: 3px solid #38bdf8; background: rgba(56,189,248,.08); }
+.rich-editor-content img { display: inline-block; max-width: 100%; height: auto; border-radius: 7px; }
+.rich-editor-content a { color: #7dd3fc; text-decoration: underline; }
+.rich-editor-error { padding: 0 12px 8px; color: #fca5a5; font-size: 12px; }
+.rich-editor-help { display: block; padding: 0 12px 10px; color: #8fa3b8; font-size: 11px; }
+.rich-content { color: inherit; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rich-content > * + * { margin-top: .65em; }
+.rich-content h2, .rich-content h3 { color: inherit; line-height: 1.3; }
+.rich-content ul, .rich-content ol { padding-left: 1.5em; }
+.rich-content blockquote { margin-left: 0; padding: .5em .9em; border-left: 3px solid #38bdf8; background: rgba(56,189,248,.07); }
+.rich-content img { max-width: 100%; height: auto; border-radius: 8px; }
+.rich-content a { color: #7dd3fc; text-decoration: underline; }
