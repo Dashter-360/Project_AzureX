@@ -1008,3 +1008,81 @@
   }
 }
 
+
+
+/* MOBILE STORE FIX — target the classes actually rendered by PublicStore.tsx */
+@media screen and (max-width: 600px) {
+  .public-store-main-categories,
+  .public-store-subcategories > div {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    padding: 3px 2px 10px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .public-store-main-categories > button,
+  .public-store-subcategories > div > button {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 36px;
+    padding: 8px 11px;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+
+  .public-store-grid,
+  .public-store-skeleton-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .public-store-card {
+    min-width: 0;
+  }
+
+  .public-store-image {
+    height: 118px !important;
+  }
+
+  .public-store-card-content {
+    padding: 10px !important;
+  }
+
+  .public-store-card-content h3 {
+    font-size: 14px !important;
+    line-height: 1.25;
+  }
+
+  .public-store-card-content p {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .store-add-button {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 5px;
+    font-size: 9px;
+    letter-spacing: .3px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .public-store-grid,
+  .public-store-skeleton-grid {
+    gap: 8px !important;
+  }
+
+  .public-store-image {
+    height: 105px !important;
+  }
+}
