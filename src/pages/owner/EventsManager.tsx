@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
+import RichTextEditor from '../../components/RichTextEditor'
+import RichContent from '../../components/RichContent'
 import './Owner.css'
 
 type EventRecord = {
@@ -428,7 +430,13 @@ export default function EventsManager() {
 
             <label className="events-description-label">
               Event description
-              <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={6} placeholder="Explain the event, rules, rewards and how players can participate..." required />
+              <RichTextEditor
+                value={form.description}
+                onChange={(value) => setForm((current) => ({ ...current, description: value }))}
+                bucket={BUCKET}
+                minHeight={240}
+                placeholder="Explain the event, rules, rewards and how players can participate..."
+              />
             </label>
 
             <div className="events-image-field">
@@ -493,7 +501,7 @@ export default function EventsManager() {
                           <div><span className="events-type-label">{event.event_type.replace(/_/g, ' ')}</span><h3>{event.title}</h3></div>
                           <span className={`events-status events-status-${status.toLowerCase()}`}>{status}</span>
                         </div>
-                        <p className="events-item-description">{event.description}</p>
+                        <RichContent html={event.description} className="events-item-description" />
                         <div className="events-item-meta">
                           <span>◷ {formatEventDate(event.start_at)}</span>
                           {event.end_at && <span>Ends {formatEventDate(event.end_at)}</span>}
