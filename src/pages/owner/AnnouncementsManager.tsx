@@ -4,6 +4,7 @@ import type { ChangeEvent, FormEvent } from 'react'
 import { supabase } from '../../lib/supabase'
 import RichTextEditor from '../../components/RichTextEditor'
 import RichContent from '../../components/RichContent'
+import { richTextToPlainText } from '../../lib/richContent'
 import './Owner.css'
 
 type Announcement = {
