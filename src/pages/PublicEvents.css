@@ -553,4 +553,7 @@
   }
 }
 
-\n.rich-content.public-event-card-description { max-height: 5.4em; overflow: hidden; color: #c1d0dc; font-size: 12px; line-height: 1.8; }\n.rich-content.public-event-featured-description { max-height: 7.2em; overflow: hidden; color: #c1d0dc; font-size: 13px; line-height: 1.8; }\n.public-event-description .rich-content { color: #c1d0dc; font-size: 13px; line-height: 1.9; }\n
+
+.rich-content.public-event-card-description { max-height: 5.4em; overflow: hidden; color: #c1d0dc; font-size: 12px; line-height: 1.8; }
+.rich-content.public-event-featured-description { max-height: 7.2em; overflow: hidden; color: #c1d0dc; font-size: 13px; line-height: 1.8; }
+.public-event-description .rich-content { color: #c1d0dc; font-size: 13px; line-height: 1.9; }
