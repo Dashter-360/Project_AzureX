@@ -1510,3 +1510,140 @@ body :is(
   color: #ffffff;
   -webkit-text-stroke: 0.35px rgba(20, 16, 11, 0.92);
 }
+
+
+/* SMP feature panel: extend the Overworld timber treatment and harmonize its motion. */
+.smp-feature-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid #765035;
+  border-radius: 4px;
+  background-color: #9a704b;
+  background-image:
+    linear-gradient(180deg, rgba(255, 225, 174, .13), rgba(55, 32, 17, .08)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(63, 39, 23, .12) 0 2px,
+      transparent 2px 34px,
+      rgba(255, 224, 171, .09) 34px 36px,
+      transparent 36px 68px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #a77b52 0 78px,
+      #956a45 78px 82px,
+      #a07850 82px 160px,
+      #8e6441 160px 164px
+    );
+  box-shadow:
+    inset 0 1px rgba(255, 235, 195, .22),
+    inset 0 -2px rgba(66, 42, 25, .16),
+    0 5px 0 #63452f,
+    0 14px 30px rgba(35, 29, 19, .2);
+  transition:
+    transform .42s cubic-bezier(.2, .8, .2, 1),
+    border-color .36s ease,
+    box-shadow .46s ease;
+}
+
+.smp-feature-card:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: #b7c96a;
+  box-shadow:
+    inset 0 1px rgba(255, 235, 195, .28),
+    0 6px 0 #536b39,
+    0 18px 36px rgba(35, 48, 25, .24),
+    0 0 22px rgba(183, 201, 106, .2);
+}
+
+.smp-feature-content,
+.smp-feature-content * {
+  color: #ffffff;
+  -webkit-text-stroke: 0.35px rgba(20, 16, 11, 0.92);
+}
+
+.smp-feature-content h3 span {
+  color: #d7e49a;
+}
+
+.smp-feature-content p,
+.smp-feature-content li {
+  color: #fff8e6;
+}
+
+.smp-feature-content li span {
+  background: rgba(183, 201, 106, .28);
+  color: #f3f0d9;
+  border: 1px solid rgba(215, 228, 154, .55);
+}
+
+.smp-image-label {
+  border-color: rgba(215, 228, 154, .62);
+  background: rgba(35, 55, 34, .9);
+  color: #f3f0d9;
+}
+
+.smp-image-label i {
+  background: #b7c96a;
+  box-shadow: 0 0 12px rgba(183, 201, 106, .75);
+}
+
+.smp-feature-link {
+  border: 1px solid #e5c995;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.14), transparent 42%),
+    repeating-linear-gradient(90deg, #9a6842 0 14px, #a8754a 14px 28px);
+  color: #fff4d9;
+  text-shadow: 0 2px 2px rgba(30, 22, 13, .65);
+  box-shadow: 0 4px 0 #563b2a, 0 8px 16px rgba(0,0,0,.18);
+  transition: transform .22s ease, background .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.smp-feature-link:hover {
+  transform: translateY(-3px);
+  border-color: #d7e49a;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.18), transparent 42%),
+    repeating-linear-gradient(90deg, #6b914a 0 14px, #789e54 14px 28px);
+  color: #ffffff;
+  box-shadow: 0 7px 0 #3e5834, 0 12px 20px rgba(0,0,0,.22);
+}
+
+/* Warm parchment-and-lime enchantment glint, scoped only to the SMP panel. */
+.smp-feature-card .azurex-card-glint {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(215, 228, 154, .04) 30%,
+    rgba(244, 231, 190, .3) 48%,
+    rgba(255, 255, 255, .42) 52%,
+    rgba(183, 201, 106, .16) 68%,
+    transparent 100%
+  );
+  filter: blur(1.5px);
+}
+
+.smp-feature-card .azurex-rune-spark {
+  border-color: rgba(244, 231, 190, .95);
+  background: rgba(183, 201, 106, .62);
+  box-shadow:
+    0 0 5px rgba(215, 228, 154, .82),
+    0 0 11px rgba(183, 201, 106, .48);
+}
+
+.smp-feature-card .azurex-rune-spark::after {
+  background: rgba(255, 248, 230, .88);
+  box-shadow: 0 0 5px rgba(215, 228, 154, .72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smp-feature-card,
+  .smp-feature-link {
+    transition: none !important;
+  }
+  .smp-feature-card:hover {
+    transform: none !important;
+  }
+}
