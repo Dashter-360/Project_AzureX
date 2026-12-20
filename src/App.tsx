@@ -4,7 +4,6 @@ import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react
 import OwnerLogin from './pages/owner/OwnerLogin'
 import OwnerDashboard from './pages/owner/OwnerDashboard'
 import './App.css'
-import './minecraft-paradise-theme.css'
 import StoreManager from './pages/owner/StoreManager'
 import OrdersManager from './pages/owner/OrdersManager'
 import AnnouncementsManager from './pages/owner/AnnouncementsManager'
