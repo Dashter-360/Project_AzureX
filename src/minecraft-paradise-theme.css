@@ -1657,3 +1657,12 @@ body :is(
   color: #4f8f3a;
   -webkit-text-stroke: 0.35px rgba(20, 38, 20, .9);
 }
+
+
+/* Live connection status cards: keep their data and labels white with a fine dark outline. */
+.live-status-card h4,
+.live-status-card .live-stat span,
+.live-status-card .live-stat strong {
+  color: #ffffff;
+  -webkit-text-stroke: 0.35px rgba(20, 16, 11, 0.92);
+}
