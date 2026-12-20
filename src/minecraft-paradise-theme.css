@@ -1247,3 +1247,98 @@ button, .nav-links a, .eyebrow, .public-store-eyebrow,
 body :not(.hero-section, .hero-section *) {
   -webkit-text-stroke: 0.3px rgba(255, 255, 255, 0.72);
 }
+
+/* Card refinement: soften the parchment so cards sit comfortably within the page. */
+.mode-card,
+.public-store-card,
+.public-event-card,
+.player-dashboard-panel,
+.player-dashboard-purchases,
+.player-dashboard-memberships,
+.player-profile-panel,
+.player-purchase-card,
+.player-membership-card,
+.owner-management-card,
+.owner-welcome-card,
+.owner-stat-card,
+.owner-card,
+.owner-panel,
+.owner-table-wrap,
+.owner-form-card,
+.store-editor,
+.store-products-section,
+.orders-panel,
+.announcements-form-card,
+.announcements-list-section,
+.events-form-card,
+.events-list-section {
+  background-color: #e8e0c9;
+  box-shadow: 0 4px 0 rgba(104, 91, 62, .22), 0 10px 22px rgba(35, 48, 34, .10);
+}
+.mode-card { background: linear-gradient(145deg, #e9e3ce, #dcd8bd); }
+.public-store-card,
+.public-event-card { background: #e9e1ca; }
+.player-dashboard-panel,
+.player-dashboard-purchases,
+.player-dashboard-memberships,
+.player-profile-panel { background: #e9e1ca; }
+.owner-management-card,
+.owner-stat-card,
+.owner-card,
+.owner-panel,
+.owner-table-wrap,
+.owner-form-card,
+.store-editor,
+.store-products-section,
+.orders-panel,
+.announcements-form-card,
+.announcements-list-section,
+.events-form-card,
+.events-list-section { background: #e9e1ca; }
+
+/* Community links: framed timber-plank buttons with a raised block edge. */
+.community-link-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 23px;
+  border: 2px solid #e5c995;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.14), transparent 42%),
+    repeating-linear-gradient(90deg, #9a6842 0 14px, #a8754a 14px 28px);
+  color: #fff4d9;
+  font-family: var(--paradise-ui);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 2px rgba(30, 22, 13, .65);
+  box-shadow: 0 5px 0 #563b2a, 0 9px 18px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.25);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.community-link-button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  background: #d7e49a;
+  border: 1px solid rgba(37, 48, 30, .55);
+  box-shadow: 0 0 0 2px rgba(215,228,154,.14);
+}
+.community-link-button:hover {
+  transform: translateY(-3px);
+  border-color: #f0dcae;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.18), transparent 42%),
+    repeating-linear-gradient(90deg, #6b914a 0 14px, #789e54 14px 28px);
+  color: #fff9e8;
+  box-shadow: 0 8px 0 #3e5834, 0 13px 22px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.28);
+}
+.community-link-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #3e5834, 0 4px 10px rgba(0,0,0,.18);
+}
