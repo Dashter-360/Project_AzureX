@@ -1342,3 +1342,70 @@ body :not(.hero-section, .hero-section *) {
   transform: translateY(2px);
   box-shadow: 0 2px 0 #3e5834, 0 4px 10px rgba(0,0,0,.18);
 }
+
+/* Universal Minecraft timber treatment for content cards across every page. */
+:is(
+  .mode-card,
+  .live-status-panel, .live-status-card,
+  .connection-card, .connection-guide, .guide-item,
+  .public-store-card, .store-cart-item, .store-cart-summary,
+  .public-event-card, .public-events-featured, .public-events-community,
+  .player-dashboard-panel, .player-dashboard-purchases, .player-dashboard-memberships,
+  .player-profile-panel, .player-auth-card,
+  .player-purchase-card, .player-membership-card,
+  .owner-welcome-card, .owner-management-card, .owner-stat-card,
+  .owner-card, .owner-panel, .owner-table-wrap, .owner-form-card,
+  .owner-login-card, .store-editor, .store-products-section,
+  .store-category-manager, .store-membership-presets, .store-price-converter,
+  .store-category-parent, .store-category-child, .store-product-card,
+  .store-membership-preset-card, .store-confirm-modal, .store-form,
+  .orders-panel, .orders-detail, .orders-item, .announcements-item,
+  .announcements-form-card, .announcements-list-section,
+  .events-form-card, .events-list-section,
+  .public-event-modal > article
+) {
+  border-color: #765035;
+  background-color: #9a704b;
+  background-image:
+    linear-gradient(180deg, rgba(255, 225, 174, .13), rgba(55, 32, 17, .08)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(63, 39, 23, .12) 0 2px,
+      transparent 2px 34px,
+      rgba(255, 224, 171, .09) 34px 36px,
+      transparent 36px 68px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #a77b52 0 78px,
+      #956a45 78px 82px,
+      #a07850 82px 160px,
+      #8e6441 160px 164px
+    );
+  box-shadow:
+    inset 0 1px rgba(255, 235, 195, .22),
+    inset 0 -2px rgba(66, 42, 25, .16),
+    0 4px 0 #63452f,
+    0 10px 22px rgba(35, 29, 19, .16);
+}
+:is(
+  .mode-card, .live-status-panel, .live-status-card,
+  .connection-card, .connection-guide, .guide-item,
+  .public-store-card, .store-cart-item, .store-cart-summary,
+  .public-event-card, .public-events-featured, .public-events-community,
+  .player-dashboard-panel, .player-dashboard-purchases, .player-dashboard-memberships,
+  .player-profile-panel, .player-auth-card,
+  .player-purchase-card, .player-membership-card,
+  .owner-welcome-card, .owner-management-card, .owner-stat-card,
+  .owner-card, .owner-panel, .owner-table-wrap, .owner-form-card,
+  .owner-login-card, .store-editor, .store-products-section,
+  .store-category-manager, .store-membership-presets, .store-price-converter,
+  .store-category-parent, .store-category-child, .store-product-card,
+  .store-membership-preset-card, .store-confirm-modal, .store-form,
+  .orders-panel, .orders-detail, .orders-item, .announcements-item,
+  .announcements-form-card, .announcements-list-section,
+  .events-form-card, .events-list-section,
+  .public-event-modal > article
+) {
+  border-radius: 4px;
+}
