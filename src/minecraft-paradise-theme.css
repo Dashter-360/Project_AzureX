@@ -369,3 +369,77 @@ body {
   .mode-card, .public-store-card, .public-event-card,
   .connection-card, .live-status-card { scroll-behavior: auto; }
 }
+
+
+/* Player sign-in and profile — the same Overworld identity as the main site. */
+.player-auth-page, .player-profile-page, .player-profile-loading {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(79,155,69,.16), transparent 36rem),
+    var(--paradise-deep);
+  color: var(--paradise-ink);
+}
+.player-auth-card, .player-profile-panel {
+  background: linear-gradient(145deg, #203b29, #14291d);
+  border-color: var(--paradise-line);
+  box-shadow: var(--paradise-shadow);
+}
+.player-auth-brand, .player-auth-eyebrow, .player-profile-eyebrow { color: var(--paradise-grass); }
+.player-auth-intro, .player-profile-intro { color: #c0ceb4; }
+.player-auth-tabs { background: #0d1e14; border-color: var(--paradise-line); }
+.player-auth-tabs button { color: #bdcdb1; }
+.player-auth-tabs button.active { background: #315d35; color: #f4f5df; }
+.player-auth-form input, .player-profile-form input,
+.player-profile-form textarea, .player-profile-form select {
+  background: #0d1e14;
+  color: var(--paradise-ink);
+  border-color: rgba(164,189,103,.28);
+}
+.player-auth-form input:focus, .player-profile-form input:focus,
+.player-profile-form textarea:focus, .player-profile-form select:focus {
+  border-color: var(--paradise-grass);
+}
+.player-auth-submit, .player-profile-form button, .player-profile-back {
+  background: linear-gradient(135deg, var(--paradise-grass), #4d9143);
+  color: #102016;
+}
+.player-auth-back, .player-auth-switch, .player-auth-footer,
+.player-profile-footer { color: #a8bd9a; }
+.player-profile-header { border-color: var(--paradise-line); }
+.player-profile-avatar { background: rgba(131,189,84,.14); border-color: rgba(131,189,84,.4); color: var(--paradise-sun); }
+
+/* Owner store, catalogue, membership and editor surfaces. */
+.store-editor, .store-products-section, .store-category-manager,
+.store-membership-presets, .store-price-converter, .store-category-parent,
+.store-category-child, .store-product-card, .store-membership-preset-card,
+.store-confirm-modal, .store-form, .store-empty {
+  background: linear-gradient(145deg, #203b29, #14291d);
+  border-color: var(--paradise-line);
+  color: var(--paradise-ink);
+}
+.store-editor-heading, .store-products-heading, .store-category-parent-heading,
+.store-category-child, .store-product-actions, .store-product-prices {
+  border-color: var(--paradise-line);
+}
+.store-form input, .store-form textarea, .store-form select,
+.store-category-add input, .store-price-converter input,
+.owner-dashboard input, .owner-dashboard textarea, .owner-dashboard select {
+  background: #0d1e14;
+  color: var(--paradise-ink);
+  border-color: rgba(164,189,103,.28);
+}
+.store-save-button, .store-category-add button, .store-membership-preset-card button {
+  background: linear-gradient(135deg, var(--paradise-grass), #4d9143);
+  color: #102016;
+}
+.store-product-card, .store-category-parent, .store-category-child { box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.store-product-placeholder { background: #29462c; color: var(--paradise-sun); }
+.store-product-stock, .store-category-total { color: var(--paradise-moss); }
+.store-product-prices span, .store-membership-preset-prices {
+  background: rgba(67,185,160,.1);
+  color: #a3e2c9;
+}
+.store-help, .store-membership-presets-heading p { color: #b5c4a7; }
+.store-confirm-backdrop { background: rgba(4,15,9,.82); }
+.store-confirm-modal { background: #172d20; border-color: var(--paradise-line); }
+.store-confirm-cancel { background: #29462c; color: var(--paradise-ink); }
+.store-confirm-delete, .store-delete-button, .store-category-delete { background: #854a36; color: #fff0dc; }
