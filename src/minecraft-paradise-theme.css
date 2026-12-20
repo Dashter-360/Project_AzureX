@@ -1242,39 +1242,3 @@ button, .nav-links a, .eyebrow, .public-store-eyebrow,
   .primary-button, .nav-button, .public-store-card, .public-event-card,
   .mode-card, .connection-card, .live-status-card { transition: none !important; }
 }
-
-
-/* Original block-world artwork gives the landing page its own recognizable scene. */
-.hero-background {
-  background-image: url('/images/paradise-overworld.svg');
-  background-position: center 54%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  opacity: .94;
-}
-.hero-background::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(12,27,26,.92) 0%, rgba(17,42,34,.68) 45%, rgba(17,42,34,.08) 100%);
-}
-.hero-overlay { background: linear-gradient(0deg, rgba(12,27,26,.52), transparent 55%); }
-
-/* Hero clarity pass: show the Overworld artwork without any tint or gradient overlay. */
-.hero-section {
-  background-image: none !important;
-}
-.hero-overlay,
-.hero-background::before {
-  display: none !important;
-}
-.hero-background {
-  opacity: 1;
-}
-.hero-content h1,
-.hero-content h1 span,
-.hero-description,
-.hero-side-label,
-.scroll-indicator {
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .65);
-}
