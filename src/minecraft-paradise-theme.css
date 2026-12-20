@@ -1464,3 +1464,49 @@ body :is(
 ) * {
   -webkit-text-stroke: 0;
 }
+
+
+/* Card typography: white lettering with a fine dark outline for contrast on timber. */
+:is(
+  .mode-card,
+  .live-status-panel, .live-status-card,
+  .connection-card, .connection-guide, .guide-item,
+  .public-store-card, .store-cart-item, .store-cart-summary,
+  .public-event-card, .public-events-featured, .public-events-community,
+  .player-dashboard-panel, .player-dashboard-purchases, .player-dashboard-memberships,
+  .player-profile-panel, .player-auth-card,
+  .player-purchase-card, .player-membership-card,
+  .owner-welcome-card, .owner-management-card, .owner-stat-card,
+  .owner-card, .owner-panel, .owner-table-wrap, .owner-form-card,
+  .owner-login-card, .store-editor, .store-products-section,
+  .store-category-manager, .store-membership-presets, .store-price-converter,
+  .store-category-parent, .store-category-child, .store-product-card,
+  .store-membership-preset-card, .store-confirm-modal, .store-form,
+  .orders-panel, .orders-detail, .orders-item, .announcements-item,
+  .announcements-form-card, .announcements-list-section,
+  .events-form-card, .events-list-section,
+  .public-event-modal > article
+),
+:is(
+  .mode-card,
+  .live-status-panel, .live-status-card,
+  .connection-card, .connection-guide, .guide-item,
+  .public-store-card, .store-cart-item, .store-cart-summary,
+  .public-event-card, .public-events-featured, .public-events-community,
+  .player-dashboard-panel, .player-dashboard-purchases, .player-dashboard-memberships,
+  .player-profile-panel, .player-auth-card,
+  .player-purchase-card, .player-membership-card,
+  .owner-welcome-card, .owner-management-card, .owner-stat-card,
+  .owner-card, .owner-panel, .owner-table-wrap, .owner-form-card,
+  .owner-login-card, .store-editor, .store-products-section,
+  .store-category-manager, .store-membership-presets, .store-price-converter,
+  .store-category-parent, .store-category-child, .store-product-card,
+  .store-membership-preset-card, .store-confirm-modal, .store-form,
+  .orders-panel, .orders-detail, .orders-item, .announcements-item,
+  .announcements-form-card, .announcements-list-section,
+  .events-form-card, .events-list-section,
+  .public-event-modal > article
+) * {
+  color: #ffffff;
+  -webkit-text-stroke: 0.35px rgba(20, 16, 11, 0.92);
+}
