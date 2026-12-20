@@ -1242,3 +1242,8 @@ button, .nav-links a, .eyebrow, .public-store-eyebrow,
   .primary-button, .nav-button, .public-store-card, .public-event-card,
   .mode-card, .connection-card, .live-status-card { transition: none !important; }
 }
+
+/* Subtle white lettering stroke across the site, excluding the entire hero. */
+body :not(.hero-section, .hero-section *) {
+  -webkit-text-stroke: 0.3px rgba(255, 255, 255, 0.72);
+}
